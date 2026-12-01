@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 // appends each signup to the owner's spreadsheet. Set SIGNUP_SHEET_URL in the
 // environment to enable it, or fill in SHEET_URL_DEFAULT here. Sheet delivery
 // is best-effort only — it never fails a signup.
-export const SHEET_URL_DEFAULT = "";
+export const SHEET_URL_DEFAULT = "https://script.google.com/macros/s/AKfycbz-iiqsIXKk3prfIIKsVLVypOLrfnDhDGF6vizo10x2bcOlGcvmQ6g_BFnSYSnvtyrZfQ/exec";
 
 // Simple in-memory rate-limiter & de-duplication cache
 // Limits requests to 5 per minute per IP, and prevents duplicate submissions for the same email within 5 minutes.
