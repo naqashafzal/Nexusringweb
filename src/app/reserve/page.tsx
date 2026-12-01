@@ -1,16 +1,22 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import {
   CheckCircle2,
   AlertCircle,
   ChevronRight,
   ShieldCheck,
   Info,
+  Play,
+  Check,
+  Copy,
+  X,
 } from "lucide-react";
 import {
   KICKSTARTER_FAQS,
   KICKSTARTER_FINISHES,
+  KICKSTARTER_MODES,
   KICKSTARTER_TIERS,
   type KickstarterTier,
 } from "@/lib/kickstarter-data";
@@ -25,6 +31,27 @@ const makerTier = KICKSTARTER_TIERS.find((t) => t.id === "maker-edition");
 const earlyBirdTier = KICKSTARTER_TIERS.find((t) => t.id === "early-bird");
 const specialTier = KICKSTARTER_TIERS.find((t) => t.id === "kickstarter-special");
 const founderTier = KICKSTARTER_TIERS.find((t) => t.id === "founder");
+
+const PAIN_STATEMENTS = [
+  {
+    big: "You open YouTube for one tutorial.",
+    punch: "You lose the hour.",
+  },
+  {
+    big: "Your willpower is one person.",
+    punch: "Their algorithm is a trillion-dollar industry.",
+  },
+  {
+    big: "Every app on your phone",
+    punch: "is designed to keep you scrolling.",
+  },
+];
+
+const SHARED_FEELING = [
+  "I sit down to work — and somehow I'm forty minutes deep in videos I never chose to watch.",
+  "I tell myself 'five more minutes' at midnight. It is never five minutes.",
+  "Every blocker app I've ever installed, I've deleted or worked around in one weak moment.",
+];
 
 const SIX_FEATURES = [
   {
@@ -55,17 +82,17 @@ const SIX_FEATURES = [
 
 const HOW_IT_WORKS = [
   {
-    step: "Step 01",
+    step: "01",
     title: "Reserve free today",
     body: "Leave your email and pick your edition. Reserving costs nothing and charges nothing — it simply holds your place in signup order.",
   },
   {
-    step: "Step 02",
+    step: "02",
     title: "We email the line first, in order",
     body: "On launch day, the Kickstarter link goes to the reservation line before anyone else — in the order places were held. Each person gets a window to claim their wave price before the next price opens to everyone.",
   },
   {
-    step: "Step 03",
+    step: "03",
     title: "Pledge on Kickstarter at your wave price",
     body: "You pay only when you pledge on Kickstarter — and Kickstarter only charges you if the campaign reaches its funding goal. If your wave is gone before your window, you keep the next best price. No surprises.",
   },
@@ -86,7 +113,33 @@ const EXTRA_FAQS = [
   },
 ];
 
+// Kickstarter Prelaunch opens Jan 1, 2027 at 00:00 Asia/Karachi (UTC+5).
+const PRELAUNCH_TARGET_MS = Date.UTC(2026, 11, 31, 19, 0, 0);
+
+function useCountdown() {
+  const [parts, setParts] = useState({ d: 0, h: 0, m: 0, s: 0 });
+  useEffect(() => {
+    const tick = () => {
+      const diff = Math.max(0, PRELAUNCH_TARGET_MS - Date.now());
+      setParts({
+        d: Math.floor(diff / 86_400_000),
+        h: Math.floor((diff / 3_600_000) % 24),
+        m: Math.floor((diff / 60_000) % 60),
+        s: Math.floor((diff / 1_000) % 60),
+      });
+    };
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, []);
+  return parts;
+}
+
+const pad2 = (n: number) => String(n).padStart(2, "0");
+
 export default function ReservePage() {
+  const countdown = useCountdown();
+  const [copied, setCopied] = useState(false);
   const [edition, setEdition] = useState<"founder" | "maker">("founder");
   const [selectedFinish, setSelectedFinish] = useState(0);
   const [name, setName] = useState("");
@@ -151,218 +204,724 @@ export default function ReservePage() {
     }
   };
 
-  return (
-    <main className="min-h-screen bg-[#080A0E] text-[#F5F6F8] font-sans pt-32 pb-32 overflow-x-hidden">
-      <div className="fixed inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#303A48_1px,transparent_1px)] [background-size:24px_24px]" />
+  const handleCopyLink = async () => {
+    const url = "https://nexusring.tech/reserve";
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        setCopied(true);
+      } catch {
+        setCopied(false);
+      }
+      document.body.removeChild(ta);
+    }
+    setTimeout(() => setCopied(false), 2500);
+  };
 
-      {/* HERO SECTION */}
-      <section className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-16 text-center">
-        <div className="max-w-3xl mx-auto space-y-6 relative z-10">
+  return (
+    <main className="min-h-screen bg-[#080A0E] text-[#F5F6F8] font-sans overflow-x-hidden">
+      {/* ════════════════ ANNOUNCEMENT BAR ════════════════ */}
+      <div className="relative bg-[#D83A50] text-white mt-16 md:mt-20">
+        <p className="max-w-[1300px] mx-auto px-4 py-3 text-center text-[11px] sm:text-xs md:text-sm font-mono font-bold tracking-widest uppercase">
+          Kickstarter Prelaunch — Jan 1, 2027 · Founder waves are limited: first 10 @ $89
+        </p>
+      </div>
+
+      {/* ════════════════ 1. HERO ════════════════ */}
+      <section className="relative pt-14 md:pt-20 pb-16 md:pb-24">
+        <div className="max-w-[1300px] mx-auto px-6 md:px-12 text-center space-y-8 md:space-y-10">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#D83A50]/40 bg-[#D83A50]/10 text-[#D83A50] text-[11px] font-mono tracking-widest uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-[#D83A50]" />
             Kickstarter Prelaunch · January 1, 2027
           </div>
 
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-black tracking-tighter leading-[1.0] text-white">
-            RESERVE YOUR
+          <h1 className="font-display font-black tracking-tighter leading-[0.95] text-white uppercase text-6xl sm:text-7xl lg:text-8xl xl:text-9xl">
+            Your phone is
             <br />
-            <span className="text-[#D83A50]">PLACE IN LINE.</span>
+            stealing your life.
+            <br />
+            <span className="text-[#D83A50]">Take it back.</span>
           </h1>
 
-          <p className="text-[#F5F6F8] font-display font-bold tracking-wide text-lg">
-            Less Scroll. More Life.
+          <p className="text-[#A5AFBD] text-lg md:text-2xl font-light leading-relaxed max-w-3xl mx-auto">
+            Nexus Ring is a <strong className="text-white font-semibold">physical off-switch for distractions</strong>.
+            Dock the totem, and your PC and Android phone switch into focus — feeds stripped,
+            work tools open, excuses blocked. No willpower required. No subscription. Ever.
           </p>
 
-          <p className="text-[#A5AFBD] text-base md:text-lg font-light leading-relaxed max-w-2xl mx-auto">
-            Nexus Ring is a physical off-switch for distractions — slide the magnetic totem into
-            Deep Work, Creative, Meeting, or Break, and your computer and Android phone follow.
-            The <strong className="text-white">Founder Edition</strong> is CNC aluminium and
-            numbered, and it is sold in waves: the{" "}
-            <strong className="text-white">first 10 places in line get it at $89</strong>, the{" "}
-            <strong className="text-white">next 100 at $109</strong>, then it is{" "}
-            <strong className="text-white">$199</strong>. The{" "}
-            <strong className="text-white">Maker Edition</strong> — the same brain in a
-            3D-printed body — is <strong className="text-white">$79 flat</strong> for everyone,
-            no line needed. Reserving is free, and nothing is charged today.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="space-y-4">
             <a
               href="#reserve-form"
-              className="px-6 py-3.5 rounded-xl font-bold text-sm tracking-wide text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_25px_rgba(255,64,90,0.35)] inline-flex items-center gap-2"
+              className="inline-flex items-center gap-3 px-10 py-5 md:px-14 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-2xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_45px_rgba(255,64,90,0.4)]"
             >
               <span>Reserve my place — free</span>
-              <ChevronRight size={16} />
+              <ChevronRight size={26} />
             </a>
-            <span className="text-xs font-mono text-[#778292]">
-              Kickstarter prelaunch opens January 1, 2027 · Reservations get the link first, in order
+            <p className="text-xs md:text-sm font-mono text-[#778292] tracking-wide">
+              Free to reserve · Nothing charged today · Kickstarter Prelaunch Jan 1, 2027
+            </p>
+            <p className="text-[11px] md:text-xs font-mono text-[#A5AFBD] tracking-[0.2em] uppercase pt-2">
+              100% Local Privacy · Zero Subscriptions · Lifetime Core Apps · Windows · Mac · Linux · Android
+            </p>
+          </div>
+
+          {/* Countdown to prelaunch */}
+          <div className="max-w-2xl mx-auto rounded-3xl border border-[#303A48] bg-[#11151C] px-6 py-7 md:py-8 space-y-4">
+            <span className="text-[10px] md:text-[11px] font-mono text-[#D83A50] uppercase tracking-widest block">
+              Prelaunch opens in
             </span>
+            <div className="flex items-start justify-center gap-3 sm:gap-6 font-mono">
+              {[
+                { v: pad2(countdown.d), l: "Days" },
+                { v: pad2(countdown.h), l: "Hours" },
+                { v: pad2(countdown.m), l: "Mins" },
+                { v: pad2(countdown.s), l: "Secs" },
+              ].map((u, i) => (
+                <React.Fragment key={u.l}>
+                  {i > 0 && (
+                    <span className="text-4xl sm:text-6xl font-black text-[#303A48] leading-none pt-1">
+                      :
+                    </span>
+                  )}
+                  <div className="text-center">
+                    <span className="block text-4xl sm:text-6xl font-black text-white leading-none tabular-nums">
+                      {u.v}
+                    </span>
+                    <span className="block text-[10px] text-[#778292] uppercase tracking-widest mt-2">
+                      {u.l}
+                    </span>
+                  </div>
+                </React.Fragment>
+              ))}
+            </div>
+            <p className="text-[11px] font-mono text-[#778292]">
+              January 1, 2027 · 00:00 PKT — the line gets the link first, in order.
+            </p>
+          </div>
+        </div>
+
+        <div className="max-w-[1400px] mx-auto px-4 md:px-8 mt-14 md:mt-20">
+          <div className="relative w-full aspect-[16/9] md:aspect-[21/9] rounded-3xl overflow-hidden border border-[#303A48] shadow-2xl">
+            <Image
+              src="/images/kickstarter/ks-desk-prototype-hero.jpg"
+              alt="Nexus Ring dock and magnetic totem on a desk — the physical off-switch for distractions"
+              fill
+              priority
+              className="object-cover"
+            />
           </div>
         </div>
       </section>
 
-      {/* WAVE LADDER */}
-      <section className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-28">
-        <div className="text-center space-y-3 mb-10">
-          <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-widest block">
-            The Wave Ladder
-          </span>
-          <h2 className="text-3xl md:text-4xl font-display font-black tracking-tight text-white">
-            EARLY IN LINE, EARLY IN PRICE.
-          </h2>
-          <p className="text-[#A5AFBD] text-sm font-light max-w-2xl mx-auto leading-relaxed">
-            Founder Edition waves are filled in reservation order — when a wave is gone, it is
-            gone, and the next price is the honest price. The Maker Edition never sells out.
-          </p>
-        </div>
+      {/* ════════════════ 2. VIDEO ════════════════ */}
+      <section className="relative py-20 md:py-28 border-t border-[#303A48]">
+        <div className="max-w-[1200px] mx-auto px-6 md:px-12 space-y-10">
+          <div className="text-center space-y-4">
+            <span className="inline-flex items-center gap-2 text-[11px] font-mono text-[#D83A50] uppercase tracking-widest">
+              <Play size={14} /> See it, don&apos;t read about it
+            </span>
+            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tighter text-white uppercase leading-[0.95]">
+              Watch it work —<br />
+              <span className="text-[#D83A50]">30 seconds.</span>
+            </h2>
+          </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-          {waveTiers.map((t) => (
-            <div
-              key={t.id}
-              className={`p-6 rounded-3xl border space-y-4 flex flex-col ${
-                t.featured
-                  ? "border-[#D83A50] bg-[#1B222D] shadow-[0_0_25px_rgba(255,64,90,0.12)]"
-                  : "border-[#303A48] bg-[#11151C]"
-              }`}
+          <div className="rounded-3xl overflow-hidden border border-[#303A48] bg-black shadow-2xl">
+            <video
+              controls
+              preload="none"
+              poster="/images/kickstarter/ks-hero-poster.png"
+              className="w-full aspect-video block"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  className={`text-[9px] font-mono px-2 py-0.5 rounded border ${
-                    t.featured
-                      ? "border-[#D83A50]/40 bg-[#D83A50]/15 text-[#D83A50]"
-                      : "border-[#303A48] bg-[#080A0E] text-[#A5AFBD]"
-                  }`}
-                >
-                  {t.badge}
-                </span>
-                <span className="text-[10px] font-mono text-[#778292] uppercase tracking-wider">
-                  {t.id === "maker-edition" ? "Maker" : "Founder"}
-                </span>
-              </div>
-              <div>
-                <span className="text-4xl font-mono font-bold text-[#D83A50]">{t.price}</span>
-                {t.regularPrice && (
-                  <span className="text-xs font-mono text-[#778292] line-through ml-2">
-                    {t.regularPrice}
-                  </span>
-                )}
-              </div>
-              <h3 className="font-display font-bold text-base text-white leading-snug">
-                {t.shortName}
-              </h3>
-              <p className="text-[10px] font-mono text-[#778292] uppercase tracking-wider">
-                {t.limit}
-              </p>
-              <p className="text-xs text-[#A5AFBD] font-light leading-relaxed">{t.description}</p>
-            </div>
-          ))}
+              <source src="/videos/nexus-promo-30s.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+
+          <p className="text-center text-sm md:text-base font-mono text-[#778292]">
+            One dock. One totem. Your whole desk changes state.
+          </p>
         </div>
       </section>
 
-      {/* RESERVATION FORM */}
-      <section id="reserve-form" className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-28 scroll-mt-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* LEFT: Edition & Finish (7 cols) */}
-          <div className="lg:col-span-7 space-y-8">
-            {/* 1. Edition Selection */}
-            <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-8 space-y-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-widest block">
-                    Step 01
+      {/* ════════════════ 3. THE PROBLEM ════════════════ */}
+      <section className="relative py-20 md:py-28 border-t border-[#303A48] bg-[#11151C]">
+        <div className="max-w-[1200px] mx-auto px-6 md:px-12 space-y-16 md:space-y-24">
+          <span className="text-[11px] font-mono text-[#D83A50] uppercase tracking-widest block text-center">
+            The problem
+          </span>
+
+          {PAIN_STATEMENTS.map((s, i) => (
+            <div key={s.big} className="text-center space-y-3">
+              <span className="text-sm font-mono text-[#778292] tracking-widest">
+                0{i + 1}
+              </span>
+              <p className="text-3xl sm:text-5xl lg:text-6xl font-display font-black tracking-tight text-white leading-[1.05]">
+                {s.big}
+              </p>
+              <p className="text-3xl sm:text-5xl lg:text-6xl font-display font-black tracking-tight text-[#D83A50] leading-[1.05]">
+                {s.punch}
+              </p>
+            </div>
+          ))}
+
+          <p className="text-center text-[#A5AFBD] text-base md:text-xl font-light max-w-2xl mx-auto leading-relaxed">
+            That is not a discipline problem. That is a design problem — and it was designed
+            on purpose, by the best-funded engineers on Earth.
+          </p>
+        </div>
+      </section>
+
+      {/* ════════════════ WHY NOT JUST USE AN APP? ════════════════ */}
+      <section className="relative py-20 md:py-28 border-t border-[#303A48]">
+        <div className="max-w-[1200px] mx-auto px-6 md:px-12 space-y-12">
+          <div className="text-center space-y-4">
+            <span className="text-[11px] font-mono text-[#D83A50] uppercase tracking-widest block">
+              The honest comparison
+            </span>
+            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tighter text-white uppercase leading-[0.95]">
+              Why not just<br />
+              <span className="text-[#D83A50]">use an app?</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="p-8 rounded-3xl border border-[#303A48] bg-[#11151C] space-y-5">
+              <h3 className="text-2xl font-display font-black text-white uppercase">App blockers</h3>
+              <ul className="space-y-3 text-sm md:text-base text-[#A5AFBD] font-light leading-relaxed">
+                <li className="flex gap-2.5">
+                  <X size={17} className="text-[#D83A50] shrink-0 mt-0.5" />
+                  <span>They live inside the exact screen causing the problem.</span>
+                </li>
+                <li className="flex gap-2.5">
+                  <X size={17} className="text-[#D83A50] shrink-0 mt-0.5" />
+                  <span>Two clicks to disable — and a weak moment is all it takes.</span>
+                </li>
+                <li className="flex gap-2.5">
+                  <X size={17} className="text-[#D83A50] shrink-0 mt-0.5" />
+                  <span>Most charge $40–$100 a year, forever, to guard your own attention.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="p-8 rounded-3xl border border-[#303A48] bg-[#11151C] space-y-5">
+              <h3 className="text-2xl font-display font-black text-white uppercase">Willpower</h3>
+              <ul className="space-y-3 text-sm md:text-base text-[#A5AFBD] font-light leading-relaxed">
+                <li className="flex gap-2.5">
+                  <X size={17} className="text-[#D83A50] shrink-0 mt-0.5" />
+                  <span>It&apos;s you, one tired brain, against a trillion-dollar industry.</span>
+                </li>
+                <li className="flex gap-2.5">
+                  <X size={17} className="text-[#D83A50] shrink-0 mt-0.5" />
+                  <span>It runs out exactly when you need it most — late, tired, stressed.</span>
+                </li>
+                <li className="flex gap-2.5">
+                  <X size={17} className="text-[#D83A50] shrink-0 mt-0.5" />
+                  <span>Every day starts the fight again from zero.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="p-8 rounded-3xl border border-[#D83A50] bg-[#1B222D] shadow-[0_0_35px_rgba(255,64,90,0.12)] space-y-5">
+              <h3 className="text-2xl font-display font-black text-[#D83A50] uppercase">Nexus Ring</h3>
+              <ul className="space-y-3 text-sm md:text-base text-[#F5F6F8] font-light leading-relaxed">
+                <li className="flex gap-2.5">
+                  <Check size={17} className="text-[#D83A50] shrink-0 mt-0.5" />
+                  <span>Physical. The decision lives on your desk, not inside the trap.</span>
+                </li>
+                <li className="flex gap-2.5">
+                  <Check size={17} className="text-[#D83A50] shrink-0 mt-0.5" />
+                  <span>One dock runs your whole workspace — PC and Android phone together.</span>
+                </li>
+                <li className="flex gap-2.5">
+                  <Check size={17} className="text-[#D83A50] shrink-0 mt-0.5" />
+                  <span>Zero subscription. Lifetime core apps. 100% local and private.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="text-center pt-2">
+            <a
+              href="#reserve-form"
+              className="inline-flex items-center gap-3 px-10 py-5 md:px-12 md:py-5 rounded-2xl font-display font-black uppercase tracking-wide text-base md:text-xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_35px_rgba(255,64,90,0.35)]"
+            >
+              <span>Reserve my place — free</span>
+              <ChevronRight size={22} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════ 4. WHAT PEOPLE SAY ════════════════ */}
+      <section className="relative py-20 md:py-28 border-t border-[#303A48]">
+        <div className="max-w-[1200px] mx-auto px-6 md:px-12 space-y-12">
+          <div className="text-center space-y-4">
+            <span className="text-[11px] font-mono text-[#D83A50] uppercase tracking-widest block">
+              What people say
+            </span>
+            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tighter text-white uppercase leading-[0.95]">
+              People know<br />
+              <span className="text-[#D83A50]">this feeling.</span>
+            </h2>
+            <p className="text-[#778292] text-sm md:text-base font-light max-w-2xl mx-auto leading-relaxed">
+              Nexus hasn&apos;t shipped yet, so there are no reviews to cherry-pick. These are
+              the sentences almost everyone says when we describe the problem Nexus is built
+              to kill — in their own words, about their own days.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {SHARED_FEELING.map((quote) => (
+              <figure
+                key={quote}
+                className="p-8 rounded-3xl border border-[#303A48] bg-[#11151C] flex flex-col justify-between gap-6"
+              >
+                <span className="text-5xl font-display font-black text-[#D83A50] leading-none">
+                  &ldquo;
+                </span>
+                <blockquote className="text-lg md:text-xl font-display font-bold text-white leading-snug">
+                  {quote}
+                </blockquote>
+                <figcaption className="text-[10px] font-mono text-[#778292] uppercase tracking-widest">
+                  Said by almost everyone, about almost every day
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <div className="rounded-3xl border border-[#D83A50]/50 bg-[#D83A50]/10 px-8 py-12 md:py-16 text-center space-y-4">
+            <span className="text-[11px] font-mono text-[#D83A50] uppercase tracking-widest block">
+              The mission
+            </span>
+            <p className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tighter text-white uppercase leading-[0.95]">
+              Less Scroll. <span className="text-[#D83A50]">More Life.</span>
+            </p>
+            <p className="text-[#A5AFBD] text-base md:text-lg font-light max-w-2xl mx-auto leading-relaxed">
+              That&apos;s why Nexus Ring exists: a physical off-switch for the apps engineered
+              to keep you scrolling — built by people who were losing the same fight, and
+              decided to move it off the screen and onto the desk.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════ 5. THE PRODUCT ════════════════ */}
+      <section className="relative py-20 md:py-28 border-t border-[#303A48] bg-[#11151C]">
+        <div className="max-w-[1300px] mx-auto px-6 md:px-12 space-y-14">
+          <div className="text-center space-y-4">
+            <span className="text-[11px] font-mono text-[#D83A50] uppercase tracking-widest block">
+              The product
+            </span>
+            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tighter text-white uppercase leading-[0.95]">
+              One ring.<br />
+              <span className="text-[#D83A50]">Four states of mind.</span>
+            </h2>
+          </div>
+
+          <div className="relative w-full aspect-[16/9] md:aspect-[21/9] rounded-3xl overflow-hidden border border-[#303A48] shadow-2xl">
+            <Image
+              src="/images/prototype-top-down-dock.jpg"
+              alt="Nexus Ring dock from above — four mode wells around the central nexus, totem parked in the middle"
+              fill
+              className="object-cover"
+            />
+          </div>
+
+          <div className="space-y-4">
+            {KICKSTARTER_MODES.map((mode) => (
+              <div
+                key={mode.name}
+                className="rounded-3xl border border-[#303A48] bg-[#080A0E] px-7 py-7 md:px-10 md:py-9 flex flex-col md:flex-row md:items-center gap-4 md:gap-8"
+                style={{ borderLeft: `6px solid ${mode.color}` }}
+              >
+                <h3
+                  className="text-3xl sm:text-4xl lg:text-5xl font-display font-black tracking-tight uppercase shrink-0 md:w-[340px]"
+                  style={{ color: mode.color }}
+                >
+                  {mode.name}
+                </h3>
+                <p className="text-base md:text-xl text-[#F5F6F8] font-light leading-relaxed">
+                  {mode.summary}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-center text-sm md:text-base font-mono text-[#778292]">
+            Works with Windows · macOS · Linux · Android — iPhone is not in the launch
+            version; phone sync at launch is Android only.
+          </p>
+
+          <div className="pt-6 space-y-10">
+            <h3 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-white uppercase text-center leading-[1.0]">
+              Six features. <span className="text-[#D83A50]">Plain words.</span>
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {SIX_FEATURES.map((f, i) => (
+                <div
+                  key={f.title}
+                  className="h-full p-8 rounded-3xl border border-[#303A48] bg-[#080A0E] space-y-4"
+                >
+                  <span className="text-[11px] font-mono text-[#D83A50] tracking-widest">
+                    FEATURE 0{i + 1}
                   </span>
-                  <h3 className="text-xl font-display font-bold text-white">
-                    Choose Your Edition
-                  </h3>
+                  <h4 className="text-xl md:text-2xl font-display font-black text-white leading-tight">
+                    {f.title}
+                  </h4>
+                  <p className="text-sm md:text-base text-[#A5AFBD] leading-relaxed">{f.body}</p>
                 </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════ VALUE STACK ════════════════ */}
+      <section className="relative py-20 md:py-28 border-t border-[#303A48]">
+        <div className="max-w-[1000px] mx-auto px-6 md:px-12 space-y-12">
+          <div className="text-center space-y-4">
+            <span className="text-[11px] font-mono text-[#D83A50] uppercase tracking-widest block">
+              The value stack
+            </span>
+            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tighter text-white uppercase leading-[0.95]">
+              Everything<br />
+              <span className="text-[#D83A50]">you get.</span>
+            </h2>
+          </div>
+
+          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-7 sm:p-10 space-y-1">
+            {[
+              {
+                item: "The dock + magnetic totem",
+                detail:
+                  "CNC aluminium, numbered — Founder Edition. Maker Edition: the same electronics in an assembled 3D-printed body.",
+              },
+              {
+                item: "Lifetime core apps",
+                detail: "Desktop (Windows, macOS, Linux) + Android companion. Zero subscription, ever.",
+              },
+              {
+                item: "All six focus features",
+                detail:
+                  "Totem ritual + light language, four brain-state modes, AI Intent Challenge, feed-stripping, PC + Android sync with VIP Dispatch, commitment friction + Focus Session Debrief.",
+              },
+              {
+                item: "Nexus Flow sprints + Nexus Shield",
+                detail: "Timed focus sprints from 15 to 90 minutes, with the shield holding your mode while you work.",
+              },
+              {
+                item: "Focus Session Debrief",
+                detail:
+                  "Focus Quality Score, mode split, blocked attacks and completed targets after every session — 100% local, exportable to Obsidian or Markdown.",
+              },
+              {
+                item: "Production-log updates + Discord community",
+                detail: "Follow the build from prototype to production, with the rest of the line.",
+              },
+              {
+                item: "A numbered Founder unit",
+                detail: "Founder Edition units are numbered. Your number is yours.",
+              },
+            ].map((row) => (
+              <div
+                key={row.item}
+                className="flex items-start gap-4 py-4 border-b border-[#303A48]/70 last:border-b-0"
+              >
+                <span className="mt-1 w-7 h-7 rounded-full bg-[#D83A50]/15 border border-[#D83A50]/40 flex items-center justify-center shrink-0">
+                  <Check size={15} className="text-[#D83A50]" />
+                </span>
+                <div>
+                  <p className="text-lg md:text-xl font-display font-bold text-white leading-snug">
+                    {row.item}
+                  </p>
+                  <p className="text-sm text-[#A5AFBD] font-light leading-relaxed">{row.detail}</p>
+                </div>
+              </div>
+            ))}
+
+            <div className="pt-7 space-y-2 text-center">
+              <p className="text-sm md:text-base font-mono text-[#778292] uppercase tracking-widest">
+                Standing Founder price after the waves: <span className="line-through">$199</span>
+              </p>
+              <p className="text-2xl md:text-4xl font-display font-black text-white leading-tight">
+                In line early: <span className="text-[#D83A50]">$89</span> for the first 10,{" "}
+                <span className="text-[#D83A50]">$109</span> for the next 100.
+              </p>
+              <p className="text-base md:text-lg text-[#A5AFBD] font-light">
+                Or the Maker Edition — same brain, printed body — <strong className="text-white">$79 flat</strong>, all campaign.
+              </p>
+            </div>
+          </div>
+
+          <div className="text-center">
+            <a
+              href="#reserve-form"
+              className="inline-flex items-center gap-3 px-10 py-5 md:px-12 md:py-5 rounded-2xl font-display font-black uppercase tracking-wide text-base md:text-xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_35px_rgba(255,64,90,0.35)]"
+            >
+              <span>Reserve my place — free</span>
+              <ChevronRight size={22} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════ 6. BRAIN LAYER ════════════════ */}
+      <section className="relative py-20 md:py-28 border-t border-[#D83A50]/40 bg-[#D83A50]/10">
+        <div className="max-w-[1100px] mx-auto px-6 md:px-12 text-center space-y-6">
+          <span className="text-[11px] font-mono text-[#D83A50] uppercase tracking-widest block">
+            The Brain Layer
+          </span>
+          <p className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tighter text-white leading-[1.0]">
+            They used brain science to trap you.{" "}
+            <span className="text-[#D83A50]">We used brain science to set you free.</span>
+          </p>
+          <p className="text-[#A5AFBD] text-base md:text-xl font-light max-w-3xl mx-auto leading-relaxed">
+            The feeds were engineered against your brain — dopamine, novelty, the next hit
+            always one swipe away. We sat with neurologists and brain scientists,
+            reverse-engineered the trap step by step, and built Nexus backwards from the
+            answers: no feed, no next swipe, no fight your willpower has to win alone.
+          </p>
+        </div>
+      </section>
+
+      {/* ════════════════ 7. THE LINE / PRICING ════════════════ */}
+      <section className="relative py-20 md:py-28 border-t border-[#303A48]">
+        <div className="max-w-[1300px] mx-auto px-6 md:px-12 space-y-12">
+          <div className="text-center space-y-4">
+            <span className="text-[11px] font-mono text-[#D83A50] uppercase tracking-widest block">
+              The line
+            </span>
+            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tighter text-white uppercase leading-[0.95]">
+              Early in line.<br />
+              <span className="text-[#D83A50]">Early in price.</span>
+            </h2>
+            <p className="text-[#A5AFBD] text-base md:text-lg font-light max-w-2xl mx-auto leading-relaxed">
+              The Founder Edition is CNC aluminium and numbered, sold in waves filled in
+              reservation order. When a wave is gone, it is gone. The Maker Edition — same
+              brain, printed body — never sells out.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+            {waveTiers.map((t) => (
+              <div
+                key={t.id}
+                className={`p-8 rounded-3xl border space-y-5 flex flex-col ${
+                  t.featured
+                    ? "border-[#D83A50] bg-[#1B222D] shadow-[0_0_35px_rgba(255,64,90,0.15)]"
+                    : "border-[#303A48] bg-[#11151C]"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`text-[10px] font-mono px-2.5 py-1 rounded border uppercase tracking-wider ${
+                      t.featured
+                        ? "border-[#D83A50]/40 bg-[#D83A50]/15 text-[#D83A50]"
+                        : "border-[#303A48] bg-[#080A0E] text-[#A5AFBD]"
+                    }`}
+                  >
+                    {t.badge}
+                  </span>
+                  <span className="text-[10px] font-mono text-[#778292] uppercase tracking-wider">
+                    {t.id === "maker-edition" ? "Maker" : "Founder"}
+                  </span>
+                </div>
+                <div>
+                  <span className="text-6xl lg:text-7xl font-display font-black text-[#D83A50] tracking-tight">
+                    {t.price}
+                  </span>
+                  {t.regularPrice && (
+                    <span className="text-sm font-mono text-[#778292] line-through ml-3">
+                      {t.regularPrice}
+                    </span>
+                  )}
+                </div>
+                <h3 className="font-display font-black text-xl text-white leading-snug uppercase">
+                  {t.shortName}
+                </h3>
+                <p className="text-[11px] font-mono text-[#778292] uppercase tracking-wider">
+                  {t.limit}
+                </p>
+                <p className="text-sm text-[#A5AFBD] font-light leading-relaxed">{t.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════ EARLY LINE BONUSES + CTA ════════════════ */}
+      <section className="relative pb-20 md:pb-28">
+        <div className="max-w-[1300px] mx-auto px-6 md:px-12 space-y-10">
+          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] px-7 py-8 md:px-10 space-y-5">
+            <span className="text-[11px] font-mono text-[#D83A50] uppercase tracking-widest block text-center">
+              Early line bonuses
+            </span>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+              {[
+                {
+                  title: "Numbered Founder unit",
+                  body: "Founder Edition units are numbered — early places, early numbers.",
+                },
+                {
+                  title: "Wave price locked by your place",
+                  body: "Your signup order is your price. Nobody who reserves after you can take your wave.",
+                },
+                {
+                  title: "First access to production logs",
+                  body: "The line sees the build first — prototypes, CNC runs, and shipping prep, before anyone else.",
+                },
+              ].map((b) => (
+                <div key={b.title} className="space-y-2 px-2">
+                  <p className="text-lg font-display font-bold text-white leading-snug">{b.title}</p>
+                  <p className="text-sm text-[#A5AFBD] font-light leading-relaxed">{b.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="text-center">
+            <a
+              href="#reserve-form"
+              className="inline-flex items-center gap-3 px-10 py-5 md:px-12 md:py-5 rounded-2xl font-display font-black uppercase tracking-wide text-base md:text-xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_35px_rgba(255,64,90,0.35)]"
+            >
+              <span>Reserve my place — free</span>
+              <ChevronRight size={22} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════ 8. RESERVATION FORM ════════════════ */}
+      <section
+        id="reserve-form"
+        className="relative py-20 md:py-28 border-t border-[#303A48] bg-[#11151C] scroll-mt-24"
+      >
+        <div className="max-w-[1100px] mx-auto px-6 md:px-12 space-y-12">
+          <div className="text-center space-y-4">
+            <span className="text-[11px] font-mono text-[#D83A50] uppercase tracking-widest block">
+              Free reservation
+            </span>
+            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tighter text-white uppercase leading-[0.95]">
+              Reserve your<br />
+              <span className="text-[#D83A50]">place in line.</span>
+            </h2>
+            <p className="text-[#A5AFBD] text-base md:text-lg font-light max-w-2xl mx-auto leading-relaxed">
+              Reserving also gets you the free <strong className="text-white">7-Day Dopamine Reset</strong> guide —
+              seven days of small, physical resets you can start tonight, before your Ring even ships.
+            </p>
+          </div>
+
+          {/* Risk reversal */}
+          <div className="rounded-3xl border border-[#35C98A]/40 bg-[#35C98A]/10 px-7 py-7 md:px-10 text-center space-y-2">
+            <p className="text-xl md:text-2xl font-display font-black text-white leading-snug">
+              Free to reserve. Nothing is charged today.
+            </p>
+            <p className="text-sm md:text-base text-[#A5AFBD] font-light leading-relaxed max-w-3xl mx-auto">
+              Kickstarter is all-or-nothing — if the campaign doesn&apos;t fund, you pay nothing.
+              And you can leave the line any time with one click in any email we send.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {HOW_IT_WORKS.map((s) => (
+              <div
+                key={s.step}
+                className="p-7 rounded-3xl border border-[#303A48] bg-[#080A0E] space-y-3"
+              >
+                <span className="text-3xl font-display font-black text-[#D83A50]">{s.step}</span>
+                <h3 className="text-lg font-display font-bold text-white leading-snug">{s.title}</h3>
+                <p className="text-sm text-[#A5AFBD] font-light leading-relaxed">{s.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-3xl border border-[#303A48] bg-[#080A0E] p-7 sm:p-10 space-y-10 shadow-2xl">
+            {/* Edition choice */}
+            <div className="space-y-5">
+              <div className="flex items-center justify-between">
+                <h3 className="text-2xl md:text-3xl font-display font-black text-white uppercase">
+                  1 · Choose your edition
+                </h3>
                 <span className="text-xs font-mono text-[#A5AFBD]">Free reservation</span>
               </div>
 
-              <div className="space-y-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <button
                   type="button"
                   onClick={() => setEdition("founder")}
-                  className={`w-full p-5 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between gap-4 cursor-pointer ${
+                  className={`p-6 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
                     edition === "founder"
-                      ? "border-[#D83A50] bg-[#1B222D] shadow-[0_0_20px_rgba(255,64,90,0.1)]"
-                      : "border-[#303A48] bg-[#080A0E] hover:border-[#A5AFBD]/40"
+                      ? "border-[#D83A50] bg-[#1B222D] shadow-[0_0_25px_rgba(255,64,90,0.12)]"
+                      : "border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/40"
                   }`}
                 >
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-display font-bold text-base text-white">
-                        Founder Edition — Wave Line
-                      </span>
-                      <span className="text-[9px] font-mono px-2 py-0.5 rounded border border-[#D83A50]/40 bg-[#D83A50]/15 text-[#D83A50]">
-                        Aluminium · Numbered
-                      </span>
-                    </div>
-                    <p className="text-xs text-[#A5AFBD] font-light">
-                      CNC aluminium, numbered Founder unit. Your place in line decides your
-                      wave: first 10 at $89, next 100 at $109, then $199.
-                    </p>
-                    <p className="text-[10px] font-mono text-[#778292] pt-1">
-                      Est. Delivery Jul 2027 · Worldwide shipping charged separately after the campaign
-                    </p>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <span className="text-lg font-mono font-bold text-[#D83A50] block">$89–$199</span>
-                    <span className="text-[10px] font-mono text-[#778292]">by position</span>
-                  </div>
+                  <span className="font-display font-black text-xl text-white block">
+                    Founder Edition — Wave Line
+                  </span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-[#D83A50]/40 bg-[#D83A50]/15 text-[#D83A50] inline-block mt-2">
+                    Aluminium · Numbered
+                  </span>
+                  <span className="text-sm text-[#A5AFBD] font-light block mt-3 leading-relaxed">
+                    CNC aluminium, numbered Founder unit. Your place in line decides your
+                    wave: first 10 at $89, next 100 at $109, then $199.
+                  </span>
+                  <span className="text-3xl font-display font-black text-[#D83A50] block mt-4">
+                    $89–$199
+                  </span>
+                  <span className="text-[10px] font-mono text-[#778292] block mt-1">
+                    by position · Est. delivery Jul 2027 · Shipping charged separately after the campaign
+                  </span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setEdition("maker")}
-                  className={`w-full p-5 rounded-2xl border text-left transition-all duration-200 flex items-center justify-between gap-4 cursor-pointer ${
+                  className={`p-6 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
                     edition === "maker"
-                      ? "border-[#D83A50] bg-[#1B222D] shadow-[0_0_20px_rgba(255,64,90,0.1)]"
-                      : "border-[#303A48] bg-[#080A0E] hover:border-[#A5AFBD]/40"
+                      ? "border-[#D83A50] bg-[#1B222D] shadow-[0_0_25px_rgba(255,64,90,0.12)]"
+                      : "border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/40"
                   }`}
                 >
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-display font-bold text-base text-white">
-                        {makerTier?.name ?? "Maker Edition — Nexus & App"}
-                      </span>
-                      <span className="text-[9px] font-mono px-2 py-0.5 rounded border border-[#303A48] bg-[#11151C] text-[#A5AFBD]">
-                        {makerTier?.badge ?? "Same Brain · Printed Body"}
-                      </span>
-                    </div>
-                    <p className="text-xs text-[#A5AFBD] font-light">
-                      The same brain and all six features in an assembled 3D-printed body.
-                      $79 flat, unlimited — no line, no waves, it stays for the whole campaign.
-                    </p>
-                    <p className="text-[10px] font-mono text-[#778292] pt-1">
-                      Est. Delivery Jul 2027 · Worldwide shipping charged separately after the campaign
-                    </p>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <span className="text-lg font-mono font-bold text-[#D83A50] block">
-                      {makerTier?.price ?? "$79"}
-                    </span>
-                    <span className="text-[10px] font-mono text-[#778292]">flat, always</span>
-                  </div>
+                  <span className="font-display font-black text-xl text-white block">
+                    {makerTier?.name ?? "Maker Edition — Nexus & App"}
+                  </span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-[#303A48] bg-[#080A0E] text-[#A5AFBD] inline-block mt-2">
+                    {makerTier?.badge ?? "Same Brain · Printed Body"}
+                  </span>
+                  <span className="text-sm text-[#A5AFBD] font-light block mt-3 leading-relaxed">
+                    The same brain and all six features in an assembled 3D-printed body.
+                    $79 flat, unlimited — no line, no waves, it stays for the whole campaign.
+                  </span>
+                  <span className="text-3xl font-display font-black text-[#D83A50] block mt-4">
+                    {makerTier?.price ?? "$79"}
+                  </span>
+                  <span className="text-[10px] font-mono text-[#778292] block mt-1">
+                    flat, always · Est. delivery Jul 2027 · Shipping charged separately after the campaign
+                  </span>
                 </button>
               </div>
             </div>
 
-            {/* 2. Finish Selection */}
-            <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-8 space-y-6">
+            {/* Finish choice */}
+            <div className="space-y-5">
               <div className="flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-widest block">
-                    Step 02
-                  </span>
-                  <h3 className="text-xl font-display font-bold text-white">
-                    Choose Your Finish
-                  </h3>
-                </div>
+                <h3 className="text-2xl md:text-3xl font-display font-black text-white uppercase">
+                  2 · Choose your finish
+                </h3>
                 <span className="text-xs font-mono text-[#A5AFBD]">{finish.name}</span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {KICKSTARTER_FINISHES.map((f, i) => {
                   const isActive = selectedFinish === i;
                   return (
@@ -370,99 +929,115 @@ export default function ReservePage() {
                       key={f.id}
                       type="button"
                       onClick={() => setSelectedFinish(i)}
-                      className={`p-4 rounded-2xl border text-left transition-all duration-200 relative overflow-hidden cursor-pointer ${
+                      className={`p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
                         isActive
                           ? "border-[#D83A50] bg-[#1B222D] shadow-[0_0_20px_rgba(255,64,90,0.15)]"
-                          : "border-[#303A48] bg-[#080A0E] hover:border-[#A5AFBD]/40"
+                          : "border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/40"
                       }`}
                     >
-                      <div className="flex items-center gap-2 mb-3">
-                        <div
-                          className="w-4 h-4 rounded-full border border-white/20"
+                      <span className="flex items-center gap-2 mb-3">
+                        <span
+                          className="w-5 h-5 rounded-full border border-white/20 inline-block"
                           style={{ backgroundColor: f.color }}
                         />
-                        <div
-                          className="w-2 h-2 rounded-full"
+                        <span
+                          className="w-2.5 h-2.5 rounded-full inline-block"
                           style={{ backgroundColor: f.accent }}
                         />
-                      </div>
-                      <p className="font-display font-bold text-xs text-white leading-snug">
+                      </span>
+                      <span className="font-display font-bold text-base text-white leading-snug block">
                         {f.name}
-                      </p>
+                      </span>
                     </button>
                   );
                 })}
               </div>
 
-              <p className="text-xs text-[#A5AFBD] font-light leading-relaxed border-l-2 border-[#D83A50] pl-3">
+              <p className="text-sm text-[#A5AFBD] font-light leading-relaxed border-l-2 border-[#D83A50] pl-4">
                 {finish.desc}
               </p>
               {edition === "maker" && (
-                <p className="text-xs text-[#778292] font-light leading-relaxed">
+                <p className="text-sm text-[#778292] font-light leading-relaxed">
                   Finishes are a Founder Edition choice — the Maker Edition is a 3D-printed
                   body. Your finish pick is kept on file in case you move up to aluminium.
                 </p>
               )}
             </div>
-          </div>
 
-          {/* RIGHT: Reservation Form (5 cols) */}
-          <div className="lg:col-span-5 sticky top-28 space-y-6">
-            <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-6 sm:p-8 space-y-6 shadow-2xl">
-              <div className="flex items-center justify-between border-b border-[#303A48] pb-4">
-                <div>
-                  <span className="text-[10px] font-mono text-[#A5AFBD] uppercase tracking-widest block">
-                    Your Reservation · {finish.name}
-                  </span>
-                  <p className="font-display font-bold text-lg text-white">{selectedTierName}</p>
-                </div>
-                <span className="text-right text-sm font-mono font-bold text-[#D83A50]">
-                  {edition === "maker" ? selectedPrice : "Wave price"}
-                  {edition === "founder" && (
-                    <span className="block text-[10px] font-normal text-[#778292]">
-                      {selectedPrice}
-                    </span>
-                  )}
+            {/* Email form */}
+            <div className="space-y-5 border-t border-[#303A48] pt-10">
+              <h3 className="text-2xl md:text-3xl font-display font-black text-white uppercase">
+                3 · Hold your place
+              </h3>
+
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span className="text-sm font-mono text-[#A5AFBD] uppercase tracking-widest">
+                  Your reservation · {finish.name}
                 </span>
+                <span className="font-display font-bold text-lg text-white">{selectedTierName}</span>
+                <span className="text-sm font-mono font-bold text-[#D83A50]">{selectedPrice}</span>
               </div>
 
-              <div className="border-t border-[#303A48] pt-1">
-                {submitted ? (
-                  <div className="space-y-4 p-5 rounded-2xl border border-[#35C98A]/30 bg-[#35C98A]/10 text-center">
-                    <CheckCircle2 size={32} className="text-[#35C98A] mx-auto" />
-                    <h4 className="text-lg font-display font-bold text-white">
-                      Your place is held.
-                    </h4>
-                    <p className="text-xs text-[#A5AFBD] font-light leading-relaxed">
-                      We recorded{" "}
-                      <span className="font-mono text-white font-semibold">{email}</span> in
-                      signup order for the{" "}
-                      <span className="text-white font-semibold">{selectedTierName}</span> (
-                      {finish.name}). On launch day we email the line first, in order — you
-                      will get your own window to claim your wave price before it opens to
-                      everyone. Nothing has been charged.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSubmitted(false);
-                        setEmail("");
-                        setName("");
-                      }}
-                      className="mt-2 px-5 py-2.5 rounded-xl border border-[#303A48] bg-[#1B222D] text-xs font-mono text-white hover:border-[#A5AFBD] transition-colors cursor-pointer"
-                    >
-                      Reserve another email
-                    </button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    {errorMessage && (
-                      <div className="p-3 rounded-xl border border-red-500/40 bg-red-500/10 text-red-200 text-xs flex items-start gap-2">
-                        <AlertCircle size={15} className="shrink-0 text-red-400 mt-0.5" />
-                        <span>{errorMessage}</span>
-                      </div>
-                    )}
+              {submitted ? (
+                <div className="space-y-4 p-8 rounded-2xl border border-[#35C98A]/30 bg-[#35C98A]/10 text-center">
+                  <CheckCircle2 size={40} className="text-[#35C98A] mx-auto" />
+                  <h4 className="text-2xl font-display font-black text-white">
+                    Your place is held.
+                  </h4>
+                  <p className="text-sm md:text-base text-[#A5AFBD] font-light leading-relaxed max-w-xl mx-auto">
+                    We recorded{" "}
+                    <span className="font-mono text-white font-semibold">{email}</span> in
+                    signup order for the{" "}
+                    <span className="text-white font-semibold">{selectedTierName}</span> (
+                    {finish.name}). On launch day we email the line first, in order — you
+                    will get your own window to claim your wave price before it opens to
+                    everyone. Nothing has been charged.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setEmail("");
+                      setName("");
+                    }}
+                    className="mt-2 px-5 py-2.5 rounded-xl border border-[#303A48] bg-[#1B222D] text-xs font-mono text-white hover:border-[#A5AFBD] transition-colors cursor-pointer"
+                  >
+                    Reserve another email
+                  </button>
 
+                  <div className="pt-5 mt-2 border-t border-[#303A48]/60 space-y-3">
+                    <p className="text-sm font-display font-bold text-white">
+                      Know someone who needs this?
+                    </p>
+                    <p className="text-xs text-[#A5AFBD] font-light leading-relaxed">
+                      Send them the link — their place in line is theirs to hold, free, same
+                      as yours. No rewards, no games; just pass it on.
+                    </p>
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                      <span className="font-mono text-xs text-[#A5AFBD] bg-[#080A0E] border border-[#303A48] rounded-xl px-4 py-3 break-all">
+                        https://nexusring.tech/reserve
+                      </span>
+                      <button
+                        type="button"
+                        onClick={handleCopyLink}
+                        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-xs tracking-wide text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 cursor-pointer shrink-0"
+                      >
+                        <Copy size={14} />
+                        <span>{copied ? "Link copied!" : "Copy link"}</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  {errorMessage && (
+                    <div className="p-4 rounded-xl border border-red-500/40 bg-red-500/10 text-red-200 text-sm flex items-start gap-2">
+                      <AlertCircle size={17} className="shrink-0 text-red-400 mt-0.5" />
+                      <span>{errorMessage}</span>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <label
                         htmlFor="reserve-name"
@@ -476,7 +1051,7 @@ export default function ReservePage() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Your name"
-                        className="w-full bg-[#080A0E] border border-[#303A48] rounded-xl px-4 py-3 text-white placeholder-[#475569] focus:outline-none focus:border-[#D83A50] text-sm font-mono transition-colors"
+                        className="w-full bg-[#11151C] border border-[#303A48] rounded-xl px-5 py-4 text-white placeholder-[#475569] focus:outline-none focus:border-[#D83A50] text-base font-mono transition-colors"
                       />
                     </div>
 
@@ -497,41 +1072,48 @@ export default function ReservePage() {
                         }}
                         placeholder="you@domain.com"
                         required
-                        className="w-full bg-[#080A0E] border border-[#303A48] rounded-xl px-4 py-3 text-white placeholder-[#475569] focus:outline-none focus:border-[#D83A50] text-sm font-mono transition-colors"
+                        className="w-full bg-[#11151C] border border-[#303A48] rounded-xl px-5 py-4 text-white placeholder-[#475569] focus:outline-none focus:border-[#D83A50] text-base font-mono transition-colors"
                       />
                     </div>
+                  </div>
 
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full py-4 rounded-xl font-bold text-sm tracking-wide text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_25px_rgba(255,64,90,0.35)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-                    >
-                      {isSubmitting ? (
-                        <span>Holding your place...</span>
-                      ) : (
-                        <>
-                          <span>Reserve my place — free</span>
-                          <ChevronRight size={16} />
-                        </>
-                      )}
-                    </button>
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full py-5 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_35px_rgba(255,64,90,0.35)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    {isSubmitting ? (
+                      <span>Holding your place...</span>
+                    ) : (
+                      <>
+                        <span>Reserve my place — free</span>
+                        <ChevronRight size={22} />
+                      </>
+                    )}
+                  </button>
 
-                    <p className="text-[11px] text-[#778292] font-light leading-relaxed text-center">
-                      No payment, no deposit, nothing charged today. You pay only if you
-                      pledge on Kickstarter — and Kickstarter charges only if the campaign
-                      funds.
-                    </p>
-                  </form>
-                )}
-              </div>
+                  <p className="text-xs md:text-sm text-[#778292] font-light leading-relaxed text-center">
+                    No payment, no deposit, nothing charged today. You pay only if you
+                    pledge on Kickstarter — and Kickstarter charges only if the campaign
+                    funds.
+                  </p>
+                  <p className="text-xs md:text-sm text-[#778292] font-light leading-relaxed text-center">
+                    Your reservation includes the free <span className="text-[#A5AFBD]">7-Day Dopamine Reset</span> guide —
+                    we&apos;ll email it to you.
+                  </p>
+                  <p className="text-[11px] font-mono text-[#778292] text-center tracking-wide">
+                    Launch emails only. No spam. We never sell data.
+                  </p>
+                </form>
+              )}
 
-              <div className="space-y-2 pt-3 border-t border-[#303A48] text-xs font-mono text-[#A5AFBD]">
+              <div className="space-y-2 pt-2 text-sm font-mono text-[#A5AFBD]">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck size={14} className="text-[#35C98A]" />
+                  <ShieldCheck size={16} className="text-[#35C98A]" />
                   <span>Free reservation · No deposit · Cancel anytime by unsubscribing</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Info size={14} className="text-[#D83A50]" />
+                  <Info size={16} className="text-[#D83A50]" />
                   <span>Est. hardware delivery Jul 2027 · Shipping charged separately after the campaign</span>
                 </div>
               </div>
@@ -540,117 +1122,72 @@ export default function ReservePage() {
         </div>
       </section>
 
-      {/* HOW THE LINE WORKS */}
-      <section className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-28">
-        <div className="text-center space-y-3 mb-10">
-          <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-widest block">
-            How The Line Works
-          </span>
-          <h2 className="text-3xl md:text-4xl font-display font-black tracking-tight text-white">
-            THREE STEPS. NO GAMES.
-          </h2>
-        </div>
+      {/* ════════════════ 9. FAQ ════════════════ */}
+      <section className="relative py-20 md:py-28 border-t border-[#303A48]">
+        <div className="max-w-[900px] mx-auto px-6 md:px-12 space-y-12">
+          <div className="text-center space-y-4">
+            <span className="text-[11px] font-mono text-[#D83A50] uppercase tracking-widest block">
+              Questions
+            </span>
+            <h2 className="text-4xl sm:text-6xl font-display font-black tracking-tighter text-white uppercase leading-[0.95]">
+              Before you ask.
+            </h2>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {HOW_IT_WORKS.map((s) => (
-            <div
-              key={s.step}
-              className="p-6 rounded-3xl border border-[#303A48] bg-[#11151C] space-y-3"
-            >
-              <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-widest block">
-                {s.step}
-              </span>
-              <h3 className="text-lg font-display font-bold text-white leading-snug">{s.title}</h3>
-              <p className="text-xs text-[#A5AFBD] font-light leading-relaxed">{s.body}</p>
-            </div>
-          ))}
+          <div className="space-y-4">
+            {[...EXTRA_FAQS, ...KICKSTARTER_FAQS].map((faq) => (
+              <div
+                key={faq.q}
+                className="p-7 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-2.5"
+              >
+                <h3 className="text-lg md:text-xl font-display font-bold text-white">{faq.q}</h3>
+                <p className="text-sm md:text-base text-[#A5AFBD] font-light leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* BRAIN LAYER STRIP */}
-      <section className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-28">
-        <div className="rounded-3xl border border-[#D83A50]/40 bg-[#D83A50]/10 px-8 py-10 text-center space-y-3">
-          <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-widest block">
-            The Brain Layer
-          </span>
-          <p className="text-2xl md:text-3xl font-display font-black tracking-tight text-white leading-snug">
-            They used brain science to trap you. We used brain science to set you free.
+      {/* ════════════════ 10. FINAL CTA ════════════════ */}
+      <section className="relative py-24 md:py-36 border-t border-[#303A48] bg-[#11151C]">
+        <div className="max-w-[1200px] mx-auto px-6 md:px-12 text-center space-y-10">
+          <h2 className="text-6xl sm:text-7xl lg:text-8xl xl:text-9xl font-display font-black tracking-tighter text-white uppercase leading-[0.95]">
+            Less Scroll.
+            <br />
+            <span className="text-[#D83A50]">More Life.</span>
+          </h2>
+          <p className="text-[#A5AFBD] text-lg md:text-xl font-light max-w-2xl mx-auto leading-relaxed">
+            The line is forming now. The first ten places pay $89. Everyone after pays more.
+            Your place costs nothing to hold.
+          </p>
+          <a
+            href="#reserve-form"
+            className="inline-flex items-center gap-3 px-10 py-5 md:px-14 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-2xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_45px_rgba(255,64,90,0.4)]"
+          >
+            <span>Reserve my place — free</span>
+            <ChevronRight size={26} />
+          </a>
+          <p className="text-xs font-mono text-[#778292]">
+            Nexus Ring · Kickstarter Prelaunch January 1, 2027 · Windows · macOS · Linux · Android · Zero subscriptions
           </p>
         </div>
       </section>
 
-      {/* SIX FEATURES */}
-      <section className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-28">
-        <div className="text-center space-y-3 mb-10">
-          <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-widest block">
-            What It Does
-          </span>
-          <h2 className="text-3xl md:text-4xl font-display font-black tracking-tight text-white">
-            THE SIX FEATURES, IN PLAIN WORDS.
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {SIX_FEATURES.map((f, i) => (
-            <div
-              key={f.title}
-              className="h-full p-6 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-3"
-            >
-              <span className="text-[10px] font-mono text-[#D83A50] tracking-widest">
-                FEATURE 0{i + 1}
-              </span>
-              <h3 className="text-base font-display font-bold text-white leading-snug">
-                {f.title}
-              </h3>
-              <p className="text-xs text-[#A5AFBD] leading-relaxed">{f.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* WORKS WITH */}
-      <section className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-28">
-        <div className="rounded-3xl border border-[#303A48] bg-[#11151C] px-8 py-8 text-center space-y-3">
-          <span className="text-[10px] font-mono text-[#A5AFBD] uppercase tracking-widest block">
-            Works With
-          </span>
-          <p className="text-lg font-display font-bold text-white tracking-wide">
-            Windows · macOS · Linux · Android
+      {/* ════════════════ STICKY CTA ════════════════ */}
+      <div className="fixed inset-x-0 bottom-0 md:bottom-auto md:top-20 z-40 border-t md:border-t-0 md:border-b border-[#303A48] bg-[#080A0E]/95 backdrop-blur px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <div className="max-w-[1300px] mx-auto flex items-center justify-between gap-4">
+          <p className="hidden sm:block text-xs md:text-sm font-mono text-[#A5AFBD] tracking-wide">
+            <span className="text-white font-bold">NEXUS RING</span> · First 10 @ $89 · Maker $79 flat
           </p>
-          <p className="text-xs text-[#778292] font-light">
-            iPhone is not in the launch version — phone sync at launch is Android only, while
-            desktop modes work fully on Mac, Windows, and Linux.
-          </p>
+          <a
+            href="#reserve-form"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 md:px-8 rounded-xl font-display font-black uppercase tracking-wide text-sm md:text-base text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_25px_rgba(255,64,90,0.35)]"
+          >
+            <span>Reserve my place — free</span>
+            <ChevronRight size={18} />
+          </a>
         </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="relative max-w-[900px] mx-auto px-6 md:px-12">
-        <div className="text-center space-y-3 mb-10">
-          <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-widest block">
-            Questions
-          </span>
-          <h2 className="text-3xl md:text-4xl font-display font-black tracking-tight text-white">
-            BEFORE YOU ASK.
-          </h2>
-        </div>
-
-        <div className="space-y-4">
-          {[...EXTRA_FAQS, ...KICKSTARTER_FAQS].map((faq) => (
-            <div
-              key={faq.q}
-              className="p-6 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-2"
-            >
-              <h3 className="text-base font-display font-bold text-white">{faq.q}</h3>
-              <p className="text-sm text-[#A5AFBD] font-light leading-relaxed">{faq.a}</p>
-            </div>
-          ))}
-        </div>
-
-        <p className="text-center text-xs font-mono text-[#778292] mt-14">
-          Less Scroll. More Life. — Nexus Ring · Kickstarter Prelaunch January 1, 2027
-        </p>
-      </section>
+      </div>
     </main>
   );
 }
