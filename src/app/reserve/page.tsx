@@ -20,6 +20,7 @@ import {
   KICKSTARTER_TIERS,
   type KickstarterTier,
 } from "@/lib/kickstarter-data";
+import { trackEvent } from "@/lib/analytics";
 
 const WAVE_IDS = ["early-bird", "kickstarter-special", "founder", "maker-edition"];
 
@@ -192,6 +193,7 @@ export default function ReservePage() {
       }
 
       setSubmitted(true);
+      trackEvent("generate_lead", { edition });
     } catch (err: unknown) {
       const msg =
         err instanceof Error
@@ -261,6 +263,7 @@ export default function ReservePage() {
           <div className="space-y-4">
             <a
               href="#reserve-form"
+              onClick={() => trackEvent("reserve_cta_click", { location: "hero" })}
               className="inline-flex items-center gap-3 px-10 py-5 md:px-14 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-2xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_45px_rgba(255,64,90,0.4)]"
             >
               <span>Reserve my place — free</span>
@@ -335,16 +338,30 @@ export default function ReservePage() {
             </h2>
           </div>
 
-          <div className="rounded-3xl overflow-hidden border border-[#303A48] bg-black shadow-2xl">
-            <video
-              controls
-              preload="none"
-              poster="/images/kickstarter/ks-hero-poster.png"
-              className="w-full aspect-video block"
-            >
-              <source src="/videos/nexus-promo-30s.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
+          {/* Video placeholder — the 30-second film will be dropped in here. */}
+          <div className="relative rounded-3xl overflow-hidden border border-[#303A48] bg-black shadow-2xl">
+            <div className="relative w-full aspect-video">
+              <Image
+                src="/images/kickstarter/ks-hero-poster.png"
+                alt="Nexus Ring — the 30-second film is coming soon"
+                fill
+                className="object-cover opacity-40"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/40" />
+              <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 space-y-5">
+                <span className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-[#D83A50] flex items-center justify-center shadow-[0_0_45px_rgba(255,64,90,0.5)]">
+                  <Play size={38} className="text-white translate-x-0.5" fill="currentColor" />
+                </span>
+                <p className="font-display font-black uppercase tracking-tight text-white text-2xl sm:text-4xl lg:text-5xl leading-tight">
+                  The 30-second film
+                  <br />
+                  drops here
+                </p>
+                <p className="text-sm md:text-base font-mono text-[#A5AFBD]">
+                  Video coming soon — the Nexus Ring story in half a minute.
+                </p>
+              </div>
+            </div>
           </div>
 
           <p className="text-center text-sm md:text-base font-mono text-[#778292]">
@@ -453,6 +470,7 @@ export default function ReservePage() {
           <div className="text-center pt-2">
             <a
               href="#reserve-form"
+              onClick={() => trackEvent("reserve_cta_click", { location: "mid" })}
               className="inline-flex items-center gap-3 px-10 py-5 md:px-12 md:py-5 rounded-2xl font-display font-black uppercase tracking-wide text-base md:text-xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_35px_rgba(255,64,90,0.35)]"
             >
               <span>Reserve my place — free</span>
@@ -666,6 +684,7 @@ export default function ReservePage() {
           <div className="text-center">
             <a
               href="#reserve-form"
+              onClick={() => trackEvent("reserve_cta_click", { location: "mid" })}
               className="inline-flex items-center gap-3 px-10 py-5 md:px-12 md:py-5 rounded-2xl font-display font-black uppercase tracking-wide text-base md:text-xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_35px_rgba(255,64,90,0.35)]"
             >
               <span>Reserve my place — free</span>
@@ -792,6 +811,7 @@ export default function ReservePage() {
           <div className="text-center">
             <a
               href="#reserve-form"
+              onClick={() => trackEvent("reserve_cta_click", { location: "mid" })}
               className="inline-flex items-center gap-3 px-10 py-5 md:px-12 md:py-5 rounded-2xl font-display font-black uppercase tracking-wide text-base md:text-xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_35px_rgba(255,64,90,0.35)]"
             >
               <span>Reserve my place — free</span>
@@ -1162,6 +1182,7 @@ export default function ReservePage() {
           </p>
           <a
             href="#reserve-form"
+            onClick={() => trackEvent("reserve_cta_click", { location: "final" })}
             className="inline-flex items-center gap-3 px-10 py-5 md:px-14 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-2xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_45px_rgba(255,64,90,0.4)]"
           >
             <span>Reserve my place — free</span>
@@ -1181,6 +1202,7 @@ export default function ReservePage() {
           </p>
           <a
             href="#reserve-form"
+            onClick={() => trackEvent("reserve_cta_click", { location: "sticky" })}
             className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 md:px-8 rounded-xl font-display font-black uppercase tracking-wide text-sm md:text-base text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_25px_rgba(255,64,90,0.35)]"
           >
             <span>Reserve my place — free</span>

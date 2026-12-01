@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { ArrowRight, CheckCircle2, ShieldCheck, AlertCircle } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 interface WaitlistFormProps {
   tierName?: string;
@@ -51,6 +52,7 @@ export default function WaitlistForm({
       }
 
       setSubmitted(true);
+      trackEvent("generate_lead", { source, tier: tierName });
       if (onSuccess) onSuccess();
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Something went wrong. Please try again.";
