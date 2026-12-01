@@ -20,7 +20,7 @@ import {
   KICKSTARTER_TIERS,
   type KickstarterTier,
 } from "@/lib/kickstarter-data";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, VIP_PAYMENT_LINK } from "@/lib/analytics";
 
 const WAVE_IDS = ["early-bird", "kickstarter-special", "founder", "maker-edition"];
 
@@ -84,13 +84,13 @@ const SIX_FEATURES = [
 const HOW_IT_WORKS = [
   {
     step: "01",
-    title: "Reserve free today",
-    body: "Leave your email and pick your edition. Reserving costs nothing and charges nothing — it simply holds your place in signup order.",
+    title: "Claim your place — VIP or free",
+    body: "Go VIP with a $1 refundable deposit for a priority place ahead of the free list, or reserve free with just your email. Either way, pick your edition and your place is held in signup order.",
   },
   {
     step: "02",
     title: "We email the line first, in order",
-    body: "On launch day, the Kickstarter link goes to the reservation line before anyone else — in the order places were held. Each person gets a window to claim their wave price before the next price opens to everyone.",
+    body: "On launch day, the Kickstarter link goes to the reservation line before anyone else — VIPs get their early-warning email 24 hours before the public link, then the line is served in the order places were held. Each person gets a window to claim their wave price before the next price opens to everyone.",
   },
   {
     step: "03",
@@ -101,12 +101,20 @@ const HOW_IT_WORKS = [
 
 const EXTRA_FAQS = [
   {
+    q: "How does the $1 VIP reservation work?",
+    a: "You pay a one-time $1 deposit, securely through Stripe. It holds a priority place in the wave line — VIPs are served first, ahead of the free list, in signup order. The $1 is a deposit, not the product price: it is refunded in full when you pledge on Kickstarter on launch day, and you can ask for it back any time before launch, no questions asked. VIPs also get the launch link 24 hours before the public link.",
+  },
+  {
+    q: "Is the free reservation still real?",
+    a: "Yes — completely. Free reservations are honoured in signup order, right after the VIP line. You get the launch email and your own window to claim your wave price, and reserving free costs nothing and charges nothing. VIP simply puts you ahead of the free list.",
+  },
+  {
     q: "What if my wave sells out before my window?",
     a: "You keep the next best price. If the $89 Early Bird wave fills before your claim window, your place rolls to the $109 Kickstarter Special wave; if that fills, the Founder Edition is $199. Your reservation order never changes — you are always ahead of the public, and we will tell you honestly which wave your window lands in.",
   },
   {
     q: "When do I actually pay?",
-    a: "On Kickstarter, when you pledge — nothing is charged today and there is no deposit. Kickstarter is all-or-nothing: your card is only charged if the campaign reaches its funding goal. Shipping and any applicable taxes are charged separately after the campaign, at real cost, through the pledge manager.",
+    a: "On Kickstarter, when you pledge. The only money that can move before that is the optional VIP reservation — a one-time $1 deposit through Stripe, refunded in full when you pledge on launch day, or any time you ask before launch. Kickstarter itself is all-or-nothing: your pledge is only charged if the campaign reaches its funding goal. Shipping and any applicable taxes are charged separately after the campaign, at real cost, through the pledge manager.",
   },
   {
     q: "Maker Edition or Founder Edition — what is the difference?",
@@ -142,6 +150,7 @@ export default function ReservePage() {
   const countdown = useCountdown();
   const [copied, setCopied] = useState(false);
   const [edition, setEdition] = useState<"founder" | "maker">("founder");
+  const [path, setPath] = useState<"vip" | "free">("vip");
   const [selectedFinish, setSelectedFinish] = useState(0);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -174,7 +183,7 @@ export default function ReservePage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          type: "reservation",
+          type: path,
           name: name.trim() || undefined,
           email: email.trim(),
           tier: selectedTierName,
@@ -193,7 +202,7 @@ export default function ReservePage() {
       }
 
       setSubmitted(true);
-      trackEvent("generate_lead", { edition });
+      trackEvent("generate_lead", { edition, path });
     } catch (err: unknown) {
       const msg =
         err instanceof Error
@@ -261,16 +270,28 @@ export default function ReservePage() {
           </p>
 
           <div className="space-y-4">
-            <a
-              href="#reserve-form"
-              onClick={() => trackEvent("reserve_cta_click", { location: "hero" })}
-              className="inline-flex items-center gap-3 px-10 py-5 md:px-14 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-2xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_45px_rgba(255,64,90,0.4)]"
-            >
-              <span>Reserve my place — free</span>
-              <ChevronRight size={26} />
-            </a>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a
+                href="#choose-path"
+                onClick={() => trackEvent("vip_cta_click", { location: "hero" })}
+                className="inline-flex items-center gap-3 px-10 py-5 md:px-14 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-2xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_45px_rgba(255,64,90,0.4)]"
+              >
+                <span>Become a VIP — $1</span>
+                <ChevronRight size={26} />
+              </a>
+              <a
+                href="#reserve-form"
+                onClick={() => {
+                  setPath("free");
+                  trackEvent("reserve_cta_click", { location: "hero" });
+                }}
+                className="inline-flex items-center gap-2 px-8 py-4 md:py-5 rounded-2xl font-display font-bold uppercase tracking-wide text-sm md:text-base text-white border border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/50 transition-all duration-200"
+              >
+                <span>Reserve free</span>
+              </a>
+            </div>
             <p className="text-xs md:text-sm font-mono text-[#778292] tracking-wide">
-              Free to reserve · Nothing charged today · Kickstarter Prelaunch Jan 1, 2027
+              VIP $1 deposit — fully refundable any time · Free reservation always open · Kickstarter Prelaunch Jan 1, 2027
             </p>
             <p className="text-[11px] md:text-xs font-mono text-[#A5AFBD] tracking-[0.2em] uppercase pt-2">
               100% Local Privacy · Zero Subscriptions · Lifetime Core Apps · Windows · Mac · Linux · Android
@@ -321,6 +342,159 @@ export default function ReservePage() {
               priority
               className="object-cover"
             />
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════ CHOOSE YOUR PLACE — VIP FIRST ════════════════ */}
+      <section
+        id="choose-path"
+        className="relative py-20 md:py-28 border-t border-[#303A48] scroll-mt-24"
+      >
+        <div className="max-w-[1200px] mx-auto px-6 md:px-12 space-y-12">
+          <div className="text-center space-y-4">
+            <span className="text-[11px] font-mono text-[#D83A50] uppercase tracking-widest block">
+              Choose your place
+            </span>
+            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tighter text-white uppercase leading-[0.95]">
+              Two ways in.<br />
+              <span className="text-[#D83A50]">VIP goes first.</span>
+            </h2>
+            <p className="text-[#A5AFBD] text-base md:text-lg font-light max-w-2xl mx-auto leading-relaxed">
+              The wave line is served in order — and VIPs stand ahead of the free list.
+              One dollar, fully refundable, puts you in front.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_1fr] gap-5 items-stretch pt-4">
+            {/* VIP card — dominant */}
+            <div className="relative p-8 md:p-10 rounded-3xl border-2 border-[#D83A50] bg-[#1B222D] shadow-[0_0_45px_rgba(255,64,90,0.2)] space-y-7">
+              <span className="absolute -top-3.5 left-8 text-[10px] font-mono font-bold px-3 py-1.5 rounded-full bg-[#D83A50] text-white uppercase tracking-widest">
+                Recommended
+              </span>
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <h3 className="text-2xl md:text-3xl font-display font-black text-white uppercase pt-1">
+                  VIP Reservation
+                </h3>
+                <div className="text-right">
+                  <span className="text-7xl md:text-8xl font-display font-black text-[#D83A50] tracking-tight leading-none">
+                    $1
+                  </span>
+                  <span className="block text-[10px] font-mono text-[#A5AFBD] uppercase tracking-wider mt-2">
+                    One-time · Fully refundable
+                  </span>
+                </div>
+              </div>
+
+              <p className="text-base md:text-lg text-[#F5F6F8] font-light leading-relaxed">
+                A one-dollar deposit that moves you to the front of the line — refunded in
+                full when you pledge on launch day, or any time you ask.
+              </p>
+
+              <ul className="space-y-3.5 text-sm md:text-base text-[#F5F6F8] font-light leading-relaxed">
+                {[
+                  "Priority place in the wave line — ahead of the entire free list",
+                  "Refunded in full when you pledge on launch day — or any time you ask, no questions",
+                  "VIP early-warning email 24 hours before the public link",
+                  "The free 7-Day Dopamine Reset guide",
+                  "Founding VIP status — marked in the line from day one",
+                ].map((benefit) => (
+                  <li key={benefit} className="flex gap-2.5">
+                    <Check size={17} className="text-[#D83A50] shrink-0 mt-0.5" />
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {VIP_PAYMENT_LINK ? (
+                <div className="space-y-3">
+                  <a
+                    href={VIP_PAYMENT_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent("vip_cta_click", { location: "choose" })}
+                    className="w-full inline-flex items-center justify-center gap-3 px-10 py-5 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_35px_rgba(255,64,90,0.4)]"
+                  >
+                    <span>Claim VIP — $1</span>
+                    <ChevronRight size={24} />
+                  </a>
+                  <p className="text-xs md:text-sm font-mono text-[#A5AFBD] text-center leading-relaxed">
+                    Paid securely via Stripe. The email you use at checkout is your place
+                    in the VIP line.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  <a
+                    href="#reserve-form"
+                    onClick={() => {
+                      setPath("vip");
+                      trackEvent("vip_cta_click", { location: "choose" });
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-3 px-10 py-5 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_35px_rgba(255,64,90,0.4)]"
+                  >
+                    <span>Get VIP first access</span>
+                    <ChevronRight size={24} />
+                  </a>
+                  <p className="text-xs md:text-sm font-mono text-[#A5AFBD] text-center leading-relaxed">
+                    VIP checkout opens shortly — VIP signups are emailed the payment link
+                    first.
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Free card — muted */}
+            <div className="p-8 md:p-10 rounded-3xl border border-[#303A48] bg-[#11151C] space-y-7 flex flex-col">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <h3 className="text-2xl md:text-3xl font-display font-black text-white uppercase pt-1">
+                  Free Reservation
+                </h3>
+                <div className="text-right">
+                  <span className="text-7xl md:text-8xl font-display font-black text-[#A5AFBD] tracking-tight leading-none">
+                    $0
+                  </span>
+                  <span className="block text-[10px] font-mono text-[#778292] uppercase tracking-wider mt-2">
+                    No deposit · No charge
+                  </span>
+                </div>
+              </div>
+
+              <p className="text-base md:text-lg text-[#A5AFBD] font-light leading-relaxed">
+                The original reservation. Your place is real and honoured — it simply
+                stands behind the VIP line.
+              </p>
+
+              <ul className="space-y-3.5 text-sm md:text-base text-[#A5AFBD] font-light leading-relaxed">
+                {[
+                  "A place in the wave line, after VIPs, in signup order",
+                  "Launch-day email when your window opens",
+                  "The free 7-Day Dopamine Reset guide",
+                ].map((benefit) => (
+                  <li key={benefit} className="flex gap-2.5">
+                    <Check size={17} className="text-[#778292] shrink-0 mt-0.5" />
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-auto space-y-3">
+                <a
+                  href="#reserve-form"
+                  onClick={() => {
+                    setPath("free");
+                    trackEvent("reserve_cta_click", { location: "choose" });
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-3 px-10 py-5 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-xl text-white border border-[#303A48] bg-[#080A0E] hover:border-[#A5AFBD]/50 transition-all duration-200"
+                >
+                  <span>Reserve free</span>
+                  <ChevronRight size={24} />
+                </a>
+                <p className="text-xs md:text-sm font-mono text-[#778292] text-center leading-relaxed">
+                  Nothing charged, ever, until you choose to pledge on Kickstarter.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -618,7 +792,7 @@ export default function ReservePage() {
           </div>
 
           <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-7 sm:p-10 space-y-1">
-            {[
+            {([
               {
                 item: "The dock + magnetic totem",
                 detail:
@@ -650,7 +824,13 @@ export default function ReservePage() {
                 item: "A numbered Founder unit",
                 detail: "Founder Edition units are numbered. Your number is yours.",
               },
-            ].map((row) => (
+              {
+                item: "VIP early warning — the launch link 24 hours early",
+                detail:
+                  "VIP reservations only: your claim window opens a full day before the public link — and ahead of the free list.",
+                vip: true,
+              },
+            ] as { item: string; detail: string; vip?: boolean }[]).map((row) => (
               <div
                 key={row.item}
                 className="flex items-start gap-4 py-4 border-b border-[#303A48]/70 last:border-b-0"
@@ -659,8 +839,13 @@ export default function ReservePage() {
                   <Check size={15} className="text-[#D83A50]" />
                 </span>
                 <div>
-                  <p className="text-lg md:text-xl font-display font-bold text-white leading-snug">
+                  <p className="text-lg md:text-xl font-display font-bold text-white leading-snug flex flex-wrap items-center gap-2.5">
                     {row.item}
+                    {row.vip && (
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-[#D83A50]/40 bg-[#D83A50]/15 text-[#D83A50] uppercase tracking-wider">
+                        VIP only
+                      </span>
+                    )}
                   </p>
                   <p className="text-sm text-[#A5AFBD] font-light leading-relaxed">{row.detail}</p>
                 </div>
@@ -785,8 +970,8 @@ export default function ReservePage() {
             <span className="text-[11px] font-mono text-[#D83A50] uppercase tracking-widest block text-center">
               Early line bonuses
             </span>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-              {[
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 text-center">
+              {([
                 {
                   title: "Numbered Founder unit",
                   body: "Founder Edition units are numbered — early places, early numbers.",
@@ -799,9 +984,19 @@ export default function ReservePage() {
                   title: "First access to production logs",
                   body: "The line sees the build first — prototypes, CNC runs, and shipping prep, before anyone else.",
                 },
-              ].map((b) => (
+                {
+                  title: "24-hour early warning",
+                  body: "VIPs get the launch link a full day before the public — and ahead of the free list.",
+                  vip: true,
+                },
+              ] as { title: string; body: string; vip?: boolean }[]).map((b) => (
                 <div key={b.title} className="space-y-2 px-2">
                   <p className="text-lg font-display font-bold text-white leading-snug">{b.title}</p>
+                  {b.vip && (
+                    <span className="inline-block text-[10px] font-mono px-2 py-0.5 rounded border border-[#D83A50]/40 bg-[#D83A50]/15 text-[#D83A50] uppercase tracking-wider">
+                      VIP only
+                    </span>
+                  )}
                   <p className="text-sm text-[#A5AFBD] font-light leading-relaxed">{b.body}</p>
                 </div>
               ))}
@@ -829,7 +1024,7 @@ export default function ReservePage() {
         <div className="max-w-[1100px] mx-auto px-6 md:px-12 space-y-12">
           <div className="text-center space-y-4">
             <span className="text-[11px] font-mono text-[#D83A50] uppercase tracking-widest block">
-              Free reservation
+              VIP + free reservation
             </span>
             <h2 className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tighter text-white uppercase leading-[0.95]">
               Reserve your<br />
@@ -844,11 +1039,12 @@ export default function ReservePage() {
           {/* Risk reversal */}
           <div className="rounded-3xl border border-[#35C98A]/40 bg-[#35C98A]/10 px-7 py-7 md:px-10 text-center space-y-2">
             <p className="text-xl md:text-2xl font-display font-black text-white leading-snug">
-              Free to reserve. Nothing is charged today.
+              Free to reserve — or $1 VIP, refundable any time.
             </p>
             <p className="text-sm md:text-base text-[#A5AFBD] font-light leading-relaxed max-w-3xl mx-auto">
               Kickstarter is all-or-nothing — if the campaign doesn&apos;t fund, you pay nothing.
-              And you can leave the line any time with one click in any email we send.
+              The VIP deposit is refunded in full when you pledge, or any time you ask before
+              launch. And you can leave the line any time with one click in any email we send.
             </p>
           </div>
 
@@ -866,13 +1062,72 @@ export default function ReservePage() {
           </div>
 
           <div className="rounded-3xl border border-[#303A48] bg-[#080A0E] p-7 sm:p-10 space-y-10 shadow-2xl">
+            {/* Path choice — VIP or free */}
+            <div className="space-y-5">
+              <h3 className="text-2xl md:text-3xl font-display font-black text-white uppercase">
+                0 · Choose your path
+              </h3>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <button
+                  type="button"
+                  onClick={() => setPath("vip")}
+                  className={`p-6 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
+                    path === "vip"
+                      ? "border-[#D83A50] bg-[#1B222D] shadow-[0_0_25px_rgba(255,64,90,0.15)]"
+                      : "border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/40"
+                  }`}
+                >
+                  <span className="flex flex-wrap items-center gap-2">
+                    <span className="font-display font-black text-xl text-white">
+                      VIP — $1 deposit
+                    </span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-[#D83A50]/40 bg-[#D83A50]/15 text-[#D83A50] uppercase tracking-wider">
+                      Recommended
+                    </span>
+                  </span>
+                  <span className="text-sm text-[#A5AFBD] font-light block mt-3 leading-relaxed">
+                    Priority place ahead of the free list, served first in wave order.
+                    Fully refundable — back when you pledge, or any time you ask.
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setPath("free")}
+                  className={`p-6 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
+                    path === "free"
+                      ? "border-[#D83A50] bg-[#1B222D] shadow-[0_0_25px_rgba(255,64,90,0.15)]"
+                      : "border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/40"
+                  }`}
+                >
+                  <span className="font-display font-black text-xl text-white block">
+                    Free — $0
+                  </span>
+                  <span className="text-sm text-[#A5AFBD] font-light block mt-3 leading-relaxed">
+                    A real place in the line, after VIPs, in signup order. Nothing charged,
+                    nothing held — just your email.
+                  </span>
+                </button>
+              </div>
+
+              {path === "vip" && !VIP_PAYMENT_LINK && (
+                <p className="text-xs md:text-sm font-mono text-[#A5AFBD] leading-relaxed border-l-2 border-[#D83A50] pl-4">
+                  VIP checkout opens shortly — reserve your VIP place now and we&apos;ll
+                  email you the $1 payment link first, before it opens publicly.
+                </p>
+              )}
+            </div>
+
             {/* Edition choice */}
             <div className="space-y-5">
               <div className="flex items-center justify-between">
                 <h3 className="text-2xl md:text-3xl font-display font-black text-white uppercase">
                   1 · Choose your edition
                 </h3>
-                <span className="text-xs font-mono text-[#A5AFBD]">Free reservation</span>
+                <span className="text-xs font-mono text-[#A5AFBD]">
+                  {path === "vip" ? "VIP reservation" : "Free reservation"}
+                </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1002,17 +1257,69 @@ export default function ReservePage() {
                 <div className="space-y-4 p-8 rounded-2xl border border-[#35C98A]/30 bg-[#35C98A]/10 text-center">
                   <CheckCircle2 size={40} className="text-[#35C98A] mx-auto" />
                   <h4 className="text-2xl font-display font-black text-white">
-                    Your place is held.
+                    {path === "vip"
+                      ? VIP_PAYMENT_LINK
+                        ? "Your VIP place is held — one step left."
+                        : "You're on the VIP list."
+                      : "Your place is held."}
                   </h4>
                   <p className="text-sm md:text-base text-[#A5AFBD] font-light leading-relaxed max-w-xl mx-auto">
                     We recorded{" "}
                     <span className="font-mono text-white font-semibold">{email}</span> in
                     signup order for the{" "}
                     <span className="text-white font-semibold">{selectedTierName}</span> (
-                    {finish.name}). On launch day we email the line first, in order — you
-                    will get your own window to claim your wave price before it opens to
-                    everyone. Nothing has been charged.
+                    {finish.name}).{" "}
+                    {path === "vip" ? (
+                      VIP_PAYMENT_LINK ? (
+                        <>
+                          Your VIP place stands ahead of the free list. Complete the $1
+                          deposit below to lock it — it is refunded in full when you pledge
+                          on launch day, or any time you ask.
+                        </>
+                      ) : (
+                        <>
+                          You&apos;re on the VIP list — the $1 payment link lands in your
+                          inbox before it opens publicly. VIPs are served first, ahead of
+                          the free list, and your deposit will be refunded in full when
+                          you pledge on launch day.
+                        </>
+                      )
+                    ) : (
+                      <>
+                        On launch day we email the line first, in order — you will get
+                        your own window to claim your wave price before it opens to
+                        everyone. Nothing has been charged.
+                      </>
+                    )}
                   </p>
+                  {path === "vip" && VIP_PAYMENT_LINK && (
+                    <div className="space-y-2.5">
+                      <a
+                        href={VIP_PAYMENT_LINK}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackEvent("vip_cta_click", { location: "success" })}
+                        className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-display font-black uppercase tracking-wide text-base md:text-lg text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_35px_rgba(255,64,90,0.4)]"
+                      >
+                        <span>Complete your $1 VIP deposit</span>
+                        <ChevronRight size={22} />
+                      </a>
+                      <p className="text-xs font-mono text-[#A5AFBD]">
+                        Your place is held for 24 hours — the deposit locks it.
+                      </p>
+                    </div>
+                  )}
+                  {path === "free" && (
+                    <p className="text-sm md:text-base text-[#A5AFBD] font-light leading-relaxed max-w-xl mx-auto">
+                      Want to jump ahead of the free list?{" "}
+                      <a
+                        href="#choose-path"
+                        className="text-[#D83A50] font-semibold underline underline-offset-4"
+                      >
+                        Become a VIP — $1, fully refundable
+                      </a>
+                    </p>
+                  )}
                   <button
                     type="button"
                     onClick={() => {
@@ -1106,17 +1413,29 @@ export default function ReservePage() {
                       <span>Holding your place...</span>
                     ) : (
                       <>
-                        <span>Reserve my place — free</span>
+                        <span>
+                          {path === "vip" ? "Hold my VIP place" : "Reserve my place — free"}
+                        </span>
                         <ChevronRight size={22} />
                       </>
                     )}
                   </button>
 
-                  <p className="text-xs md:text-sm text-[#778292] font-light leading-relaxed text-center">
-                    No payment, no deposit, nothing charged today. You pay only if you
-                    pledge on Kickstarter — and Kickstarter charges only if the campaign
-                    funds.
-                  </p>
+                  {path === "vip" ? (
+                    <p className="text-xs md:text-sm text-[#778292] font-light leading-relaxed text-center">
+                      No payment is taken on this page.{" "}
+                      {VIP_PAYMENT_LINK
+                        ? "You complete the $1 deposit right after — your place is held for 24 hours."
+                        : "VIP checkout opens shortly — we'll email you the $1 payment link first."}{" "}
+                      The $1 is fully refundable any time.
+                    </p>
+                  ) : (
+                    <p className="text-xs md:text-sm text-[#778292] font-light leading-relaxed text-center">
+                      No payment, no deposit, nothing charged today. You pay only if you
+                      pledge on Kickstarter — and Kickstarter charges only if the campaign
+                      funds.
+                    </p>
+                  )}
                   <p className="text-xs md:text-sm text-[#778292] font-light leading-relaxed text-center">
                     Your reservation includes the free <span className="text-[#A5AFBD]">7-Day Dopamine Reset</span> guide —
                     we&apos;ll email it to you.
@@ -1130,7 +1449,7 @@ export default function ReservePage() {
               <div className="space-y-2 pt-2 text-sm font-mono text-[#A5AFBD]">
                 <div className="flex items-center gap-2">
                   <ShieldCheck size={16} className="text-[#35C98A]" />
-                  <span>Free reservation · No deposit · Cancel anytime by unsubscribing</span>
+                  <span>VIP $1 deposit — fully refundable · Free reservation · Cancel anytime by unsubscribing</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Info size={16} className="text-[#D83A50]" />
