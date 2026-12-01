@@ -235,7 +235,7 @@ export default function SoftwarePage() {
             Desktop, Mobile &amp; Browser Support
           </h2>
           <p className="text-xs text-[#A5AFBD] mt-2">
-            Every Kickstarter reward includes lifetime core access to desktop (Windows, macOS, Linux) and mobile (Android, iOS) companion apps with zero mandatory subscription.
+            Every Kickstarter reward includes lifetime core access to desktop (Windows, macOS, Linux) and Android companion apps with zero mandatory subscription.
           </p>
         </div>
 
@@ -266,7 +266,7 @@ export default function SoftwarePage() {
               <tr className="border-b border-[#303A48] text-[#778292]">
                 <th className="p-4">CAPABILITY</th>
                 <th className="p-4">WINDOWS / MACOS / LINUX</th>
-                <th className="p-4">ANDROID &amp; IOS</th>
+                <th className="p-4">ANDROID</th>
                 <th className="p-4">BROWSER EXTENSION</th>
               </tr>
             </thead>

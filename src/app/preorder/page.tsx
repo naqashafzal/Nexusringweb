@@ -19,7 +19,7 @@ import {
 
 export default function PreorderPage() {
   const [selectedFinish, setSelectedFinish] = useState(0);
-  const [selectedTier, setSelectedTier] = useState(2); // $109 Kickstarter Special (Featured) default
+  const [selectedTier, setSelectedTier] = useState(3); // $109 Kickstarter Special: Founder Edition (Featured) default
   const [email, setEmail] = useState("");
   const [showComingSoon, setShowComingSoon] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -89,9 +89,9 @@ export default function PreorderPage() {
           </h1>
 
           <p className="text-[#A5AFBD] text-base md:text-lg font-light leading-relaxed max-w-2xl mx-auto">
-            Compare all four planned hardware editions and kits. Choose between{" "}
+            Compare the Maker Edition and the Founder Edition waves. Choose between{" "}
             <strong className="text-white">Day (Silver)</strong> or{" "}
-            <strong className="text-white">Night (Obsidian Black)</strong> metal-body finishes. Every edition includes lifetime core desktop (Windows, macOS, Linux) and mobile (Android, iOS) apps with zero mandatory subscription. Join the waitlist below to reserve your priority spot and receive production logs on Discord.
+            <strong className="text-white">Night (Obsidian Black)</strong> metal-body finishes on the Founder Edition (the Maker Edition is 3D-printed). Every edition includes lifetime core desktop (Windows, macOS, Linux) and Android apps with zero mandatory subscription. Join the waitlist below to reserve your priority spot and receive production logs on Discord.
           </p>
 
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1B222D] border border-[#303A48] text-xs font-mono text-[#A5AFBD]">
@@ -166,7 +166,7 @@ export default function PreorderPage() {
                     Step 02
                   </span>
                   <h3 className="text-xl font-display font-bold text-white">
-                    Select Hardware Edition or Kit
+                    Select Your Edition
                   </h3>
                 </div>
                 <span className="text-xs font-mono text-[#35C98A]">Reserved Pricing</span>
