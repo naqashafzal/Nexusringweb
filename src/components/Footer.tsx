@@ -63,8 +63,11 @@ export default function Footer() {
           <h4 className="text-[#F5F6F8] font-mono font-bold text-xs uppercase tracking-widest mb-2">
             Early Access &amp; Roadmap
           </h4>
-          <Link href="/preorder" className="text-xs text-[#D83A50] hover:text-[#EB5268] font-semibold transition-colors">
-            Join Early Access Waitlist →
+          <Link href="/reserve" className="text-xs text-[#D83A50] hover:text-[#EB5268] font-semibold transition-colors">
+            Reserve Your Place in Line →
+          </Link>
+          <Link href="/preorder" className="text-xs hover:text-[#F5F6F8] transition-colors">
+            Join Early Access Waitlist
           </Link>
           <Link href="/campaign" className="text-xs hover:text-[#F5F6F8] transition-colors">
             Development Roadmap
