@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server";
 
+// Optional second signup sink: a web-app URL (e.g. Google Apps Script) that
+// appends each signup to the owner's spreadsheet. Set SIGNUP_SHEET_URL in the
+// environment to enable it, or fill in SHEET_URL_DEFAULT here. Sheet delivery
+// is best-effort only — it never fails a signup.
+export const SHEET_URL_DEFAULT = "";
+
 // Simple in-memory rate-limiter & de-duplication cache
 // Limits requests to 5 per minute per IP, and prevents duplicate submissions for the same email within 5 minutes.
 const rateLimitMap = new Map<string, { count: number; expiresAt: number }>();
@@ -125,9 +131,21 @@ export async function POST(request: Request) {
           ? `${tier || "Hardware Edition"} (${finish})`
           : tier || "Priority Waitlist";
 
+      const isVip = type === "vip";
+      const pathLabel =
+        type === "vip"
+          ? "VIP — $1 deposit"
+          : type === "free"
+            ? "Free reservation"
+            : type === "reservation"
+              ? "Reservation"
+              : "Waitlist";
+
       embed = {
-        title: "✨ New Waitlist Signup",
-        description: "A visitor joined the development updates list.",
+        title: isVip ? "⭐ VIP — New Reservation" : "✨ New Waitlist Signup",
+        description: isVip
+          ? "A visitor claimed a VIP place in the wave line."
+          : "A visitor joined the development updates list.",
         color: 0xff405a, // Nexus Brand Accent (matches Discord screenshot)
         fields: [
           {
@@ -138,6 +156,11 @@ export async function POST(request: Request) {
           {
             name: "🏷️ Tier / Interest",
             value: String(tierInterest).slice(0, 100),
+            inline: true,
+          },
+          {
+            name: "🎟️ Path",
+            value: pathLabel,
             inline: true,
           },
           {
@@ -202,6 +225,29 @@ export async function POST(request: Request) {
       await fs.appendFile(path.join(dataDir, "waitlist_signups.jsonl"), record, "utf8");
     } catch {
       // Ignore filesystem errors in serverless/readonly environments
+    }
+
+    // Second sink: append the signup to the owner's spreadsheet, if configured.
+    // Fire-and-forget — a sheet failure must never fail the signup.
+    const sheetUrl = process.env.SIGNUP_SHEET_URL?.trim() || SHEET_URL_DEFAULT;
+    if (sheetUrl && type !== "contact_inquiry") {
+      try {
+        await fetch(sheetUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            token: "nexus-reserve-2027",
+            email: normalizedEmail,
+            type,
+            tier: tier || null,
+            finish: finish || null,
+            price: price || null,
+            source: source || "/",
+          }),
+        });
+      } catch {
+        // Ignore sheet delivery errors
+      }
     }
 
     return NextResponse.json({
