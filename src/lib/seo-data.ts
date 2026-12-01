@@ -14,11 +14,11 @@ export const SITE_CONFIG = {
   tagline: "NEXUS RING: THE PHYSICAL OFF-SWITCH FOR DISTRACTIONS.",
   mission: "Stop giving your best hours away.",
   supportingStatement:
-    "Drop the magnetic totem to launch your work apps and silence distractions across PC, Mac, Linux, Android & iOS. No subscription.",
+    "Drop the magnetic totem to launch your work apps and silence distractions across PC, Mac, Linux & Android. No subscription.",
   canonicalProductDefinition:
-    "Nexus Ring is a USB-C desk dock and magnetic totem that switches your PC (Windows, macOS, or Linux) and paired phone (Android or iOS) into the workspace you configure across Deep Work, Creative, Meeting, and Break modes—with lifetime core apps and zero mandatory subscription.",
+    "Nexus Ring is a USB-C desk dock and magnetic totem that switches your PC (Windows, macOS, or Linux) and paired Android phone into the workspace you configure across Deep Work, Creative, Meeting, and Break modes—with lifetime core apps and zero mandatory subscription.",
   description:
-    "Dock the totem. Open your work tools. Restrict distractions across Windows, macOS, Linux, Android & iOS. Built and tested physical focus switch with early access waitlist ($39–$199), no subscription.",
+    "Dock the totem. Open your work tools. Restrict distractions across Windows, macOS, Linux & Android. Built and tested physical focus switch with early access waitlist (Maker Edition $79, Founder Edition waves $89–$199), no subscription.",
   keywords: [
     // Core Brand & Product Identity
     "Nexus Ring",
@@ -306,7 +306,7 @@ export function getStructuredData() {
       name: "Nexus Ring",
     },
     category: "Electronics > Hardware > Productivity Tools",
-    material: "Metal-body desk enclosure (Day Silver / Night Obsidian Black), Magnetic Totem, Wired USB-C",
+    material: "CNC aluminium Founder Edition (Day Silver / Night Obsidian Black) and 3D-printed Maker Edition desk enclosures, Magnetic Totem, Wired USB-C",
     offers: KICKSTARTER_TIERS.map((tier) => ({
       "@type": "Offer",
       name: tier.name,

@@ -18,7 +18,7 @@ import {
   KICKSTARTER_TIERS,
 } from "@/lib/kickstarter-data";
 
-const PRESS_PITCH = `Software website blockers and focus apps live inside the exact screen causing distraction—and can be disabled in two clicks while charging $40–$100/year in recurring subscriptions. Nexus Ring moves the decision to focus into the physical world: a wired USB-C metal-body desk dock with four recessed mode wells (Deep Work, Creative, Meeting, Break) and a weighted magnetic totem detected via contactless Hall-effect sensors. Dropping the totem launches your work tools, filters YouTube Shorts/recommendations and Reddit/X feeds (while keeping direct tutorials and search accessible), and syncs permission-based focus shielding and Do Not Disturb to your paired Android or iOS phone over your local network—100% locally with zero mandatory subscriptions.`;
+const PRESS_PITCH = `Software website blockers and focus apps live inside the exact screen causing distraction—and can be disabled in two clicks while charging $40–$100/year in recurring subscriptions. Nexus Ring moves the decision to focus into the physical world: a wired USB-C metal-body desk dock with four recessed mode wells (Deep Work, Creative, Meeting, Break) and a weighted magnetic totem detected via contactless Hall-effect sensors. Dropping the totem launches your work tools, filters YouTube Shorts/recommendations and Reddit/X feeds (while keeping direct tutorials and search accessible), and syncs permission-based focus shielding and Do Not Disturb to your paired Android phone over your local network—100% locally with zero mandatory subscriptions.`;
 
 const LIVE_DEMO_GIFS = [
   {
@@ -85,7 +85,7 @@ const DESIGN_AND_TIER_BANNERS = [
     height: 383,
   },
   {
-    title: "$89 Early Bird Banner (First 50 Backers)",
+    title: "$89 Early Bird — Founder Edition Banner (First 10 Backers)",
     file: "/images/kickstarter/ks-tier-early-bird-89.jpg",
     filename: "nexus-ring-tier-early-bird-89.jpg",
     width: 680,
@@ -99,16 +99,16 @@ const DESIGN_AND_TIER_BANNERS = [
     height: 507,
   },
   {
-    title: "$199 Duo Pack — Day Silver & Night Black",
+    title: "$199 Founder Edition — Numbered CNC Aluminium",
     file: "/images/kickstarter/ks-tier-duo-199.jpg",
-    filename: "nexus-ring-tier-duo-pack-199.jpg",
+    filename: "nexus-ring-tier-founder-edition-199.jpg",
     width: 680,
     height: 507,
   },
   {
-    title: "$39 Digital Maker Kit Banner",
+    title: "$79 Maker Edition Banner",
     file: "/images/kickstarter/ks-tier-maker-39.jpg",
-    filename: "nexus-ring-tier-maker-kit-39.jpg",
+    filename: "nexus-ring-tier-maker-edition-79.jpg",
     width: 680,
     height: 507,
   },
@@ -224,7 +224,7 @@ export default function PressPage() {
               </div>
               <div className="flex justify-between gap-4 border-b border-[#303A48]/70 pb-2">
                 <dt className="text-[#778292]">PLATFORMS</dt>
-                <dd className="text-white text-right">Win · macOS · Linux · Android · iOS</dd>
+                <dd className="text-white text-right">Win · macOS · Linux · Android</dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-[#778292]">SUBSCRIPTION</dt>

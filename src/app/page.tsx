@@ -112,7 +112,7 @@ export default function Home() {
           </div>
 
           <p className="text-[11px] font-mono text-[#778292] tracking-wider">
-            Less Scroll. More Life. · Works on PC, Mac, Linux, Android &amp; iOS · Zero Subscriptions. Ever.
+            Less Scroll. More Life. · Works on PC, Mac, Linux &amp; Android · Zero Subscriptions. Ever.
           </p>
         </div>
 
@@ -127,7 +127,7 @@ export default function Home() {
             </div>
             <div className="flex items-center gap-3 text-[10px] sm:text-[11px] text-[#778292]">
               <span className="hidden md:inline">DAY (SILVER) &amp; NIGHT (OBSIDIAN BLACK)</span>
-              <span className="text-[#35C98A] font-semibold">● LIVE NOW</span>
+              <span className="text-[#35C98A] font-semibold">● KICKSTARTER PRELAUNCH — JAN 1, 2027</span>
               <span className="px-2 py-0.5 rounded bg-[#080A0E] border border-[#303A48] text-[#D83A50] font-bold">
                 KICKSTARTER
               </span>
@@ -326,7 +326,7 @@ export default function Home() {
                   <span className="text-[#35C98A] font-bold uppercase tracking-wider">
                     ● REAL PROTOTYPE · PHONE &amp; DESK
                   </span>
-                  <span>ANDROID &amp; IOS SYNC</span>
+                  <span>ANDROID SYNC</span>
                 </div>
                 <div className="relative w-full rounded-2xl overflow-hidden border border-[#303A48] bg-black">
                   <Image
@@ -340,7 +340,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="text-xs text-[#A5AFBD] leading-relaxed pt-2 border-t border-[#303A48]/60">
-                Docking the totem silences distracting social and video feeds across your paired phone (Android &amp; iOS) and desk.
+                Docking the totem silences distracting social and video feeds across your paired Android phone and desk.
               </p>
             </Reveal>
           </div>
@@ -360,7 +360,7 @@ export default function Home() {
                 <strong className="text-white">Purposeful browsing:</strong> The Nexus browser extension hides supported YouTube recommendations &amp; Shorts, Reddit, and X feeds while keeping search and direct videos available.
               </p>
               <p className="border-b border-[#303A48]/80 pb-2.5">
-                <strong className="text-white">Mobile companion (Android &amp; iOS):</strong> Local pairing, an approved-app launcher, and permission-based focus shielding and Do Not Disturb.
+                <strong className="text-white">Mobile companion (Android):</strong> Local pairing, an approved-app launcher, and permission-based focus shielding and Do Not Disturb.
               </p>
               <p className="border-b border-[#303A48]/80 pb-2.5">
                 <strong className="text-white">Nexus Flow:</strong> Break projects into tasks, anchor a 15–90 minute timed sprint, capture stray thoughts in the scratchpad, and keep Markdown notes close.
@@ -403,6 +403,79 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ════════════════ THE BRAIN LAYER + SIX FEATURES ════════════════ */}
+      <section className="relative z-20 bg-[#080A0E] py-28 border-b border-[#303A48]">
+        <div className="max-w-[1200px] mx-auto px-6 md:px-12 space-y-14">
+          <Reveal className="max-w-3xl space-y-6">
+            <span className="eyebrow block">The Brain Layer</span>
+            <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-[#F5F6F8] uppercase leading-[1.05]">
+              They used brain science to trap you. We used brain science to set you free.
+            </h2>
+            <div className="space-y-3 text-[#A5AFBD] text-base leading-relaxed">
+              <p>
+                The feeds stealing your hours were not designed by accident. A trillion-dollar attention industry
+                studied the brain — dopamine, novelty, the next hit always one swipe away — and built machines with
+                no ending. So we sat with neurologists and brain scientists and did the same work in reverse:
+                we reverse-engineered how the trap works, step by step, and built Nexus backwards from the answers.
+              </p>
+            </div>
+            <div className="space-y-3 text-[#A5AFBD] text-base leading-relaxed">
+              <p className="border-b border-[#303A48]/80 pb-2.5">
+                <strong className="text-white">The next hit is one swipe away</strong> — so Nexus strips the feed itself. No feed, no next swipe.
+              </p>
+              <p className="border-b border-[#303A48]/80 pb-2.5">
+                <strong className="text-white">The trap fires before you think</strong> — so one honest question sits between the impulse and the hit.
+              </p>
+              <p className="border-b border-[#303A48]/80 pb-2.5">
+                <strong className="text-white">Scrolling never ends</strong> — so every Nexus session has a beginning and an end your brain can feel: finished.
+              </p>
+              <p className="border-b border-[#303A48]/80 pb-2.5">
+                <strong className="text-white">Willpower is one brain against a system</strong> — so Nexus moves the fight off your brain and onto your desk: a physical ring, a physical boundary.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[
+              {
+                title: "Move the ring. Start focusing.",
+                body: "Focus starts with your hands, not willpower. Slide the totem from its centre park into a slot, and your desk glows in that mode's colour — crimson for Deep Work, violet for Creative, cyan for Meeting, amber for Break.",
+              },
+              {
+                title: "Four modes, four mindsets.",
+                body: "Not four blocklists — four rooms. Deep Work starts you in 90 seconds and parks stray thoughts. Creative guards you back to making. Meeting joins calls in one click and hides your private stuff. Break breathes with you and brings you back on time.",
+              },
+              {
+                title: "It blocks excuses, not emergencies.",
+                body: "Open a banned app and Nexus asks why. A real reason passes. Five excuses in a day and the boundary goes hard — and tools you honestly use get offered a permanent pass.",
+              },
+              {
+                title: "Kill the trap, keep the tutorial.",
+                body: "Shorts, home feeds, sidebars and rabbit holes are stripped out; search and the exact video you came for still work. Feeds stay paused even in Break, so rest actually rests you.",
+              },
+              {
+                title: "Your phone can't betray you.",
+                body: "PC and Android phone lock together over your local network — no back door. VIP contacts, real emergencies and 2FA codes still break through; everything else waits.",
+              },
+              {
+                title: "Hard to quit. Proud to finish. Private by design.",
+                body: "Lift the totem early and Nexus asks you to choose on purpose. Finish, and you get an honest debrief of your session — stored only on your machine, exportable to Obsidian or Markdown. No cloud. No subscription.",
+              },
+            ].map((f, i) => (
+              <Reveal key={f.title} delay={i * 0.05}>
+                <div className="h-full p-6 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-3">
+                  <span className="text-[10px] font-mono text-[#D83A50] tracking-widest">
+                    FEATURE 0{i + 1}
+                  </span>
+                  <h3 className="text-base font-display font-bold text-white leading-snug">{f.title}</h3>
+                  <p className="text-xs text-[#A5AFBD] leading-relaxed">{f.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ════════════════ SECTION C: FOUR OPERATING MODES ════════════════ */}
       <section id="modes" className="relative z-20 bg-[#11151C] py-28 border-b border-[#303A48]">
         <div className="max-w-[1200px] mx-auto px-6 md:px-12 space-y-12">
@@ -442,7 +515,7 @@ export default function Home() {
               Less Scroll. More Life.
             </h2>
             <p className="text-[#A5AFBD] text-base sm:text-lg font-light leading-relaxed">
-              Built and tested — launching our first metal-body production run on Kickstarter. Choose Day (Silver), Night (Obsidian Black), or both in the Duo Pack.
+              Built and tested — launching our first production run on Kickstarter. The Founder Edition is CNC aluminium in Day (Silver) or Night (Obsidian Black); the Maker Edition brings the same brain in a 3D-printed body for $79.
             </p>
           </Reveal>
 
@@ -519,16 +592,16 @@ export default function Home() {
       <section id="rewards" className="relative z-20 bg-[#11151C] py-28 border-b border-[#303A48]">
         <div className="max-w-[1200px] mx-auto px-6 md:px-12">
           <Reveal className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-            <span className="eyebrow block">Planned Hardware Editions &amp; Kits</span>
+            <span className="eyebrow block">Planned Hardware Editions</span>
             <h2 className="text-4xl md:text-5xl font-display font-black tracking-tight text-[#F5F6F8]">
               Choose your Nexus Ring.
             </h2>
             <p className="text-[#A5AFBD] text-base font-light">
-              Every tier includes lifetime core access to the desktop (Windows, macOS, Linux) and mobile (Android, iOS) apps with zero mandatory subscription. Join the waitlist to receive priority access when batches open.
+              Every tier includes lifetime core access to the desktop (Windows, macOS, Linux) and Android apps with zero mandatory subscription. Join the waitlist to receive priority access when batches open.
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
             {KICKSTARTER_TIERS.map((tier) => (
               <Reveal key={tier.id}>
                 <div
@@ -803,7 +876,7 @@ export default function Home() {
           </div>
 
           <p className="text-[#778292] text-xs font-mono tracking-widest pt-2">
-            Free Early Access Waitlist · Works on PC, Mac, Linux, Android &amp; iOS · Zero Mandatory Subscription
+            Free Early Access Waitlist · Works on PC, Mac, Linux &amp; Android · Zero Mandatory Subscription
           </p>
         </Reveal>
       </section>

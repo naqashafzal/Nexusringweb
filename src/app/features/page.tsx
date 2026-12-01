@@ -258,12 +258,12 @@ export default function FeaturesPage() {
 
           <div className="p-8 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-2">
             <Smartphone className="text-[#35C98A] mb-3" size={28} />
-            <h4 className="text-lg font-bold text-white">Mobile Companion (Android &amp; iOS)</h4>
+            <h4 className="text-lg font-bold text-white">Mobile Companion (Android)</h4>
             <span className="text-[10px] font-mono bg-[#35C98A]/10 text-[#35C98A] px-2 py-0.5 rounded border border-[#35C98A]/30 inline-block">
               Local Pairing Included
             </span>
             <p className="text-xs text-[#A5AFBD] leading-relaxed pt-2">
-              Local desktop pairing, mode synchronization, an approved-app launcher, and permission-based distraction shielding and Do Not Disturb across Android and iOS.
+              Local desktop pairing, mode synchronization, an approved-app launcher, and permission-based distraction shielding and Do Not Disturb on Android. iPhone is not in the launch version — phone sync at launch is Android only.
             </p>
           </div>
 
@@ -352,7 +352,7 @@ export default function FeaturesPage() {
           Your attention deserves an off-switch.
         </h2>
         <p className="text-[#A5AFBD] text-sm md:text-base mb-8 max-w-xl mx-auto font-light leading-relaxed">
-          Deep work shouldn&apos;t begin with fighting distractions. A break shouldn&apos;t be interrupted by work notifications. Back Nexus Ring on Kickstarter starting at $39 (Digital Maker Kit) or $89 (Early Bird).
+          Deep work shouldn&apos;t begin with fighting distractions. A break shouldn&apos;t be interrupted by work notifications. Back Nexus Ring on Kickstarter — Maker Edition at $79, or the Founder Edition waves: first 10 at $89, next 100 at $109, then $199.
         </p>
 
         <div className="flex flex-wrap justify-center gap-4">

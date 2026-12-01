@@ -26,7 +26,7 @@ export default function Footer() {
             THE PHYSICAL OFF-SWITCH FOR DISTRACTIONS
           </p>
           <p className="text-[11px] font-light text-[#A5AFBD] leading-relaxed max-w-[260px]">
-            Drop the magnetic totem to launch your work apps and silence distractions across PC, Mac, Linux, Android &amp; iOS. No subscription.
+            Drop the magnetic totem to launch your work apps and silence distractions across PC, Mac, Linux &amp; Android. No subscription.
           </p>
         </div>
 
@@ -70,7 +70,7 @@ export default function Footer() {
             Development Roadmap
           </Link>
           <Link href="/campaign#tiers" className="text-xs hover:text-[#F5F6F8] transition-colors">
-            Hardware &amp; Maker Kits
+            Hardware Editions
           </Link>
           <Link href="/press" className="text-xs hover:text-[#F5F6F8] transition-colors">
             Press Kit &amp; Media Assets

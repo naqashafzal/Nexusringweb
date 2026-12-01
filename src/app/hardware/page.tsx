@@ -705,7 +705,7 @@ export default function HardwarePage() {
             { f: "Working physical desk dock & magnetic totem", s: "BUILT & TESTED" },
             { f: "Hall sensor quadrant detection & LED ring", s: "BUILT & TESTED" },
             { f: "Embedded firmware state machine", s: "BUILT & TESTED" },
-            { f: "Desktop (Windows, macOS, Linux) & Mobile (Android, iOS) apps", s: "BUILT & TESTED" },
+            { f: "Desktop (Windows, macOS, Linux) & Android mobile app", s: "BUILT & TESTED" },
             { f: "Browser Intent Gateway extension (YouTube, Reddit, X)", s: "BUILT & TESTED" },
             { f: "First production run (component sourcing & metal enclosure)", s: "KICKSTARTER" },
             { f: "Assembly, unit checks, packaging & worldwide delivery (Jul 2027)", s: "KICKSTARTER" },
@@ -733,32 +733,32 @@ export default function HardwarePage() {
             <span className="eyebrow block mb-1">Maker &amp; Longevity Philosophy</span>
             <h3 className="text-2xl font-bold text-white">Built to last. Open for makers.</h3>
             <p className="text-sm text-[#A5AFBD] leading-relaxed font-light">
-              Nexus Ring is built around a durable metal-body desk enclosure and magnetic physical switching with a wired USB-C connection—eliminating internal lithium-ion batteries that degrade over time.
+              Nexus Ring is built around a durable desk enclosure — CNC aluminium on the Founder Edition, 3D-printed on the Maker Edition — and magnetic physical switching with a wired USB-C connection, eliminating internal lithium-ion batteries that degrade over time.
             </p>
             <p className="text-xs text-[#A5AFBD] leading-relaxed">
-              Prefer to build your own? Our <strong className="text-white">$39 Digital Maker Kit</strong> includes 3D-printable STL/STEP enclosure files, full BOM, wiring and assembly guides, embedded firmware, and lifetime core desktop &amp; mobile app access.
+              Want the same brain for less? The <strong className="text-white">$79 Maker Edition</strong> is a complete, assembled Nexus Ring in a 3D-printed body — identical electronics, software, and features, with lifetime core desktop &amp; Android app access.
             </p>
           </div>
 
           <div className="p-8 border border-[#303A48] bg-[#11151C] rounded-3xl space-y-4">
             <span className="eyebrow block mb-1">Official Kickstarter Rewards</span>
-            <h3 className="text-2xl font-bold text-white">Four ways to back Nexus Ring.</h3>
+            <h3 className="text-2xl font-bold text-white">Ways to back Nexus Ring.</h3>
             <div className="space-y-2.5 text-xs">
               <div className="p-3 rounded-xl bg-[#080A0E] border border-[#303A48]">
-                <strong className="text-white block">$39 · Digital Maker Kit:</strong>
-                <span className="text-[#A5AFBD]">STL/STEP print files, BOM, firmware, assembly guide &amp; lifetime core apps (digital only).</span>
+                <strong className="text-white block">$79 · Maker Edition (Unlimited):</strong>
+                <span className="text-[#A5AFBD]">Assembled 3D-printed Nexus Ring — same brain, software &amp; features — totem, USB-C cable &amp; lifetime core apps. Stays all campaign.</span>
               </div>
               <div className="p-3 rounded-xl bg-[#080A0E] border border-[#303A48]">
-                <strong className="text-white block">$89 · Early Bird (First 50 Backers):</strong>
-                <span className="text-[#A5AFBD]">Assembled metal-body Nexus Ring (Day Silver or Night Black), totem, USB-C cable &amp; lifetime core apps.</span>
+                <strong className="text-white block">$89 · Early Bird — Founder Edition (First 10 Backers):</strong>
+                <span className="text-[#A5AFBD]">Assembled CNC aluminium Nexus Ring, numbered (Day Silver or Night Black), totem, USB-C cable &amp; lifetime core apps.</span>
               </div>
               <div className="p-3 rounded-xl bg-[#080A0E] border border-[#D83A50]/40">
-                <strong className="text-white block">$109 · Kickstarter Special (200 Backers · Featured):</strong>
-                <span className="text-[#A5AFBD]">Assembled metal-body Nexus Ring (Day Silver or Night Black), totem, USB-C cable &amp; lifetime core apps.</span>
+                <strong className="text-white block">$109 · Kickstarter Special — Founder Edition (Next 100 Backers · Featured):</strong>
+                <span className="text-[#A5AFBD]">Assembled CNC aluminium Nexus Ring, numbered (Day Silver or Night Black), totem, USB-C cable &amp; lifetime core apps.</span>
               </div>
               <div className="p-3 rounded-xl bg-[#080A0E] border border-[#303A48]">
-                <strong className="text-white block">$199 · Duo Pack — Day &amp; Night Edition (50 Backers):</strong>
-                <span className="text-[#A5AFBD]">2× assembled Nexus Ring units (both Silver &amp; Obsidian Black), 2× totems, 2× USB-C cables &amp; lifetime core apps.</span>
+                <strong className="text-white block">$199 · Founder Edition (After the First 110):</strong>
+                <span className="text-[#A5AFBD]">The standing Founder price once the $89 and $109 waves are gone. Assembled CNC aluminium Nexus Ring, numbered (Day Silver or Night Black), totem, USB-C cable &amp; lifetime core apps.</span>
               </div>
             </div>
           </div>
@@ -798,7 +798,7 @@ export default function HardwarePage() {
           <span className="text-[#A5AFBD]">Software makes it useful.</span>
         </h2>
         <p className="text-[#A5AFBD] text-base md:text-lg mb-8 max-w-2xl mx-auto font-light leading-relaxed">
-          Back Nexus Ring on Kickstarter or explore how the companion apps connect each physical mode across Windows, macOS, Linux, Android, and iOS.
+          Back Nexus Ring on Kickstarter or explore how the companion apps connect each physical mode across Windows, macOS, Linux, and Android.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <a

@@ -52,39 +52,41 @@ export const KICKSTARTER_TIERS: KickstarterTier[] = [
     ],
   },
   {
-    id: "maker-kit",
-    name: "Nexus: Digital Maker Kit",
-    shortName: "Digital Maker Kit",
-    price: "$39",
-    priceNumber: 39,
-    badge: "Digital DIY",
-    limit: "Unlimited",
+    id: "maker-edition",
+    name: "Maker Edition — Nexus & App",
+    shortName: "Maker Edition",
+    price: "$79",
+    priceNumber: 79,
+    badge: "Same Brain · Printed Body",
+    limit: "Unlimited — stays all campaign",
     delivery: "Jul 2027",
-    shipping: "Digital fulfillment (no shipping)",
+    shipping: "Worldwide shipping (post-campaign survey)",
     image: "/images/kickstarter/ks-tier-maker-39.jpg",
     description:
-      "Kickstarter-exclusive price. Build your own Nexus Ring and run the full distraction-blocking ecosystem. Includes 3D-printable enclosure files (STL/STEP), bill of materials (BOM), embedded firmware & flashing guide, desktop (Windows, macOS, Linux) & mobile (Android, iOS) companion apps (no mandatory subscription), and a step-by-step assembly guide.",
+      "The same Nexus brain in a 3D-printed body — assembled and ready to dock, not a DIY kit. Identical electronics, software, and all six focus features as the Founder Edition, with lifetime core access to the desktop (Windows, macOS, Linux) and Android companion apps and zero mandatory subscription fees. $79 flat, unlimited, and available for the whole campaign — the edition for everyone who needs the benefit most.",
     items: [
-      { label: "Digital Maker Kit — print files, BOM, guides and firmware", qty: 1 },
+      { label: "Assembled 3D-printed Nexus Ring desk dock", qty: 1 },
+      { label: "Magnetic totem", qty: 1 },
+      { label: "USB-C cable", qty: 1 },
       { label: "Nexus Companion Apps (Desktop & Mobile — Lifetime Core)", qty: 1 },
     ],
   },
   {
     id: "early-bird",
-    name: "Early Bird: Nexus & App",
+    name: "Early Bird: Founder Edition — Nexus & App",
     shortName: "Early Bird",
     price: "$89",
     priceNumber: 89,
     regularPrice: "$199",
-    badge: "First 50 Backers",
-    limit: "Limited to 50 backers",
+    badge: "First 10 Backers",
+    limit: "Limited to the first 10 backers",
     delivery: "Jul 2027",
     shipping: "Worldwide shipping (post-campaign survey)",
     image: "/images/kickstarter/ks-tier-early-bird-89.jpg",
     description:
-      "Kickstarter-only Early Bird price (limited to 50 backers). Get the complete, assembled metal-body Nexus Ring physical switch & docking totem, plus lifetime core access to the desktop (Windows, macOS, Linux) and mobile (Android, iOS) companion software with zero recurring subscription fees. Choose between Day (Silver) or Night (Obsidian Black) finish in the post-campaign survey.",
+      "Kickstarter-only Early Bird price for the Founder Edition — limited to the first 10 backers. Get the complete, assembled CNC aluminium Nexus Ring physical switch & docking totem, numbered as a Founder unit, plus lifetime core access to the desktop (Windows, macOS, Linux) and Android companion software with zero recurring subscription fees. Choose between Day (Silver) or Night (Obsidian Black) finish in the post-campaign survey.",
     items: [
-      { label: "Metal-body Nexus Ring desk dock", qty: 1 },
+      { label: "CNC aluminium Nexus Ring desk dock (numbered Founder Edition)", qty: 1 },
       { label: "Magnetic totem", qty: 1 },
       { label: "USB-C cable", qty: 1 },
       { label: "Nexus Companion Apps (Desktop & Mobile — Lifetime Core)", qty: 1 },
@@ -92,45 +94,44 @@ export const KICKSTARTER_TIERS: KickstarterTier[] = [
   },
   {
     id: "kickstarter-special",
-    name: "Nexus + Apps",
+    name: "Kickstarter Special: Founder Edition — Nexus + Apps",
     shortName: "Kickstarter Special",
     price: "$109",
     priceNumber: 109,
     regularPrice: "$199",
     badge: "Featured",
-    limit: "Limited to 200 backers",
+    limit: "Limited to the next 100 backers",
     delivery: "Jul 2027",
     shipping: "Worldwide shipping (post-campaign survey)",
     image: "/images/kickstarter/ks-tier-special-109.jpg",
     featured: true,
     description:
-      "Kickstarter-exclusive price (limited to 200 backers). One complete, assembled metal-body Nexus Ring physical switch and magnetic docking totem, ready to dock and take back control of your workday right out of the box. Includes lifetime core access to the desktop (Windows, macOS, Linux) and mobile (Android, iOS) companion apps with zero mandatory subscription fees. Choose between Day (Silver) or Night (Obsidian Black) finish in the post-campaign survey.",
+      "Kickstarter-exclusive Founder Edition price (limited to the next 100 backers after the Early Bird wave). One complete, assembled CNC aluminium Nexus Ring physical switch and magnetic docking totem, numbered as a Founder unit, ready to dock and take back control of your workday right out of the box. Includes lifetime core access to the desktop (Windows, macOS, Linux) and Android companion apps with zero mandatory subscription fees. Choose between Day (Silver) or Night (Obsidian Black) finish in the post-campaign survey.",
     items: [
-      { label: "Metal-body Nexus Ring desk dock", qty: 1 },
+      { label: "CNC aluminium Nexus Ring desk dock (numbered Founder Edition)", qty: 1 },
       { label: "Magnetic totem", qty: 1 },
       { label: "USB-C cable", qty: 1 },
       { label: "Nexus Companion Apps (Desktop & Mobile — Lifetime Core)", qty: 1 },
     ],
   },
   {
-    id: "duo-pack",
-    name: "Nexus Ring Duo Pack — 2x Units",
-    shortName: "Duo Pack (Day & Night)",
+    id: "founder",
+    name: "Founder Edition — Nexus & App",
+    shortName: "Founder Edition",
     price: "$199",
     priceNumber: 199,
-    regularPrice: "$398",
-    badge: "2x Units · 50 Backers",
-    limit: "Limited to 50 backers",
+    badge: "Numbered Founder Edition",
+    limit: "Founder price after the first 110 (10 Early Bird + 100 Kickstarter Special)",
     delivery: "Jul 2027",
     shipping: "Worldwide shipping (post-campaign survey)",
     image: "/images/kickstarter/ks-tier-duo-199.jpg",
     description:
-      "Kickstarter-exclusive bundle price (limited to 50 backers). Get both the Day (Silver) and Night (Obsidian Black) editions in one exclusive Duo Pack—keep one Nexus Ring at your home desk and one at the office, or share with a teammate. Includes two complete, assembled Nexus Ring hardware units, two magnetic docking totems, two USB-C cables, and lifetime core desktop (Windows, macOS, Linux) & mobile (Android, iOS) companion software access for both setups.",
+      "The Founder Edition at its standing campaign price, once the Early Bird (first 10 at $89) and Kickstarter Special (next 100 at $109) waves are gone. One complete, assembled CNC aluminium Nexus Ring physical switch and magnetic docking totem, numbered as a Founder unit. Includes lifetime core access to the desktop (Windows, macOS, Linux) and Android companion apps with zero mandatory subscription fees. Choose between Day (Silver) or Night (Obsidian Black) finish in the post-campaign survey.",
     items: [
-      { label: "Metal-body Nexus Ring desk dock (Day Silver + Night Obsidian Black)", qty: 2 },
-      { label: "Magnetic totem", qty: 2 },
-      { label: "USB-C cable", qty: 2 },
-      { label: "Nexus Companion Apps (Desktop & Mobile — Lifetime Core)", qty: 2 },
+      { label: "CNC aluminium Nexus Ring desk dock (numbered Founder Edition)", qty: 1 },
+      { label: "Magnetic totem", qty: 1 },
+      { label: "USB-C cable", qty: 1 },
+      { label: "Nexus Companion Apps (Desktop & Mobile — Lifetime Core)", qty: 1 },
     ],
   },
 ];
@@ -149,13 +150,6 @@ export const KICKSTARTER_FINISHES = [
     color: "#D8DCE3",
     accent: "#F0B35A",
     desc: "Clean brushed Silver metal-body enclosure designed for bright studio and minimalist desks, with warm ambient ring feedback. Selectable in the post-campaign survey.",
-  },
-  {
-    id: "duo",
-    name: "Day & Night Duo Pack",
-    color: "#1B222D",
-    accent: "#35C98A",
-    desc: "Both the Day (Silver) and Night (Obsidian Black) assembled metal-body units—one for your home desk and one for the office, or to share with a teammate.",
   },
 ] as const;
 
@@ -193,6 +187,7 @@ export const KICKSTARTER_TOOL_GROUPS = [
       "Lift-to-undock control to end the focus configuration.",
       "USB-C connection for power and communication; no dock battery to recharge.",
       "Mode lighting, audible feedback, and hardware connection status.",
+      "A light language you can read across the room: Deep Work builds in a crimson flow, Creative breathes calm violet, Meeting holds a steady cyan \"On Air\" beacon, and Break glows warm amber. Parked in the centre, the totem is idle.",
     ],
   },
   {
@@ -202,6 +197,8 @@ export const KICKSTARTER_TOOL_GROUPS = [
       "Customize mode names and settings, with role presets for different workflows.",
       "Set supported desktop notification, volume, mute, wallpaper, theme, and visual-cleanliness controls by mode.",
       "Review affected apps during a docking transition and keep needed tools available.",
+      "Meeting mode: 1-click join links for scheduled calls, pre-call readiness checks, and live action-item capture that lands straight in Deep Work.",
+      "Screen-Share Privacy Shield hides private message previews automatically while you share your screen.",
     ],
   },
   {
@@ -211,6 +208,9 @@ export const KICKSTARTER_TOOL_GROUPS = [
       "App restrictions, domain blocking, and optional network restrictions use supported OS permissions.",
       "Intent checks add a deliberate pause before eligible override requests; strict rules can reject software overrides.",
       "Mindful reminders and recorded interruption attempts help you notice when you drift.",
+      "AI Intent Challenge: open a non-whitelisted app and Nexus asks why. Genuine reasons pass; dopamine excuses are rejected. Five excuses in a day enforce a hard focus boundary.",
+      "Adaptive learning: pass legitimately for the same work tool 3+ times and Nexus offers to auto-whitelist it for that mode in one click.",
+      "Commitment friction: lift the totem early with time or tasks remaining and Nexus warns you and asks for an intentional exit check — quitting takes a decision, not an impulse.",
     ],
   },
   {
@@ -220,15 +220,18 @@ export const KICKSTARTER_TOOL_GROUPS = [
       "Keep direct videos and search accessible when your configured rules allow them.",
       "Reduce supported Reddit and X home-feed distractions without blocking every useful page.",
       "Synchronize browser rules with the desktop through the Intent Gateway extension.",
+      "True Rest guard: infinite feeds stay paused even in Break mode, so a 10-minute break restores you instead of becoming a 45-minute scroll.",
+      "Creative mode: a distraction-free tutorial player with timestamped notes, and a Consume-vs-Create Guard that nudges you back to your canvas after 20 minutes of browser research.",
     ],
   },
   {
-    title: "Mobile companion (Android & iOS)",
+    title: "Mobile companion (Android)",
     bullets: [
       "Pair your phone with the desktop over your local network.",
       "Follow the active desktop mode with an approved-app launcher and permission-based focus shield.",
       "Request Do Not Disturb during focus sessions and retain access to system settings and essential phone functions.",
       "Manage paired devices, reconnect sessions, and revoke a device from the desktop.",
+      "VIP Priority Dispatch: genuine emergencies, VIP contacts, and 2FA codes break through the silence — everything else waits.",
     ],
   },
   {
@@ -247,6 +250,7 @@ export const KICKSTARTER_TOOL_GROUPS = [
       "Pause, resume, complete, or cancel supported sprint sessions.",
       "See your mode, shield status, and countdown in the floating status display.",
       "Park distracting thoughts in the sprint scratchpad; track consistency with XP, levels, and streaks.",
+      "Deep Work opens with a First-90-Seconds Micro-Step — one tiny starting action — and a Distraction Parking Lot (Ctrl+Shift+Space) where stray thoughts wait instead of pulling you away.",
     ],
   },
   {
@@ -267,9 +271,18 @@ export const KICKSTARTER_TOOL_GROUPS = [
     ],
   },
   {
+    title: "Breaks that actually rest you",
+    bullets: [
+      "Guided 4-4-4-4 box breathing to bring your nervous system down between sessions.",
+      "20-20-20 eye relief reminders built into Break mode.",
+      "A True Rest countdown that pulses the ring when it is time to return — and feeds stay paused the whole break.",
+    ],
+  },
+  {
     title: "Session review and optional AI",
     bullets: [
       "Review recorded focus duration, interruptions, task time, project distribution, and session history.",
+      "Every finished session ends with a Focus Session Debrief — Focus Quality Score, mode split, blocked attacks, completed targets, and an AI assessment — stored 100% locally in SQLite, with 1-click export to Obsidian or Markdown.",
       "Use daily debriefs and activity-derived indicators such as Flow Depth and Peak Focus Window to reflect on your sessions.",
       "Optional AI helps break down tasks, assess eligible intent requests, and summarize sessions.",
       "Choose Gemini, OpenAI, or a compatible local model endpoint. Cloud-provider charges and accounts are separate; analytics are activity summaries, not medical or cognitive measurements.",
@@ -289,8 +302,8 @@ export const KICKSTARTER_TOOL_GROUPS = [
     bullets: [
       "Keep core configuration, tasks, and session records on your device.",
       "Use the core focus experience without enabling cloud AI.",
-      "Every reward tier (Early Bird, Kickstarter Special, Duo Pack, and Maker Kit) includes lifetime core app access without a mandatory Nexus subscription.",
-      "Use diagnostics to inspect hardware, pairing, and policy status across Windows, macOS, Linux, Android, and iOS; browser filtering supports desktop Chromium browsers.",
+      "Every reward tier (Maker Edition, Early Bird, Kickstarter Special, and Founder Edition) includes lifetime core app access without a mandatory Nexus subscription.",
+      "Use diagnostics to inspect hardware, pairing, and policy status across Windows, macOS, Linux, and Android; browser filtering supports desktop Chromium browsers.",
     ],
   },
 ] as const;
@@ -302,9 +315,9 @@ export const KICKSTARTER_COMPATIBILITY = [
       "Desktop workspace automation, app launch and restrictions, website/domain blocking, and supported focus, audio, and appearance controls across Windows, macOS, and Linux (standard OS permissions apply).",
   },
   {
-    platform: "Android & iOS (All Mobile Devices)",
+    platform: "Android (Mobile)",
     details:
-      "Local desktop pairing, mode synchronization, an approved-app launcher, and permission-based distraction shielding and Do Not Disturb across Android and iOS devices.",
+      "Local desktop pairing, mode synchronization, an approved-app launcher, and permission-based distraction shielding and Do Not Disturb on Android devices. iPhone is not in the launch version — phone sync at launch is Android only.",
   },
   {
     platform: "Browser Extension",
@@ -316,19 +329,19 @@ export const KICKSTARTER_COMPATIBILITY = [
 export const KICKSTARTER_FAQS = [
   {
     q: "What is Nexus Ring?",
-    a: "Nexus Ring is a USB-C desk dock and magnetic totem that switches your PC (Windows, macOS, or Linux) and paired phone (Android or iOS) into the workspace you configure. It is a desk device, not a wearable ring.",
+    a: "Nexus Ring is a USB-C desk dock and magnetic totem that switches your PC (Windows, macOS, or Linux) and paired Android phone into the workspace you configure. It is a desk device, not a wearable ring.",
   },
   {
-    q: "What comes with the assembled Nexus Ring tiers ($89, $109, and $199 Duo Pack)?",
-    a: "The $89 Early Bird and $109 Kickstarter Special each include one assembled metal-body Nexus Ring dock, one magnetic totem, a USB-C cable, and lifetime core access to the desktop (Windows, macOS, Linux) and mobile (Android, iOS) companion apps—you will choose Day (Silver) or Night (Obsidian Black) finish in the post-campaign survey. The $199 Duo Pack (Day & Night Edition) includes two complete assembled Nexus Ring docks (both Day Silver and Night Obsidian Black finishes), two magnetic totems, two USB-C cables, and lifetime core app access for both setups. Estimated hardware delivery is July 2027. Worldwide shipping and applicable taxes are charged separately after the campaign through the pledge manager.",
+    q: "What comes with the assembled Nexus Ring tiers?",
+    a: "Every assembled tier includes one Nexus Ring dock, one magnetic totem, a USB-C cable, and lifetime core access to the desktop (Windows, macOS, Linux) and Android companion apps. The Founder Edition ($89 Early Bird for the first 10, $109 Kickstarter Special for the next 100, then $199) is CNC aluminium and numbered — you will choose Day (Silver) or Night (Obsidian Black) finish in the post-campaign survey. The Maker Edition ($79) is the same brain and software in an assembled 3D-printed body. Estimated hardware delivery is July 2027. Worldwide shipping and applicable taxes are charged separately after the campaign through the pledge manager.",
   },
   {
-    q: "What does the $39 Maker Kit include?",
-    a: "Digital 3D-print files (STL/STEP), a bill of materials, assembly and wiring instructions, firmware and flashing guidance, and ongoing core app access. No physical parts, printing, tools, or assembly are included. The kit is ready for digital fulfillment after the campaign.",
+    q: "What is the Maker Edition ($79)?",
+    a: "The Maker Edition is a complete, assembled Nexus Ring in a 3D-printed body — not a DIY kit and not a lesser product. It carries the identical electronics, software, and all six focus features as the aluminium Founder Edition, with lifetime core app access and zero mandatory subscription. It is $79 flat, unlimited, and stays available for the whole campaign, so the people who need the benefit most can always afford it.",
   },
   {
     q: "Which devices does it work with?",
-    a: "Nexus Ring works across all major desktop PC operating systems (Windows, macOS, and Linux) and mobile platforms (Android and iOS). Desktop workspace automation, website blocking, and local mobile pairing/focus sync are controlled from your physical desk dock, subject to standard OS permissions and supported browser extensions for feed filtering.",
+    a: "Nexus Ring works across all major desktop PC operating systems (Windows, macOS, and Linux) and pairs with Android phones over your local network. iPhone is not in the launch version — phone sync at launch is Android only, while desktop modes work fully on Mac, Windows, and Linux. Desktop workspace automation, website blocking, and local mobile pairing/focus sync are controlled from your physical desk dock, subject to standard OS permissions and supported browser extensions for feed filtering.",
   },
   {
     q: "Is there a subscription?",
@@ -336,7 +349,7 @@ export const KICKSTARTER_FAQS = [
   },
   {
     q: "How is shipping charged?",
-    a: "The assembled device is offered with worldwide shipping. Shipping is not included in the assembled hardware pledges ($89, $109, or $199 Duo Pack); charges will be collected separately after the campaign through the pledge manager. Final charges depend on destination. The digital Maker Kit requires no physical shipping.",
+    a: "The assembled device is offered with worldwide shipping. Shipping is not included in the assembled hardware pledges ($79, $89, $109, or $199); charges will be collected separately after the campaign through the pledge manager. Final charges depend on destination.",
   },
   {
     q: "Is AI required?",
@@ -355,17 +368,17 @@ export const KICKSTARTER_RISKS = [
   },
   {
     title: "Quality & Compatibility",
-    desc: "A tested product still needs consistent quality across every manufactured unit. Nexus works across Windows, macOS, Linux, Android, and iOS through supported OS capabilities, user configuration, and permissions. Browser and OS updates can require compatibility updates. Save your work before using rules that close applications.",
+    desc: "A tested product still needs consistent quality across every manufactured unit. Nexus works across Windows, macOS, Linux, and Android through supported OS capabilities, user configuration, and permissions. Browser and OS updates can require compatibility updates. Save your work before using rules that close applications.",
   },
   {
     title: "Fulfillment & Shipping",
-    desc: "Packaging, international shipping, customs, and local taxes can affect cost and delivery time. Worldwide shipping and applicable taxes for assembled hardware pledges ($89, $109, $199) are collected separately after the campaign through the pledge manager. Estimated delivery is July 2027.",
+    desc: "Packaging, international shipping, customs, and local taxes can affect cost and delivery time. Worldwide shipping and applicable taxes for assembled hardware pledges ($79, $89, $109, $199) are collected separately after the campaign through the pledge manager. Estimated delivery is July 2027.",
   },
   {
-    title: "Maker Kit & Focus Outcomes",
-    desc: "The $39 Maker Kit is digital only (no physical hardware, components, printing, tools, or assembly). Nexus helps create boundaries around work; individual results vary and no fixed productivity multiplier is guaranteed. Optional cloud AI and third-party services may carry separate charges.",
+    title: "Maker Edition & Focus Outcomes",
+    desc: "The Maker Edition is an assembled 3D-printed edition; its printed body will not match the finish or scratch resistance of the CNC aluminium Founder Edition. Nexus helps create boundaries around work; individual results vary and no fixed productivity multiplier is guaranteed. Optional cloud AI and third-party services may carry separate charges.",
   },
 ] as const;
 
 export const KICKSTARTER_ENVIRONMENTAL =
-  "Nexus Ring is built around a durable metal-body desk enclosure and magnetic physical switching with a wired USB-C connection—eliminating internal lithium-ion batteries that degrade over time and extending the functional lifespan of the hardware.";
+  "Nexus Ring is built around a durable desk enclosure — CNC aluminium on the Founder Edition, 3D-printed on the Maker Edition — and magnetic physical switching with a wired USB-C connection, eliminating internal lithium-ion batteries that degrade over time and extending the functional lifespan of the hardware.";

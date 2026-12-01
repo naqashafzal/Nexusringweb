@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "Less Scroll More Life",
     "Physical Off-Switch for Distractions",
     "ADHD Focus Tool",
-    "Digital Maker Kit",
+    "Maker Edition",
     "Zero Subscription Focus Blocker",
     "Nexus Ring Focus Switch",
   ],
