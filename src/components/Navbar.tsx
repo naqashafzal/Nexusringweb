@@ -12,6 +12,7 @@ const ComingSoonModal = dynamic(() => import("@/components/ComingSoonModal"), {
 
 const links = [
   { href: "/#modes", label: "Product" },
+  { href: "/reserve", label: "Reserve" },
   { href: "/campaign", label: "Roadmap" },
   { href: "/hardware", label: "Hardware" },
   { href: "/software", label: "Software" },
