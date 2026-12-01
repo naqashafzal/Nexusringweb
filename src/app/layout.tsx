@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Audiowide } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import SiteAnalytics from "@/components/Analytics";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { SITE_CONFIG, getStructuredData } from "@/lib/seo-data";
@@ -101,6 +102,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );
