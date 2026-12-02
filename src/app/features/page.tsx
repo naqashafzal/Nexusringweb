@@ -5,7 +5,6 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import ComingSoonModal from "@/components/ComingSoonModal";
 import {
   RefreshCw,
   ChevronRight,
@@ -92,7 +91,6 @@ const MODES_DATA = [
 ];
 
 export default function FeaturesPage() {
-  const [showComingSoon, setShowComingSoon] = useState(false);
   const [activeModeIdx, setActiveModeIdx] = useState(0);
 
   const currentMode = MODES_DATA[activeModeIdx];
@@ -130,13 +128,12 @@ export default function FeaturesPage() {
             >
               Explore the Modes <ChevronRight size={16} />
             </a>
-            <button
-              type="button"
-              onClick={() => setShowComingSoon(true)}
+            <Link
+              href="/reserve"
               className="px-8 py-4 rounded-xl border border-[#303A48] bg-[#11151C] text-white hover:border-[#D83A50] font-mono text-xs tracking-wider transition-all cursor-pointer"
             >
               Join Early Access
-            </button>
+            </Link>
           </div>
         </motion.div>
 
@@ -373,8 +370,6 @@ export default function FeaturesPage() {
           </Link>
         </div>
       </section>
-
-      <ComingSoonModal isOpen={showComingSoon} onClose={() => setShowComingSoon(false)} />
     </main>
   );
 }

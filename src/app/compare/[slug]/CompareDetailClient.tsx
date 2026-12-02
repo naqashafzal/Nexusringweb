@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ComparisonItem } from "@/lib/comparisons-data";
-import ComingSoonModal from "@/components/ComingSoonModal";
 import {
   ChevronRight,
   CheckCircle2,
@@ -18,7 +17,6 @@ export default function CompareDetailClient({
 }: {
   comparison: ComparisonItem;
 }) {
-  const [showComingSoon, setShowComingSoon] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
@@ -234,13 +232,12 @@ export default function CompareDetailClient({
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={() => setShowComingSoon(true)}
+            <Link
+              href="/reserve"
               className="px-8 py-4 rounded-xl bg-[#D83A50] hover:bg-[#EB5268] text-white font-bold text-sm tracking-wide transition-all shadow-[0_0_25px_rgba(255,64,90,0.35)] flex items-center gap-2 cursor-pointer"
             >
               <span>Join Early Access Waitlist</span> <ChevronRight size={16} />
-            </button>
+            </Link>
             <Link
               href="/compare"
               className="px-6 py-4 rounded-xl border border-[#303A48] bg-[#080A0E] hover:border-[#D83A50] text-xs font-mono text-[#A5AFBD] hover:text-white transition-colors"
@@ -251,11 +248,6 @@ export default function CompareDetailClient({
         </div>
       </section>
 
-      <ComingSoonModal
-        isOpen={showComingSoon}
-        onClose={() => setShowComingSoon(false)}
-        tierName={`Priority Waitlist (VS ${comparison.competitorName})`}
-      />
     </main>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -13,7 +13,6 @@ import {
   Sparkles,
   Wrench,
 } from "lucide-react";
-import ComingSoonModal from "@/components/ComingSoonModal";
 import {
   KICKSTARTER_CAMPAIGN,
   KICKSTARTER_COMPATIBILITY,
@@ -26,14 +25,6 @@ import {
 } from "@/lib/kickstarter-data";
 
 export default function CampaignPage() {
-  const [showModal, setShowModal] = useState(false);
-  const [selectedTier, setSelectedTier] = useState<string>("Kickstarter Special: Founder Edition — Nexus + Apps ($109)");
-
-  const handleNotifyTier = (tierName: string) => {
-    setSelectedTier(tierName);
-    setShowModal(true);
-  };
-
   return (
     <main className="min-h-screen bg-[#080A0E] text-[#F5F6F8] font-sans pt-32 pb-32 overflow-x-hidden selection:bg-[#D83A50]/30 selection:text-white">
       <div className="fixed inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#303A48_1px,transparent_1px)] [background-size:24px_24px]" />
@@ -80,14 +71,13 @@ export default function CampaignPage() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <button
-              type="button"
-              onClick={() => handleNotifyTier("Campaign Early Access")}
+            <Link
+              href="/reserve"
               className="px-8 py-4 rounded-xl bg-[#D83A50] text-white font-bold text-sm tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_25px_rgba(216,58,80,0.35)] flex items-center gap-2 cursor-pointer"
             >
               <span>Join Early Access Waitlist</span>
               <ArrowUpRight size={16} />
-            </button>
+            </Link>
             <a
               href="#tiers"
               className="px-8 py-4 rounded-xl border border-[#303A48] bg-[#11151C] text-white hover:border-[#D83A50] transition-all font-mono text-sm flex items-center gap-2"
@@ -466,9 +456,8 @@ export default function CampaignPage() {
               </div>
 
               <div className="pt-6">
-                <button
-                  type="button"
-                  onClick={() => handleNotifyTier(`${tier.name} (${tier.price})`)}
+                <Link
+                  href="/reserve"
                   className={`w-full py-3.5 px-5 rounded-xl text-xs font-mono font-bold text-center transition-colors flex items-center justify-center gap-2 cursor-pointer ${
                     tier.featured
                       ? "bg-[#D83A50] text-white hover:bg-[#EB5268] shadow-[0_0_15px_rgba(216,58,80,0.3)]"
@@ -477,7 +466,7 @@ export default function CampaignPage() {
                 >
                   <span>Join Waitlist for {tier.shortName}</span>
                   <ArrowUpRight size={14} />
-                </button>
+                </Link>
               </div>
             </div>
           ))}
@@ -721,14 +710,13 @@ export default function CampaignPage() {
           Be the first to get CAD models, firmware drops, and early production notice.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <button
-            type="button"
-            onClick={() => handleNotifyTier("Campaign Final CTA")}
+          <Link
+            href="/reserve"
             className="px-8 py-4 rounded-xl bg-[#D83A50] text-white font-bold tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_25px_rgba(216,58,80,0.35)] inline-flex items-center gap-2 cursor-pointer"
           >
             <span>Join Early Access Waitlist</span>
             <ArrowUpRight size={16} />
-          </button>
+          </Link>
           <Link
             href="/preorder"
             className="px-8 py-4 rounded-xl border border-[#303A48] bg-[#11151C] hover:border-[#D83A50] text-white font-mono text-sm transition-colors inline-flex items-center gap-2"
@@ -738,12 +726,6 @@ export default function CampaignPage() {
           </Link>
         </div>
       </section>
-
-      <ComingSoonModal
-        isOpen={showModal}
-        onClose={() => setShowModal(false)}
-        tierName={selectedTier}
-      />
     </main>
   );
 }

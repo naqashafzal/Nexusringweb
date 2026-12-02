@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import dynamic from "next/dynamic";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Smartphone,
@@ -15,10 +15,6 @@ import {
   Lock
 } from "lucide-react";
 
-const ComingSoonModal = dynamic(() => import("@/components/ComingSoonModal"), {
-  ssr: false,
-});
-
 interface SerialPort {
   open: (options: { baudRate: number }) => Promise<void>;
   readable: ReadableStream<BufferSource>;
@@ -26,20 +22,11 @@ interface SerialPort {
 }
 
 export default function DownloadPage() {
-  // Modal state
-  const [modalOpen, setModalOpen] = useState(false);
-  const [selectedTier, setSelectedTier] = useState<string>("Windows Desktop Companion");
-
   // Web Serial Live Hardware Test State
   const [serialConnected, setSerialConnected] = useState(false);
   const [activeSlot, setActiveSlot] = useState<string>("UNDOCKED");
   const [connecting, setConnecting] = useState(false);
   const [serialError, setSerialError] = useState<string | null>(null);
-
-  const handleRequestAccess = (tier: string) => {
-    setSelectedTier(tier);
-    setModalOpen(true);
-  };
 
   const connectWebSerial = async () => {
     if (typeof window === "undefined") return;
@@ -180,25 +167,23 @@ export default function DownloadPage() {
             </div>
 
             <div className="pt-8 space-y-3">
-              <button
-                type="button"
-                onClick={() => handleRequestAccess("Windows Desktop Companion (x64)")}
+              <Link
+                href="/reserve"
                 className="w-full py-3.5 px-6 rounded-2xl bg-[#D83A50] hover:bg-[#EB5268] text-[#F5F6F8] font-medium text-sm flex items-center justify-center gap-2.5 transition-all shadow-md group-hover:shadow-[0_0_20px_rgba(216,58,80,0.35)] active:scale-[0.99] cursor-pointer"
               >
                 <Bell size={16} />
                 <span>Join Windows Beta Waitlist</span>
                 <span className="text-xs text-white/70 font-mono font-normal">Coming Soon</span>
-              </button>
+              </Link>
 
               <div className="flex items-center justify-between text-[11px] text-[#778292] px-1">
                 <span>Portable standalone build:</span>
-                <button
-                  type="button"
-                  onClick={() => handleRequestAccess("Windows Portable Edition")}
+                <Link
+                  href="/reserve"
                   className="text-[#F5F6F8] hover:text-[#D83A50] hover:underline font-medium font-mono cursor-pointer"
                 >
                   Request Portable Build →
-                </button>
+                </Link>
               </div>
             </div>
           </motion.div>
@@ -245,15 +230,14 @@ export default function DownloadPage() {
             </div>
 
             <div className="pt-8 space-y-3">
-              <button
-                type="button"
-                onClick={() => handleRequestAccess("Android Mobile Companion")}
+              <Link
+                href="/reserve"
                 className="w-full py-3.5 px-6 rounded-2xl border border-[#303A48] bg-[#1B222D] hover:bg-[#303A48] text-[#F5F6F8] font-medium text-sm flex items-center justify-center gap-2.5 transition-all active:scale-[0.99] cursor-pointer"
               >
                 <Bell size={16} className="text-[#35C98A]" />
                 <span>Join Android Beta Waitlist</span>
                 <span className="text-xs text-[#A5AFBD] font-mono font-normal">Coming Soon</span>
-              </button>
+              </Link>
 
               <p className="text-[11px] text-[#778292] text-center flex items-center justify-center gap-1.5">
                 <Lock size={12} />
@@ -421,14 +405,6 @@ export default function DownloadPage() {
           </div>
         </div>
       </section>
-
-      {modalOpen && (
-        <ComingSoonModal
-          isOpen={modalOpen}
-          onClose={() => setModalOpen(false)}
-          tierName={selectedTier}
-        />
-      )}
     </main>
   );
 }

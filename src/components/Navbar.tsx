@@ -3,12 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import dynamic from "next/dynamic";
 import { Menu, X, ArrowUpRight, Download, Sun, Moon } from "lucide-react";
-
-const ComingSoonModal = dynamic(() => import("@/components/ComingSoonModal"), {
-  ssr: false,
-});
 
 const links = [
   { href: "/#modes", label: "Product" },
@@ -24,7 +19,6 @@ const links = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<"day" | "night">("night");
-  const [waitlist, setWaitlist] = useState(false);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -111,18 +105,15 @@ export default function Navbar() {
             )}
           </button>
 
-          {/* Join Waitlist Modal Button */}
-          <button
-            type="button"
-            onClick={() => {
-              setWaitlist(true);
-              setOpen(false);
-            }}
+          {/* Join Waitlist — reservations happen on /reserve */}
+          <Link
+            href="/reserve"
+            onClick={() => setOpen(false)}
             className="rounded-full bg-[#D83A50] hover:bg-[#EB5268] text-[#F5F6F8] px-4 sm:px-5 py-2.5 text-xs font-semibold tracking-wide transition-all duration-150 cursor-pointer flex items-center gap-1.5 shadow-[0_0_20px_rgba(216,58,80,0.25)] shrink-0"
           >
             <span>Join Waitlist</span>
             <ArrowUpRight size={14} className="hidden sm:inline" />
-          </button>
+          </Link>
 
           <button
             className="lg:hidden text-[#F5F6F8] p-2 rounded-lg hover:bg-[#11151C] transition-colors border border-[#303A48]"
@@ -159,10 +150,6 @@ export default function Navbar() {
       )}
 
       </header>
-
-      {waitlist && (
-        <ComingSoonModal isOpen={waitlist} onClose={() => setWaitlist(false)} />
-      )}
     </>
   );
 }

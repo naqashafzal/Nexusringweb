@@ -11,7 +11,6 @@ import {
   Cpu,
   ArrowUpRight,
 } from "lucide-react";
-import ComingSoonModal from "@/components/ComingSoonModal";
 import { KICKSTARTER_URL } from "@/lib/kickstarter-data";
 
 const ExplodedRingCanvas = dynamic(() => import("@/components/ExplodedRingCanvas"), {
@@ -83,7 +82,6 @@ const HARDWARE_COMPONENTS = [
 ];
 
 export default function HardwarePage() {
-  const [showComingSoon, setShowComingSoon] = useState(false);
   const [selectedCompId, setSelectedCompId] = useState<string>("totem");
 
   const selectedComp = HARDWARE_COMPONENTS.find((c) => c.id === selectedCompId) || HARDWARE_COMPONENTS[0];
@@ -818,8 +816,6 @@ export default function HardwarePage() {
           </Link>
         </div>
       </section>
-
-      <ComingSoonModal isOpen={showComingSoon} onClose={() => setShowComingSoon(false)} />
     </main>
   );
 }

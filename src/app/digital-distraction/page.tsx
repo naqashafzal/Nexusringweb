@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import ComingSoonModal from "@/components/ComingSoonModal";
 import {
   ShieldAlert,
   SlidersHorizontal,
@@ -17,8 +16,6 @@ import {
 } from "lucide-react";
 
 export default function DigitalDistractionPage() {
-  const [showModal, setShowModal] = useState(false);
-
   const breadcrumbs = [
     { name: "Home", url: "/" },
     { name: "Digital Distraction", url: "/digital-distraction" },
@@ -102,14 +99,13 @@ export default function DigitalDistractionPage() {
           </p>
 
           <div className="flex flex-wrap gap-4 pt-4">
-            <button
-              type="button"
-              onClick={() => setShowModal(true)}
+            <Link
+              href="/reserve"
               className="px-8 py-3.5 rounded-full font-bold text-sm tracking-wide text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all shadow-[0_0_25px_rgba(255,64,90,0.35)] cursor-pointer flex items-center gap-2"
             >
               <span>Join Early Access</span>
               <ChevronRight size={16} />
-            </button>
+            </Link>
             <Link
               href="#the-problem"
               className="px-8 py-3.5 rounded-full font-medium text-sm text-[#F5F6F8] hover:text-white border border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/50 transition-all"
@@ -493,14 +489,13 @@ export default function DigitalDistractionPage() {
         </p>
 
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button
-            type="button"
-            onClick={() => setShowModal(true)}
+          <Link
+            href="/reserve"
             className="w-full sm:w-auto px-10 py-4 rounded-full font-bold text-base tracking-wide text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all shadow-[0_0_30px_rgba(255,64,90,0.4)] cursor-pointer flex items-center justify-center gap-2"
           >
             <span>Join Early Access</span>
             <ChevronRight size={18} />
-          </button>
+          </Link>
           <Link
             href="/journal"
             className="w-full sm:w-auto px-8 py-4 rounded-full font-medium text-sm text-[#F5F6F8] hover:text-white border border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/50 transition-all flex items-center justify-center gap-2"
@@ -514,8 +509,6 @@ export default function DigitalDistractionPage() {
           Free waitlist. Zero payment required. Unsubscribe anytime.
         </p>
       </section>
-
-      <ComingSoonModal isOpen={showModal} onClose={() => setShowModal(false)} />
     </main>
   );
 }
