@@ -241,7 +241,7 @@ export default function ReservePage() {
   return (
     <main className="min-h-screen bg-[#080A0E] text-[#F5F6F8] font-sans overflow-x-hidden">
       {/* ════════════════ ANNOUNCEMENT BAR ════════════════ */}
-      <div className="relative bg-[#D83A50] text-white mt-16 md:mt-20">
+      <div className="relative bg-[#D83A50] text-white">
         <p className="max-w-[1300px] mx-auto px-4 py-3 text-center text-[11px] sm:text-xs md:text-sm font-mono font-bold tracking-widest uppercase">
           Kickstarter Prelaunch — Jan 1, 2027 · Founder waves are limited: first 10 @ $89
         </p>
@@ -1521,7 +1521,7 @@ export default function ReservePage() {
       </footer>
 
       {/* ════════════════ STICKY CTA ════════════════ */}
-      <div className="fixed inset-x-0 bottom-0 md:bottom-auto md:top-20 z-40 border-t md:border-t-0 md:border-b border-[#303A48] bg-[#080A0E]/95 backdrop-blur px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div className="fixed inset-x-0 bottom-0 md:bottom-auto md:top-0 z-40 border-t md:border-t-0 md:border-b border-[#303A48] bg-[#080A0E]/95 backdrop-blur px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="max-w-[1300px] mx-auto flex items-center justify-between gap-4">
           <p className="hidden sm:block text-xs md:text-sm font-mono text-[#A5AFBD] tracking-wide">
             <span className="text-white font-bold">NEXUS RING</span> · First 10 @ $89 · Maker $79 flat
