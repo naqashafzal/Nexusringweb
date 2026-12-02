@@ -363,7 +363,7 @@ export default function ReservePage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-[1.12fr_1fr] gap-5 items-stretch pt-4">
             {/* VIP card — dominant */}
-            <div className="relative p-8 md:p-10 rounded-3xl border-2 border-[#D83A50] bg-[#1B222D] shadow-[0_0_45px_rgba(255,64,90,0.2)] space-y-7">
+            <div className="relative p-8 md:p-10 rounded-3xl border-2 border-[#D83A50] bg-[#1B222D] shadow-[0_0_45px_rgba(255,64,90,0.2)] motion-safe:animate-vip-pulse lg:scale-[1.03] space-y-7">
               <span className="absolute -top-3.5 left-8 text-[10px] font-mono font-bold px-3 py-1.5 rounded-full bg-[#D83A50] text-white uppercase tracking-widest">
                 Recommended
               </span>
@@ -442,11 +442,11 @@ export default function ReservePage() {
             {/* Free card — muted */}
             <div className="p-8 md:p-10 rounded-3xl border border-[#303A48] bg-[#11151C] space-y-7 flex flex-col">
               <div className="flex flex-wrap items-start justify-between gap-4">
-                <h3 className="text-2xl md:text-3xl font-display font-black text-white uppercase pt-1">
+                <h3 className="text-xl md:text-2xl font-display font-black text-[#A5AFBD] uppercase pt-1">
                   Free Reservation
                 </h3>
                 <div className="text-right">
-                  <span className="text-7xl md:text-8xl font-display font-black text-[#A5AFBD] tracking-tight leading-none">
+                  <span className="text-5xl md:text-6xl font-display font-black text-[#778292] tracking-tight leading-none">
                     $0
                   </span>
                   <span className="block text-[10px] font-mono text-[#778292] uppercase tracking-wider mt-2">
@@ -455,12 +455,12 @@ export default function ReservePage() {
                 </div>
               </div>
 
-              <p className="text-base md:text-lg text-[#A5AFBD] font-light leading-relaxed">
+              <p className="text-sm md:text-base text-[#778292] font-light leading-relaxed">
                 The original reservation. Your place is real and honoured — it simply
                 stands behind the VIP line.
               </p>
 
-              <ul className="space-y-3.5 text-sm md:text-base text-[#A5AFBD] font-light leading-relaxed">
+              <ul className="space-y-3.5 text-sm text-[#778292] font-light leading-relaxed">
                 {[
                   "A place in the wave line, after VIPs, in signup order",
                   "Launch-day email when your window opens",
@@ -480,7 +480,7 @@ export default function ReservePage() {
                     setPath("free");
                     trackEvent("reserve_cta_click", { location: "choose" });
                   }}
-                  className="w-full inline-flex items-center justify-center gap-3 px-10 py-5 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-xl text-white border border-[#303A48] bg-[#080A0E] hover:border-[#A5AFBD]/50 transition-all duration-200"
+                  className="w-full inline-flex items-center justify-center gap-3 px-8 py-4 md:py-5 rounded-2xl font-display font-black uppercase tracking-wide text-base md:text-lg text-[#A5AFBD] border border-[#303A48] bg-[#080A0E] hover:border-[#A5AFBD]/50 hover:text-white transition-all duration-200"
                 >
                   <span>Reserve free</span>
                   <ChevronRight size={24} />
@@ -1086,7 +1086,7 @@ export default function ReservePage() {
                         onClick={() =>
                           trackEvent("vip_cta_click", { location: "bridge" })
                         }
-                        className="inline-flex items-center gap-3 px-10 py-5 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_40px_rgba(255,64,90,0.45)]"
+                        className="inline-flex items-center gap-3 px-10 py-5 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_40px_rgba(255,64,90,0.45)] motion-safe:animate-vip-pulse"
                       >
                         <span>Activate VIP — Pay $1</span>
                         <ChevronRight size={24} />
@@ -1116,7 +1116,7 @@ export default function ReservePage() {
                         onClick={() =>
                           trackEvent("vip_cta_click", { location: "bridge" })
                         }
-                        className="inline-flex items-center gap-3 px-10 py-5 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_40px_rgba(255,64,90,0.45)]"
+                        className="inline-flex items-center gap-3 px-10 py-5 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_40px_rgba(255,64,90,0.45)] motion-safe:animate-vip-pulse"
                       >
                         <span>Upgrade to VIP — $1</span>
                         <ChevronRight size={24} />
@@ -1169,21 +1169,30 @@ export default function ReservePage() {
                   <button
                     type="button"
                     onClick={() => setPath("vip")}
-                    className={`px-4 py-4 rounded-xl font-display font-black uppercase tracking-wide text-sm md:text-base transition-all duration-200 cursor-pointer ${
+                    className={`px-4 py-4 rounded-xl font-display font-black uppercase tracking-wide text-sm md:text-base transition-all duration-200 cursor-pointer inline-flex items-center justify-center gap-2 flex-wrap ${
                       path === "vip"
-                        ? "bg-[#D83A50] text-white shadow-[0_0_25px_rgba(255,64,90,0.35)]"
+                        ? "bg-[#D83A50] text-white shadow-[0_0_30px_rgba(255,64,90,0.45)]"
                         : "text-[#A5AFBD] hover:text-white"
                     }`}
                   >
-                    VIP — $1 deposit
+                    <span>VIP — $1 deposit</span>
+                    <span
+                      className={`text-[9px] font-mono font-bold px-1.5 py-0.5 rounded uppercase tracking-widest ${
+                        path === "vip"
+                          ? "bg-white/25 text-white"
+                          : "bg-[#D83A50]/15 text-[#D83A50] border border-[#D83A50]/40"
+                      }`}
+                    >
+                      Recommended
+                    </span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setPath("free")}
                     className={`px-4 py-4 rounded-xl font-display font-black uppercase tracking-wide text-sm md:text-base transition-all duration-200 cursor-pointer ${
                       path === "free"
-                        ? "bg-[#D83A50] text-white shadow-[0_0_25px_rgba(255,64,90,0.35)]"
-                        : "text-[#A5AFBD] hover:text-white"
+                        ? "bg-[#1B222D] text-[#A5AFBD] border border-[#303A48]"
+                        : "text-[#778292] hover:text-[#A5AFBD]"
                     }`}
                   >
                     Free — $0
@@ -1400,14 +1409,29 @@ export default function ReservePage() {
           <p className="hidden sm:block text-xs md:text-sm font-mono text-[#A5AFBD] tracking-wide">
             <span className="text-white font-bold">NEXUS RING</span> · First 10 @ $89 · Maker $79 flat
           </p>
-          <a
-            href="#reserve-form"
-            onClick={() => trackEvent("reserve_cta_click", { location: "sticky" })}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 md:px-8 rounded-xl font-display font-black uppercase tracking-wide text-sm md:text-base text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_25px_rgba(255,64,90,0.35)]"
-          >
-            <span>Reserve my place — free</span>
-            <ChevronRight size={18} />
-          </a>
+          <div className="flex flex-1 sm:flex-none items-center justify-end gap-4">
+            <a
+              href="#reserve-form"
+              onClick={() => {
+                setPath("free");
+                trackEvent("reserve_cta_click", { location: "sticky" });
+              }}
+              className="hidden sm:inline-flex text-xs md:text-sm font-mono text-[#A5AFBD] hover:text-white underline underline-offset-4 decoration-[#303A48] hover:decoration-white transition-colors whitespace-nowrap"
+            >
+              or reserve free
+            </a>
+            <a
+              href="#choose-path"
+              onClick={() => {
+                setPath("vip");
+                trackEvent("vip_cta_click", { location: "sticky" });
+              }}
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 md:px-8 rounded-xl font-display font-black uppercase tracking-wide text-sm md:text-base text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_25px_rgba(255,64,90,0.35)]"
+            >
+              <span>Go VIP — $1</span>
+              <ChevronRight size={18} />
+            </a>
+          </div>
         </div>
       </div>
     </main>

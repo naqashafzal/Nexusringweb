@@ -5,8 +5,6 @@ import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import HardwareModesShowcase from "@/components/HardwareModesShowcase";
-import ComingSoonModal from "@/components/ComingSoonModal";
-import WaitlistForm from "@/components/WaitlistForm";
 import {
   ChevronRight,
   ChevronDown,
@@ -55,8 +53,6 @@ function Reveal({
 
 export default function Home() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [showComingSoon, setShowComingSoon] = useState(false);
-  const [selectedTier, setSelectedTier] = useState<string>("Early Access");
 
   return (
     <main className="bg-[#080A0E] text-[#F5F6F8] font-sans overflow-x-hidden selection:bg-[#D83A50]/20 selection:text-white">
@@ -84,14 +80,15 @@ export default function Home() {
             {KICKSTARTER_CAMPAIGN.blurb}
           </p>
 
-          {/* Live Waitlist Email Capture */}
+          {/* Early Bird reservations happen on /reserve */}
           <div className="pt-2 max-w-xl mx-auto w-full">
-            <WaitlistForm
-              tierName="Hero Early Access"
-              source="/"
-              buttonText="Join Waitlist"
-              placeholder="Enter your email for early access..."
-            />
+            <Link
+              href="/reserve"
+              className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-display font-black uppercase tracking-wide text-base md:text-lg text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_35px_rgba(255,64,90,0.35)]"
+            >
+              <span>Join Early Bird — Reserve Your Place</span>
+              <ArrowRight size={18} />
+            </Link>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -665,13 +662,9 @@ export default function Home() {
                     <div className="text-[10px] font-mono text-[#778292]">
                       {tier.limit} · Est. {tier.delivery}
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedTier(tier.name);
-                        setShowComingSoon(true);
-                      }}
-                      className={`w-full py-3 rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                    <Link
+                      href="/reserve"
+                      className={`w-full py-3 rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all ${
                         tier.featured
                           ? "bg-[#D83A50] text-white hover:bg-[#EB5268] shadow-[0_0_15px_rgba(216,58,80,0.3)]"
                           : "bg-[#1B222D] border border-[#303A48] text-white hover:border-[#D83A50]"
@@ -679,7 +672,7 @@ export default function Home() {
                     >
                       <span>Join Waitlist for {tier.shortName}</span>
                       <ArrowRight size={13} />
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </Reveal>
@@ -867,12 +860,13 @@ export default function Home() {
           </p>
 
           <div className="pt-2 w-full max-w-xl mx-auto">
-            <WaitlistForm
-              tierName="Footer Early Access"
-              source="/#waitlist-footer"
-              buttonText="Join Waitlist"
-              placeholder="Enter your email address..."
-            />
+            <Link
+              href="/reserve"
+              className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-display font-black uppercase tracking-wide text-base md:text-lg text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_35px_rgba(255,64,90,0.35)]"
+            >
+              <span>Join Early Bird — Reserve Your Place</span>
+              <ArrowRight size={18} />
+            </Link>
           </div>
 
           <p className="text-[#778292] text-xs font-mono tracking-widest pt-2">
@@ -881,7 +875,6 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <ComingSoonModal isOpen={showComingSoon} onClose={() => setShowComingSoon(false)} tierName={selectedTier} />
     </main>
   );
 }
