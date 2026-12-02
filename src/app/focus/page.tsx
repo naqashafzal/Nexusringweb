@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import ComingSoonModal from "@/components/ComingSoonModal";
 import {
   Code,
   Palette,
@@ -15,7 +14,6 @@ import {
 } from "lucide-react";
 
 export default function FocusHubPage() {
-  const [showModal, setShowModal] = useState(false);
   const [activePersona, setActivePersona] = useState<"developers" | "designers" | "students" | "founders">("developers");
 
   const breadcrumbs = [
@@ -337,17 +335,14 @@ export default function FocusHubPage() {
           >
             Digital Distraction Explained
           </Link>
-          <button
-            type="button"
-            onClick={() => setShowModal(true)}
+          <Link
+            href="/reserve"
             className="px-8 py-3.5 rounded-full font-medium text-sm text-[#A5AFBD] hover:text-white border border-[#303A48] transition-all cursor-pointer"
           >
             Join Early Access
-          </button>
+          </Link>
         </div>
       </section>
-
-      <ComingSoonModal isOpen={showModal} onClose={() => setShowModal(false)} />
     </main>
   );
 }

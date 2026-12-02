@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { COMPARISONS } from "@/lib/comparisons-data";
-import ComingSoonModal from "@/components/ComingSoonModal";
 import {
   ArrowRight,
   CheckCircle2,
@@ -14,7 +13,6 @@ import {
 } from "lucide-react";
 
 export default function CompareDirectoryPage() {
-  const [showComingSoon, setShowComingSoon] = useState(false);
   const comparisonList = Object.values(COMPARISONS);
 
   return (
@@ -114,13 +112,12 @@ export default function CompareDirectoryPage() {
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={() => setShowComingSoon(true)}
+            <Link
+              href="/reserve"
               className="px-8 py-3.5 rounded-xl bg-[#D83A50] hover:bg-[#EB5268] text-white font-bold text-sm tracking-wide transition-all shadow-[0_0_25px_rgba(255,64,90,0.35)] flex items-center gap-2 cursor-pointer"
             >
               <span>Join Early Access Waitlist</span> <ChevronRight size={16} />
-            </button>
+            </Link>
             <Link
               href="/research"
               className="px-6 py-3.5 rounded-xl border border-[#303A48] bg-[#080A0E] hover:border-[#D83A50] text-xs font-mono text-[#A5AFBD] hover:text-white transition-colors"
@@ -131,11 +128,6 @@ export default function CompareDirectoryPage() {
         </div>
       </section>
 
-      <ComingSoonModal
-        isOpen={showComingSoon}
-        onClose={() => setShowComingSoon(false)}
-        tierName="Priority Waitlist (Compare Hub)"
-      />
     </main>
   );
 }

@@ -1,14 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { BrainCircuit, FileText } from "lucide-react";
-import ComingSoonModal from "@/components/ComingSoonModal";
 
 export default function ResearchPage() {
-  const [showComingSoon, setShowComingSoon] = useState(false);
-
   return (
     <main className="min-h-screen bg-[#080A0E] text-[#F5F6F8] font-sans pt-32 pb-32 overflow-x-hidden selection:bg-[#D83A50]/30 selection:text-white">
       <div className="fixed inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#303A48_1px,transparent_1px)] [background-size:24px_24px]" />
@@ -136,13 +133,12 @@ export default function ResearchPage() {
           Nexus Ring is developed in public. Join early testing groups to help validate physical mode interactions and shape companion software profiles.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <button
-            type="button"
-            onClick={() => setShowComingSoon(true)}
+          <Link
+            href="/reserve"
             className="px-8 py-4 rounded-xl bg-[#D83A50] text-white font-bold tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_25px_rgba(255,64,90,0.35)] cursor-pointer"
           >
             Join Early Testing List
-          </button>
+          </Link>
           <Link
             href="/hardware"
             className="px-8 py-4 rounded-xl border border-[#303A48] text-white hover:border-[#D83A50] transition-all font-mono text-sm flex items-center gap-2"
@@ -151,8 +147,6 @@ export default function ResearchPage() {
           </Link>
         </div>
       </section>
-
-      <ComingSoonModal isOpen={showComingSoon} onClose={() => setShowComingSoon(false)} />
     </main>
   );
 }

@@ -2,11 +2,10 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import ComingSoonModal from "@/components/ComingSoonModal";
+import Link from "next/link";
 import {
   CheckCircle2,
-  AlertCircle,
-  ChevronRight,
+  ArrowRight,
   ShieldCheck,
   Cpu,
   Layers,
@@ -20,56 +19,9 @@ import {
 export default function PreorderPage() {
   const [selectedFinish, setSelectedFinish] = useState(0);
   const [selectedTier, setSelectedTier] = useState(3); // $109 Kickstarter Special: Founder Edition (Featured) default
-  const [email, setEmail] = useState("");
-  const [showComingSoon, setShowComingSoon] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
 
   const finish = KICKSTARTER_FINISHES[selectedFinish];
   const tier = KICKSTARTER_TIERS[selectedTier];
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || isSubmitting) return;
-
-    setIsSubmitting(true);
-    setErrorMessage("");
-
-    try {
-      const response = await fetch("/api/notify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "early_access",
-          email: email.trim(),
-          tier: tier.name,
-          finish: finish.name,
-          price: tier.price,
-          source: "/preorder",
-        }),
-      });
-
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        throw new Error(
-          data.error || "Unable to register your email at this moment. Please try again."
-        );
-      }
-
-      setSubmitted(true);
-    } catch (err: unknown) {
-      const msg =
-        err instanceof Error
-          ? err.message
-          : "Failed to record your registration. Please try again.";
-      setErrorMessage(msg);
-      setSubmitted(false);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
 
   return (
     <main className="min-h-screen bg-[#080A0E] text-[#F5F6F8] font-sans pt-32 pb-32 overflow-x-hidden">
@@ -256,75 +208,15 @@ export default function PreorderPage() {
                 ))}
               </ul>
 
-              {/* Waitlist Registration */}
+              {/* Waitlist Registration — reservations happen on /reserve */}
               <div className="border-t border-[#303A48] pt-5">
-                {submitted ? (
-                  <div className="space-y-4 p-5 rounded-2xl border border-[#35C98A]/30 bg-[#35C98A]/10 text-center">
-                    <CheckCircle2 size={32} className="text-[#35C98A] mx-auto" />
-                    <h4 className="text-lg font-display font-bold text-white">
-                      You&apos;re On The Waitlist!
-                    </h4>
-                    <p className="text-xs text-[#A5AFBD] font-light leading-relaxed">
-                      We added <span className="font-mono text-white font-semibold">{email}</span> for priority access on{" "}
-                      <span className="text-white font-semibold">{tier.name} ({finish.name})</span>. We will email you as soon as reservations open.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSubmitted(false);
-                        setEmail("");
-                      }}
-                      className="mt-2 px-5 py-2.5 rounded-xl border border-[#303A48] bg-[#1B222D] text-xs font-mono text-white hover:border-[#A5AFBD] transition-colors cursor-pointer"
-                    >
-                      Register another email
-                    </button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    {errorMessage && (
-                      <div className="p-3 rounded-xl border border-red-500/40 bg-red-500/10 text-red-200 text-xs flex items-start gap-2">
-                        <AlertCircle size={15} className="shrink-0 text-red-400 mt-0.5" />
-                        <span>{errorMessage}</span>
-                      </div>
-                    )}
-
-                    <div className="space-y-2">
-                      <label
-                        htmlFor="preorder-email"
-                        className="text-[11px] font-mono text-[#A5AFBD] uppercase tracking-wider block"
-                      >
-                        Enter your email for early access reservation
-                      </label>
-                      <input
-                        id="preorder-email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => {
-                          setEmail(e.target.value);
-                          if (errorMessage) setErrorMessage("");
-                        }}
-                        placeholder="you@domain.com"
-                        required
-                        className="w-full bg-[#080A0E] border border-[#303A48] rounded-xl px-4 py-3 text-white placeholder-[#475569] focus:outline-none focus:border-[#D83A50] text-sm font-mono transition-colors"
-                      />
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full py-4 rounded-xl font-bold text-sm tracking-wide text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_25px_rgba(255,64,90,0.35)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-                    >
-                      {isSubmitting ? (
-                        <span>Reserving Spot...</span>
-                      ) : (
-                        <>
-                          <span>Join Waitlist for {tier.name} ({tier.price})</span>
-                          <ChevronRight size={16} />
-                        </>
-                      )}
-                    </button>
-                  </form>
-                )}
+                <Link
+                  href="/reserve"
+                  className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-display font-black uppercase tracking-wide text-base md:text-lg text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_35px_rgba(255,64,90,0.35)]"
+                >
+                  <span>Join Early Bird — Reserve Your Place</span>
+                  <ArrowRight size={18} />
+                </Link>
               </div>
 
               <div className="space-y-2 pt-3 border-t border-[#303A48] text-xs font-mono text-[#A5AFBD]">
@@ -345,14 +237,6 @@ export default function PreorderPage() {
           </div>
         </div>
       </section>
-
-      <ComingSoonModal
-        isOpen={showComingSoon}
-        onClose={() => setShowComingSoon(false)}
-        tierName={`${tier.name} (${finish.name})`}
-        initialEmail={email}
-        initialSubmitted={submitted}
-      />
     </main>
   );
 }

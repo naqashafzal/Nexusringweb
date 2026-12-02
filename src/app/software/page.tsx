@@ -1,17 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ChevronRight, CheckCircle2, ArrowUpRight } from "lucide-react";
-import ComingSoonModal from "@/components/ComingSoonModal";
 import SoftwareScreenshotsGallery from "@/components/SoftwareScreenshotsGallery";
 import { KICKSTARTER_URL } from "@/lib/kickstarter-data";
 
 export default function SoftwarePage() {
-  const [showComingSoon, setShowComingSoon] = useState(false);
-
   return (
     <main className="min-h-screen bg-[#080A0E] text-[#F5F6F8] font-sans pt-32 pb-32 overflow-x-hidden selection:bg-[#D83A50]/30 selection:text-white">
       <div className="fixed inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#303A48_1px,transparent_1px)] [background-size:24px_24px]" />
@@ -44,13 +41,12 @@ export default function SoftwarePage() {
               <span>Explore Companion Preview</span>
               <ChevronRight size={16} />
             </Link>
-            <button
-              type="button"
-              onClick={() => setShowComingSoon(true)}
+            <Link
+              href="/reserve"
               className="px-8 py-4 rounded-xl border border-[#303A48] bg-[#11151C] text-white hover:border-[#D83A50] transition-all font-mono text-sm flex items-center gap-2 cursor-pointer"
             >
               Join Early Access
-            </button>
+            </Link>
           </div>
         </motion.div>
       </section>
@@ -341,8 +337,6 @@ export default function SoftwarePage() {
           </Link>
         </div>
       </section>
-
-      <ComingSoonModal isOpen={showComingSoon} onClose={() => setShowComingSoon(false)} />
     </main>
   );
 }

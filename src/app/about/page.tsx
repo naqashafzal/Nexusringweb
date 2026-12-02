@@ -1,15 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import ComingSoonModal from "@/components/ComingSoonModal";
 
 export default function AboutPage() {
-  const [showComingSoon, setShowComingSoon] = useState(false);
-
   return (
     <main className="min-h-screen bg-[#080A0E] text-[#F5F6F8] font-sans pt-32 pb-32 overflow-x-hidden selection:bg-[#D83A50]/30 selection:text-white">
       <div className="fixed inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#303A48_1px,transparent_1px)] [background-size:24px_24px]" />
@@ -49,13 +46,12 @@ export default function AboutPage() {
             >
               Explore the Hardware <ChevronRight size={15} />
             </Link>
-            <button
-              type="button"
-              onClick={() => setShowComingSoon(true)}
+            <Link
+              href="/reserve"
               className="px-8 py-3.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#F5F6F8] hover:border-[#A5AFBD] transition-all font-mono text-sm cursor-pointer"
             >
               Join Early Access
-            </button>
+            </Link>
           </div>
         </motion.div>
       </section>
@@ -209,14 +205,13 @@ export default function AboutPage() {
           Join the early access waitlist for our first production run: Maker Edition at $79, or the Founder Edition waves — $89 (Early Bird, first 10), $109 (Special, next 100), then $199.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <button
-            type="button"
-            onClick={() => setShowComingSoon(true)}
+          <Link
+            href="/reserve"
             className="px-8 py-4 rounded-xl bg-[#D83A50] text-white font-bold tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_25px_rgba(255,64,90,0.35)] inline-flex items-center gap-2 cursor-pointer"
           >
             <span>Join Early Access Waitlist</span>
             <ChevronRight size={16} />
-          </button>
+          </Link>
           <Link
             href="/hardware"
             className="px-8 py-4 rounded-xl border border-[#303A48] bg-[#11151C] text-white hover:border-[#D83A50] transition-all font-mono text-sm inline-flex items-center gap-2"
@@ -225,8 +220,6 @@ export default function AboutPage() {
           </Link>
         </div>
       </section>
-
-      <ComingSoonModal isOpen={showComingSoon} onClose={() => setShowComingSoon(false)} />
     </main>
   );
 }
