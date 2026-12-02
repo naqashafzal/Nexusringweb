@@ -15,7 +15,6 @@ import {
 } from "lucide-react";
 import {
   KICKSTARTER_FAQS,
-  KICKSTARTER_FINISHES,
   KICKSTARTER_MODES,
   KICKSTARTER_TIERS,
   type KickstarterTier,
@@ -84,18 +83,18 @@ const SIX_FEATURES = [
 const HOW_IT_WORKS = [
   {
     step: "01",
-    title: "Claim your place — VIP or free",
-    body: "Go VIP with a $1 refundable deposit for a priority place ahead of the free list, or reserve free with just your email. Either way, pick your edition and your place is held in signup order.",
+    title: "One step",
+    body: "Pick VIP or free, tap your edition, drop your email. Ten seconds.",
   },
   {
     step: "02",
-    title: "We email the line first, in order",
-    body: "On launch day, the Kickstarter link goes to the reservation line before anyone else — VIPs get their early-warning email 24 hours before the public link, then the line is served in the order places were held. Each person gets a window to claim their wave price before the next price opens to everyone.",
+    title: "Go VIP for $1",
+    body: "A fully refundable deposit that puts you ahead of the free list. VIPs are served first, get the launch link 24 hours early, and are refunded in full when they pledge.",
   },
   {
     step: "03",
-    title: "Pledge on Kickstarter at your wave price",
-    body: "You pay only when you pledge on Kickstarter — and Kickstarter only charges you if the campaign reaches its funding goal. If your wave is gone before your window, you keep the next best price. No surprises.",
+    title: "Launch day",
+    body: "We email the line in order; pledge on Kickstarter at your wave price.",
   },
 ];
 
@@ -151,14 +150,11 @@ export default function ReservePage() {
   const [copied, setCopied] = useState(false);
   const [edition, setEdition] = useState<"founder" | "maker">("founder");
   const [path, setPath] = useState<"vip" | "free">("vip");
-  const [selectedFinish, setSelectedFinish] = useState(0);
-  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [vipInterest, setVipInterest] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-
-  const finish = KICKSTARTER_FINISHES[selectedFinish];
 
   const selectedTierName =
     edition === "maker"
@@ -184,10 +180,9 @@ export default function ReservePage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           type: path,
-          name: name.trim() || undefined,
           email: email.trim(),
           tier: selectedTierName,
-          finish: finish.name,
+          finish: null,
           price: selectedPrice,
           source: "/reserve",
         }),
@@ -1061,400 +1056,279 @@ export default function ReservePage() {
             ))}
           </div>
 
-          <div className="rounded-3xl border border-[#303A48] bg-[#080A0E] p-7 sm:p-10 space-y-10 shadow-2xl">
-            {/* Path choice — VIP or free */}
-            <div className="space-y-5">
-              <h3 className="text-2xl md:text-3xl font-display font-black text-white uppercase">
-                0 · Choose your path
-              </h3>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <button
-                  type="button"
-                  onClick={() => setPath("vip")}
-                  className={`p-6 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
-                    path === "vip"
-                      ? "border-[#D83A50] bg-[#1B222D] shadow-[0_0_25px_rgba(255,64,90,0.15)]"
-                      : "border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/40"
-                  }`}
-                >
-                  <span className="flex flex-wrap items-center gap-2">
-                    <span className="font-display font-black text-xl text-white">
-                      VIP — $1 deposit
-                    </span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-[#D83A50]/40 bg-[#D83A50]/15 text-[#D83A50] uppercase tracking-wider">
-                      Recommended
-                    </span>
-                  </span>
-                  <span className="text-sm text-[#A5AFBD] font-light block mt-3 leading-relaxed">
-                    Priority place ahead of the free list, served first in wave order.
-                    Fully refundable — back when you pledge, or any time you ask.
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setPath("free")}
-                  className={`p-6 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
-                    path === "free"
-                      ? "border-[#D83A50] bg-[#1B222D] shadow-[0_0_25px_rgba(255,64,90,0.15)]"
-                      : "border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/40"
-                  }`}
-                >
-                  <span className="font-display font-black text-xl text-white block">
-                    Free — $0
-                  </span>
-                  <span className="text-sm text-[#A5AFBD] font-light block mt-3 leading-relaxed">
-                    A real place in the line, after VIPs, in signup order. Nothing charged,
-                    nothing held — just your email.
-                  </span>
-                </button>
-              </div>
-
-              {path === "vip" && !VIP_PAYMENT_LINK && (
-                <p className="text-xs md:text-sm font-mono text-[#A5AFBD] leading-relaxed border-l-2 border-[#D83A50] pl-4">
-                  VIP checkout opens shortly — reserve your VIP place now and we&apos;ll
-                  email you the $1 payment link first, before it opens publicly.
-                </p>
-              )}
-            </div>
-
-            {/* Edition choice */}
-            <div className="space-y-5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-2xl md:text-3xl font-display font-black text-white uppercase">
-                  1 · Choose your edition
-                </h3>
-                <span className="text-xs font-mono text-[#A5AFBD]">
-                  {path === "vip" ? "VIP reservation" : "Free reservation"}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <button
-                  type="button"
-                  onClick={() => setEdition("founder")}
-                  className={`p-6 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
-                    edition === "founder"
-                      ? "border-[#D83A50] bg-[#1B222D] shadow-[0_0_25px_rgba(255,64,90,0.12)]"
-                      : "border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/40"
-                  }`}
-                >
-                  <span className="font-display font-black text-xl text-white block">
-                    Founder Edition — Wave Line
-                  </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-[#D83A50]/40 bg-[#D83A50]/15 text-[#D83A50] inline-block mt-2">
-                    Aluminium · Numbered
-                  </span>
-                  <span className="text-sm text-[#A5AFBD] font-light block mt-3 leading-relaxed">
-                    CNC aluminium, numbered Founder unit. Your place in line decides your
-                    wave: first 10 at $89, next 100 at $109, then $199.
-                  </span>
-                  <span className="text-3xl font-display font-black text-[#D83A50] block mt-4">
-                    $89–$199
-                  </span>
-                  <span className="text-[10px] font-mono text-[#778292] block mt-1">
-                    by position · Est. delivery Jul 2027 · Shipping charged separately after the campaign
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setEdition("maker")}
-                  className={`p-6 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
-                    edition === "maker"
-                      ? "border-[#D83A50] bg-[#1B222D] shadow-[0_0_25px_rgba(255,64,90,0.12)]"
-                      : "border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/40"
-                  }`}
-                >
-                  <span className="font-display font-black text-xl text-white block">
-                    {makerTier?.name ?? "Maker Edition — Nexus & App"}
-                  </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-[#303A48] bg-[#080A0E] text-[#A5AFBD] inline-block mt-2">
-                    {makerTier?.badge ?? "Same Brain · Printed Body"}
-                  </span>
-                  <span className="text-sm text-[#A5AFBD] font-light block mt-3 leading-relaxed">
-                    The same brain and all six features in an assembled 3D-printed body.
-                    $79 flat, unlimited — no line, no waves, it stays for the whole campaign.
-                  </span>
-                  <span className="text-3xl font-display font-black text-[#D83A50] block mt-4">
-                    {makerTier?.price ?? "$79"}
-                  </span>
-                  <span className="text-[10px] font-mono text-[#778292] block mt-1">
-                    flat, always · Est. delivery Jul 2027 · Shipping charged separately after the campaign
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            {/* Finish choice */}
-            <div className="space-y-5">
-              <div className="flex items-center justify-between">
-                <h3 className="text-2xl md:text-3xl font-display font-black text-white uppercase">
-                  2 · Choose your finish
-                </h3>
-                <span className="text-xs font-mono text-[#A5AFBD]">{finish.name}</span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {KICKSTARTER_FINISHES.map((f, i) => {
-                  const isActive = selectedFinish === i;
-                  return (
-                    <button
-                      key={f.id}
-                      type="button"
-                      onClick={() => setSelectedFinish(i)}
-                      className={`p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
-                        isActive
-                          ? "border-[#D83A50] bg-[#1B222D] shadow-[0_0_20px_rgba(255,64,90,0.15)]"
-                          : "border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/40"
-                      }`}
-                    >
-                      <span className="flex items-center gap-2 mb-3">
-                        <span
-                          className="w-5 h-5 rounded-full border border-white/20 inline-block"
-                          style={{ backgroundColor: f.color }}
-                        />
-                        <span
-                          className="w-2.5 h-2.5 rounded-full inline-block"
-                          style={{ backgroundColor: f.accent }}
-                        />
-                      </span>
-                      <span className="font-display font-bold text-base text-white leading-snug block">
-                        {f.name}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <p className="text-sm text-[#A5AFBD] font-light leading-relaxed border-l-2 border-[#D83A50] pl-4">
-                {finish.desc}
-              </p>
-              {edition === "maker" && (
-                <p className="text-sm text-[#778292] font-light leading-relaxed">
-                  Finishes are a Founder Edition choice — the Maker Edition is a 3D-printed
-                  body. Your finish pick is kept on file in case you move up to aluminium.
-                </p>
-              )}
-            </div>
-
-            {/* Email form */}
-            <div className="space-y-5 border-t border-[#303A48] pt-10">
-              <h3 className="text-2xl md:text-3xl font-display font-black text-white uppercase">
-                3 · Hold your place
-              </h3>
-
-              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span className="text-sm font-mono text-[#A5AFBD] uppercase tracking-widest">
-                  Your reservation · {finish.name}
-                </span>
-                <span className="font-display font-bold text-lg text-white">{selectedTierName}</span>
-                <span className="text-sm font-mono font-bold text-[#D83A50]">{selectedPrice}</span>
-              </div>
-
-              {submitted ? (
-                <div className="space-y-4 p-8 rounded-2xl border border-[#35C98A]/30 bg-[#35C98A]/10 text-center">
-                  <CheckCircle2 size={40} className="text-[#35C98A] mx-auto" />
-                  <h4 className="text-2xl font-display font-black text-white">
-                    {path === "vip"
-                      ? VIP_PAYMENT_LINK
-                        ? "Your VIP place is held — one step left."
-                        : "You're on the VIP list."
-                      : "Your place is held."}
-                  </h4>
+          <div className="rounded-3xl border border-[#303A48] bg-[#080A0E] p-7 sm:p-10 shadow-2xl">
+            {submitted ? (
+              /* ── BRIDGE — one screen, one next action: the $1 VIP step ── */
+              <div className="space-y-6 text-center">
+                <CheckCircle2 size={44} className="text-[#35C98A] mx-auto" />
+                <div className="space-y-3">
+                  <h3 className="text-3xl md:text-4xl font-display font-black text-white uppercase">
+                    You&apos;re in line.
+                  </h3>
                   <p className="text-sm md:text-base text-[#A5AFBD] font-light leading-relaxed max-w-xl mx-auto">
-                    We recorded{" "}
-                    <span className="font-mono text-white font-semibold">{email}</span> in
-                    signup order for the{" "}
-                    <span className="text-white font-semibold">{selectedTierName}</span> (
-                    {finish.name}).{" "}
-                    {path === "vip" ? (
-                      VIP_PAYMENT_LINK ? (
-                        <>
-                          Your VIP place stands ahead of the free list. Complete the $1
-                          deposit below to lock it — it is refunded in full when you pledge
-                          on launch day, or any time you ask.
-                        </>
-                      ) : (
-                        <>
-                          You&apos;re on the VIP list — the $1 payment link lands in your
-                          inbox before it opens publicly. VIPs are served first, ahead of
-                          the free list, and your deposit will be refunded in full when
-                          you pledge on launch day.
-                        </>
-                      )
-                    ) : (
-                      <>
-                        On launch day we email the line first, in order — you will get
-                        your own window to claim your wave price before it opens to
-                        everyone. Nothing has been charged.
-                      </>
-                    )}
+                    <span className="font-mono text-white font-semibold">{email}</span>{" "}
+                    is recorded for the{" "}
+                    <span className="text-white font-semibold">
+                      {edition === "maker" ? "Maker Edition" : "Founder Edition"}
+                    </span>{" "}
+                    — {path === "vip" ? "VIP" : "free"} reservation, held in signup
+                    order.
                   </p>
-                  {path === "vip" && VIP_PAYMENT_LINK && (
-                    <div className="space-y-2.5">
+                </div>
+
+                {path === "vip" ? (
+                  VIP_PAYMENT_LINK ? (
+                    <div className="space-y-3 pt-2">
                       <a
                         href={VIP_PAYMENT_LINK}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={() => trackEvent("vip_cta_click", { location: "success" })}
-                        className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-display font-black uppercase tracking-wide text-base md:text-lg text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_35px_rgba(255,64,90,0.4)]"
+                        onClick={() =>
+                          trackEvent("vip_cta_click", { location: "bridge" })
+                        }
+                        className="inline-flex items-center gap-3 px-10 py-5 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_40px_rgba(255,64,90,0.45)]"
                       >
-                        <span>Complete your $1 VIP deposit</span>
-                        <ChevronRight size={22} />
+                        <span>Activate VIP — Pay $1</span>
+                        <ChevronRight size={24} />
                       </a>
-                      <p className="text-xs font-mono text-[#A5AFBD]">
-                        Your place is held for 24 hours — the deposit locks it.
+                      <p className="text-xs md:text-sm font-mono text-[#A5AFBD] leading-relaxed max-w-lg mx-auto">
+                        Your place is held for 24 hours — VIP activates the moment the
+                        $1 lands. Fully refundable any time.
                       </p>
                     </div>
-                  )}
-                  {path === "free" && (
-                    <p className="text-sm md:text-base text-[#A5AFBD] font-light leading-relaxed max-w-xl mx-auto">
-                      Want to jump ahead of the free list?{" "}
+                  ) : (
+                    <p className="text-sm md:text-base text-[#F5F6F8] font-light leading-relaxed max-w-xl mx-auto border border-[#D83A50]/40 bg-[#D83A50]/10 rounded-2xl px-6 py-5">
+                      VIP checkout opens shortly — your email is first in line for the
+                      $1 payment link.
+                    </p>
+                  )
+                ) : (
+                  <div className="space-y-4 pt-2">
+                    <p className="text-base md:text-lg text-[#F5F6F8] font-light leading-relaxed max-w-xl mx-auto">
+                      One upgrade changes everything: VIPs stand ahead of the entire
+                      free list.
+                    </p>
+                    {VIP_PAYMENT_LINK ? (
                       <a
-                        href="#choose-path"
-                        className="text-[#D83A50] font-semibold underline underline-offset-4"
+                        href={VIP_PAYMENT_LINK}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() =>
+                          trackEvent("vip_cta_click", { location: "bridge" })
+                        }
+                        className="inline-flex items-center gap-3 px-10 py-5 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_40px_rgba(255,64,90,0.45)]"
                       >
-                        Become a VIP — $1, fully refundable
+                        <span>Upgrade to VIP — $1</span>
+                        <ChevronRight size={24} />
                       </a>
-                    </p>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setEmail("");
-                      setName("");
-                    }}
-                    className="mt-2 px-5 py-2.5 rounded-xl border border-[#303A48] bg-[#1B222D] text-xs font-mono text-white hover:border-[#A5AFBD] transition-colors cursor-pointer"
-                  >
-                    Reserve another email
-                  </button>
-
-                  <div className="pt-5 mt-2 border-t border-[#303A48]/60 space-y-3">
-                    <p className="text-sm font-display font-bold text-white">
-                      Know someone who needs this?
-                    </p>
-                    <p className="text-xs text-[#A5AFBD] font-light leading-relaxed">
-                      Send them the link — their place in line is theirs to hold, free, same
-                      as yours. No rewards, no games; just pass it on.
-                    </p>
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                      <span className="font-mono text-xs text-[#A5AFBD] bg-[#080A0E] border border-[#303A48] rounded-xl px-4 py-3 break-all">
-                        https://nexusring.tech/reserve
-                      </span>
+                    ) : (
                       <button
                         type="button"
-                        onClick={handleCopyLink}
-                        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-xs tracking-wide text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 cursor-pointer shrink-0"
+                        disabled={vipInterest}
+                        onClick={() => {
+                          trackEvent("vip_upgrade_interest", { location: "bridge" });
+                          setVipInterest(true);
+                        }}
+                        className="inline-flex items-center gap-3 px-10 py-5 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_40px_rgba(255,64,90,0.45)] cursor-pointer disabled:opacity-70 disabled:cursor-default"
                       >
-                        <Copy size={14} />
-                        <span>{copied ? "Link copied!" : "Copy link"}</span>
+                        <span>
+                          {vipInterest
+                            ? "Done — you're first for the VIP link"
+                            : "Email me the VIP link first"}
+                        </span>
+                        {!vipInterest && <ChevronRight size={24} />}
                       </button>
-                    </div>
+                    )}
+                  </div>
+                )}
+
+                <div className="pt-6 mt-2 border-t border-[#303A48]/60 space-y-3">
+                  <p className="text-[11px] font-mono uppercase tracking-widest text-[#778292]">
+                    Share Nexus Ring
+                  </p>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <span className="font-mono text-xs text-[#A5AFBD] bg-[#11151C] border border-[#303A48] rounded-xl px-4 py-3 break-all">
+                      https://nexusring.tech/reserve
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleCopyLink}
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-xs tracking-wide text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 cursor-pointer shrink-0"
+                    >
+                      <Copy size={14} />
+                      <span>{copied ? "Link copied!" : "Copy link"}</span>
+                    </button>
                   </div>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  {errorMessage && (
-                    <div className="p-4 rounded-xl border border-red-500/40 bg-red-500/10 text-red-200 text-sm flex items-start gap-2">
-                      <AlertCircle size={17} className="shrink-0 text-red-400 mt-0.5" />
-                      <span>{errorMessage}</span>
-                    </div>
-                  )}
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <label
-                        htmlFor="reserve-name"
-                        className="text-[11px] font-mono text-[#A5AFBD] uppercase tracking-wider block"
-                      >
-                        Name <span className="text-[#778292]">(optional)</span>
-                      </label>
-                      <input
-                        id="reserve-name"
-                        type="text"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Your name"
-                        className="w-full bg-[#11151C] border border-[#303A48] rounded-xl px-5 py-4 text-white placeholder-[#475569] focus:outline-none focus:border-[#D83A50] text-base font-mono transition-colors"
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <label
-                        htmlFor="reserve-email"
-                        className="text-[11px] font-mono text-[#A5AFBD] uppercase tracking-wider block"
-                      >
-                        Email — your place in line is tied to it
-                      </label>
-                      <input
-                        id="reserve-email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => {
-                          setEmail(e.target.value);
-                          if (errorMessage) setErrorMessage("");
-                        }}
-                        placeholder="you@domain.com"
-                        required
-                        className="w-full bg-[#11151C] border border-[#303A48] rounded-xl px-5 py-4 text-white placeholder-[#475569] focus:outline-none focus:border-[#D83A50] text-base font-mono transition-colors"
-                      />
-                    </div>
-                  </div>
-
+              </div>
+            ) : (
+              /* ── THE FORM — one screen: path, edition, email, one button ── */
+              <form onSubmit={handleSubmit} className="space-y-7">
+                {/* Path toggle — VIP or free */}
+                <div className="grid grid-cols-2 gap-3 p-1.5 rounded-2xl border border-[#303A48] bg-[#11151C]">
                   <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full py-5 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_35px_rgba(255,64,90,0.35)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                    type="button"
+                    onClick={() => setPath("vip")}
+                    className={`px-4 py-4 rounded-xl font-display font-black uppercase tracking-wide text-sm md:text-base transition-all duration-200 cursor-pointer ${
+                      path === "vip"
+                        ? "bg-[#D83A50] text-white shadow-[0_0_25px_rgba(255,64,90,0.35)]"
+                        : "text-[#A5AFBD] hover:text-white"
+                    }`}
                   >
-                    {isSubmitting ? (
-                      <span>Holding your place...</span>
-                    ) : (
-                      <>
-                        <span>
-                          {path === "vip" ? "Hold my VIP place" : "Reserve my place — free"}
-                        </span>
-                        <ChevronRight size={22} />
-                      </>
-                    )}
+                    VIP — $1 deposit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPath("free")}
+                    className={`px-4 py-4 rounded-xl font-display font-black uppercase tracking-wide text-sm md:text-base transition-all duration-200 cursor-pointer ${
+                      path === "free"
+                        ? "bg-[#D83A50] text-white shadow-[0_0_25px_rgba(255,64,90,0.35)]"
+                        : "text-[#A5AFBD] hover:text-white"
+                    }`}
+                  >
+                    Free — $0
+                  </button>
+                </div>
+
+                {path === "vip" && !VIP_PAYMENT_LINK && (
+                  <p className="text-xs md:text-sm font-mono text-[#A5AFBD] leading-relaxed border-l-2 border-[#D83A50] pl-4">
+                    VIP checkout opens shortly — reserve your VIP place now and
+                    we&apos;ll email you the $1 payment link first, before it opens
+                    publicly.
+                  </p>
+                )}
+
+                {/* Edition — one compact row of tap-cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setEdition("founder")}
+                    className={`p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
+                      edition === "founder"
+                        ? "border-[#D83A50] bg-[#1B222D] shadow-[0_0_20px_rgba(255,64,90,0.12)]"
+                        : "border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/40"
+                    }`}
+                  >
+                    <span className="flex flex-wrap items-center gap-2">
+                      <span className="font-display font-black text-lg text-white">
+                        Founder Edition
+                      </span>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-[#D83A50]/40 bg-[#D83A50]/15 text-[#D83A50] uppercase tracking-wider">
+                        Aluminium · Numbered
+                      </span>
+                    </span>
+                    <span className="text-sm font-mono font-bold text-[#D83A50] block mt-2">
+                      $89–$199
+                    </span>
+                    <span className="text-xs text-[#778292] font-light block mt-1">
+                      by position in line · first 10 at $89, next 100 at $109
+                    </span>
                   </button>
 
-                  {path === "vip" ? (
-                    <p className="text-xs md:text-sm text-[#778292] font-light leading-relaxed text-center">
-                      No payment is taken on this page.{" "}
-                      {VIP_PAYMENT_LINK
-                        ? "You complete the $1 deposit right after — your place is held for 24 hours."
-                        : "VIP checkout opens shortly — we'll email you the $1 payment link first."}{" "}
-                      The $1 is fully refundable any time.
-                    </p>
-                  ) : (
-                    <p className="text-xs md:text-sm text-[#778292] font-light leading-relaxed text-center">
-                      No payment, no deposit, nothing charged today. You pay only if you
-                      pledge on Kickstarter — and Kickstarter charges only if the campaign
-                      funds.
-                    </p>
-                  )}
-                  <p className="text-xs md:text-sm text-[#778292] font-light leading-relaxed text-center">
-                    Your reservation includes the free <span className="text-[#A5AFBD]">7-Day Dopamine Reset</span> guide —
-                    we&apos;ll email it to you.
-                  </p>
-                  <p className="text-[11px] font-mono text-[#778292] text-center tracking-wide">
-                    Launch emails only. No spam. We never sell data.
-                  </p>
-                </form>
-              )}
+                  <button
+                    type="button"
+                    onClick={() => setEdition("maker")}
+                    className={`p-5 rounded-2xl border text-left transition-all duration-200 cursor-pointer ${
+                      edition === "maker"
+                        ? "border-[#D83A50] bg-[#1B222D] shadow-[0_0_20px_rgba(255,64,90,0.12)]"
+                        : "border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/40"
+                    }`}
+                  >
+                    <span className="flex flex-wrap items-center gap-2">
+                      <span className="font-display font-black text-lg text-white">
+                        Maker Edition
+                      </span>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-[#303A48] bg-[#080A0E] text-[#A5AFBD] uppercase tracking-wider">
+                        {makerTier?.badge ?? "Same Brain · Printed Body"}
+                      </span>
+                    </span>
+                    <span className="text-sm font-mono font-bold text-[#D83A50] block mt-2">
+                      {makerTier?.price ?? "$79"} flat
+                    </span>
+                    <span className="text-xs text-[#778292] font-light block mt-1">
+                      unlimited — stays for the whole campaign
+                    </span>
+                  </button>
+                </div>
 
-              <div className="space-y-2 pt-2 text-sm font-mono text-[#A5AFBD]">
-                <div className="flex items-center gap-2">
-                  <ShieldCheck size={16} className="text-[#35C98A]" />
-                  <span>VIP $1 deposit — fully refundable · Free reservation · Cancel anytime by unsubscribing</span>
+                {/* Summary — finish is chosen in the post-campaign survey */}
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="text-sm font-mono text-[#A5AFBD] uppercase tracking-widest">
+                    Your reservation ·{" "}
+                    {edition === "maker" ? "Maker Edition" : "Founder Edition"}
+                  </span>
+                  <span className="text-sm font-mono font-bold text-[#D83A50]">
+                    {selectedPrice}
+                  </span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Info size={16} className="text-[#D83A50]" />
-                  <span>Est. hardware delivery Jul 2027 · Shipping charged separately after the campaign</span>
+
+                {errorMessage && (
+                  <div className="p-4 rounded-xl border border-red-500/40 bg-red-500/10 text-red-200 text-sm flex items-start gap-2">
+                    <AlertCircle size={17} className="shrink-0 text-red-400 mt-0.5" />
+                    <span>{errorMessage}</span>
+                  </div>
+                )}
+
+                {/* Email — the one field */}
+                <div className="space-y-2">
+                  <label
+                    htmlFor="reserve-email"
+                    className="text-[11px] font-mono text-[#A5AFBD] uppercase tracking-wider block"
+                  >
+                    Email — your place in line is tied to it
+                  </label>
+                  <input
+                    id="reserve-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (errorMessage) setErrorMessage("");
+                    }}
+                    placeholder="you@domain.com"
+                    required
+                    className="w-full bg-[#11151C] border border-[#303A48] rounded-xl px-5 py-4 text-white placeholder-[#475569] focus:outline-none focus:border-[#D83A50] text-base font-mono transition-colors"
+                  />
                 </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full py-5 md:py-6 rounded-2xl font-display font-black uppercase tracking-wide text-lg md:text-xl text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_35px_rgba(255,64,90,0.35)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  {isSubmitting ? (
+                    <span>Holding your place...</span>
+                  ) : (
+                    <>
+                      <span>
+                        {path === "vip"
+                          ? "Reserve my place — VIP $1"
+                          : "Reserve my place — Free"}
+                      </span>
+                      <ChevronRight size={22} />
+                    </>
+                  )}
+                </button>
+
+                <p className="text-xs md:text-sm text-[#778292] font-light leading-relaxed text-center">
+                  {path === "vip"
+                    ? "$1 deposit next step — fully refundable. No charge today until you confirm on Stripe."
+                    : "Free forever. Upgrade to VIP any time before launch."}
+                </p>
+                <p className="text-[11px] font-mono text-[#778292] text-center tracking-wide">
+                  Launch emails only. No spam. We never sell data.
+                </p>
+              </form>
+            )}
+
+            <div className="space-y-2 pt-7 mt-8 border-t border-[#303A48] text-sm font-mono text-[#A5AFBD]">
+              <div className="flex items-center gap-2">
+                <ShieldCheck size={16} className="text-[#35C98A]" />
+                <span>VIP $1 deposit — fully refundable · Free reservation · Cancel anytime by unsubscribing</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Info size={16} className="text-[#D83A50]" />
+                <span>Est. hardware delivery Jul 2027 · Shipping charged separately after the campaign</span>
               </div>
             </div>
           </div>
