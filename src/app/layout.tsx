@@ -2,8 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Audiowide } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import SiteAnalytics from "@/components/Analytics";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteChrome from "@/components/SiteChrome";
 import { SITE_CONFIG, getStructuredData } from "@/lib/seo-data";
 import "./globals.css";
 
@@ -98,9 +97,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-[#080A0E] text-[#F5F6F8] selection:bg-[#D83A50]/25 selection:text-white">
-        <Navbar />
-        {children}
-        <Footer />
+        <SiteChrome>{children}</SiteChrome>
         <Analytics />
         <SiteAnalytics />
       </body>

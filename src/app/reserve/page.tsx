@@ -1513,6 +1513,13 @@ export default function ReservePage() {
         </div>
       </section>
 
+      {/* ════════════════ STANDALONE FOOTER ════════════════ */}
+      <footer className="border-t border-[#303A48] px-4 py-8 pb-28 md:pb-8">
+        <p className="text-center text-xs font-mono text-[#778292]">
+          © 2026 Nexus Ring · Less Scroll. More Life.
+        </p>
+      </footer>
+
       {/* ════════════════ STICKY CTA ════════════════ */}
       <div className="fixed inset-x-0 bottom-0 md:bottom-auto md:top-20 z-40 border-t md:border-t-0 md:border-b border-[#303A48] bg-[#080A0E]/95 backdrop-blur px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="max-w-[1300px] mx-auto flex items-center justify-between gap-4">
