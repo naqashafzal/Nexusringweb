@@ -15,7 +15,7 @@ export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "137897047
 // Stripe Payment Link for the $1 VIP reservation deposit on /reserve.
 // Set NEXT_PUBLIC_VIP_PAYMENT_LINK once the owner provides the link; while
 // empty, the page captures VIP-intent signups instead of linking out.
-export const VIP_PAYMENT_LINK = process.env.NEXT_PUBLIC_VIP_PAYMENT_LINK || "https://buy.stripe.com/9B6aEWdq0egM36ueRycbC00";
+export const VIP_PAYMENT_LINK = process.env.NEXT_PUBLIC_VIP_PAYMENT_LINK || "https://buy.stripe.com/9B6aEWdqOegM36ueRycbC00";
 
 declare global {
   interface Window {
