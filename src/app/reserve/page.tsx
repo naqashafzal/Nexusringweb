@@ -331,8 +331,8 @@ export default function ReservePage() {
         <div className="max-w-[1400px] mx-auto px-4 md:px-8 mt-14 md:mt-20">
           <div className="relative w-full aspect-[16/9] md:aspect-[21/9] rounded-3xl overflow-hidden border border-[#303A48] shadow-2xl">
             <Image
-              src="/images/kickstarter/ks-desk-prototype-hero.jpg"
-              alt="Nexus Ring dock and magnetic totem on a desk — the physical off-switch for distractions"
+              src="/images/kickstarter/ks-less-scroll-more-life.jpg"
+              alt="Render of the Nexus Ring dock and magnetic totem in both finishes — Day Silver and Night Obsidian Black — the physical off-switch for distractions"
               fill
               priority
               className="object-cover"
@@ -717,8 +717,8 @@ export default function ReservePage() {
 
           <div className="relative w-full aspect-[16/9] md:aspect-[21/9] rounded-3xl overflow-hidden border border-[#303A48] shadow-2xl">
             <Image
-              src="/images/prototype-top-down-dock.jpg"
-              alt="Nexus Ring dock from above — four mode wells around the central nexus, totem parked in the middle"
+              src="/images/kickstarter/ks-four-modes-rules.png"
+              alt="Render of the Nexus Ring dock in Night Obsidian Black — four mode wells around the central nexus, totem docked in a well"
               fill
               className="object-cover"
             />
