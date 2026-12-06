@@ -109,7 +109,7 @@ export default function Home() {
           </div>
 
           <p className="text-[11px] font-mono text-[#778292] tracking-wider">
-            Less Scroll. More Life. · Works on PC, Mac, Linux &amp; Android · Zero Subscriptions. Ever.
+            Less Scroll. More Life. · Works on PC, Mac, Linux, Android &amp; iOS · Zero Subscriptions. Ever.
           </p>
         </div>
 
@@ -323,7 +323,7 @@ export default function Home() {
                   <span className="text-[#35C98A] font-bold uppercase tracking-wider">
                     ● REAL PROTOTYPE · PHONE &amp; DESK
                   </span>
-                  <span>ANDROID SYNC</span>
+                  <span>PHONE SYNC</span>
                 </div>
                 <div className="relative w-full rounded-2xl overflow-hidden border border-[#303A48] bg-black">
                   <Image
@@ -337,7 +337,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="text-xs text-[#A5AFBD] leading-relaxed pt-2 border-t border-[#303A48]/60">
-                Docking the totem silences distracting social and video feeds across your paired Android phone and desk.
+                Docking the totem silences distracting social and video feeds across your paired phone and desk.
               </p>
             </Reveal>
           </div>
@@ -357,7 +357,7 @@ export default function Home() {
                 <strong className="text-white">Purposeful browsing:</strong> The Nexus browser extension hides supported YouTube recommendations &amp; Shorts, Reddit, and X feeds while keeping search and direct videos available.
               </p>
               <p className="border-b border-[#303A48]/80 pb-2.5">
-                <strong className="text-white">Mobile companion (Android):</strong> Local pairing, an approved-app launcher, and permission-based focus shielding and Do Not Disturb.
+                <strong className="text-white">Mobile companion (Android & iOS):</strong> Local pairing, an approved-app launcher, and permission-based focus shielding and Do Not Disturb.
               </p>
               <p className="border-b border-[#303A48]/80 pb-2.5">
                 <strong className="text-white">Nexus Flow:</strong> Break projects into tasks, anchor a 15–90 minute timed sprint, capture stray thoughts in the scratchpad, and keep Markdown notes close.
@@ -452,7 +452,7 @@ export default function Home() {
               },
               {
                 title: "Your phone can't betray you.",
-                body: "PC and Android phone lock together over your local network — no back door. VIP contacts, real emergencies and 2FA codes still break through; everything else waits.",
+                body: "PC and phone (Android or iPhone) lock together over your local network — no back door. VIP contacts, real emergencies and 2FA codes still break through; everything else waits.",
               },
               {
                 title: "Hard to quit. Proud to finish. Private by design.",
@@ -594,7 +594,7 @@ export default function Home() {
               Choose your Nexus Ring.
             </h2>
             <p className="text-[#A5AFBD] text-base font-light">
-              Every tier includes lifetime core access to the desktop (Windows, macOS, Linux) and Android apps with zero mandatory subscription. Join the waitlist to receive priority access when batches open.
+              Every tier includes lifetime core access to the desktop (Windows, macOS, Linux) and Android & iOS apps with zero mandatory subscription. Join the waitlist to receive priority access when batches open.
             </p>
           </Reveal>
 
@@ -870,7 +870,7 @@ export default function Home() {
           </div>
 
           <p className="text-[#778292] text-xs font-mono tracking-widest pt-2">
-            Free Early Access Waitlist · Works on PC, Mac, Linux &amp; Android · Zero Mandatory Subscription
+            Free Early Access Waitlist · Works on PC, Mac, Linux, Android &amp; iOS · Zero Mandatory Subscription
           </p>
         </Reveal>
       </section>

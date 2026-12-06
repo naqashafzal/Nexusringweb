@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Reserve Your Nexus Ring — Founder Wave Line & Maker Edition $79",
   description:
-    "Reserve your free place in the Nexus Ring Founder Edition wave line: first 10 places at $89, next 100 at $109, then $199. Maker Edition is $79 flat for everyone. Kickstarter prelaunch opens January 1, 2027. Works with Windows, macOS, Linux & Android — no iOS at launch, no subscription.",
+    "Reserve your free place in the Nexus Ring Founder Edition wave line: first 10 places at $89, next 100 at $109, then $199. Maker Edition is $79 flat for everyone. Kickstarter prelaunch opens January 1, 2027. Works with Windows, macOS, Linux, Android & iOS — no subscription.",
   keywords: [
     "Nexus Ring Reserve",
     "Nexus Ring Kickstarter Prelaunch",

@@ -188,7 +188,7 @@ export default function DownloadPage() {
             </div>
           </motion.div>
 
-          {/* Android Companion Card */}
+          {/* Mobile Companion Card */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -202,10 +202,10 @@ export default function DownloadPage() {
 
               <div>
                 <h3 className="text-2xl font-display font-bold text-[#F5F6F8]">
-                  Android Mobile Companion
+                  Android & iOS Mobile Companion
                 </h3>
                 <p className="text-xs text-[#778292] font-mono mt-1">
-                  Android 10+ • Prototype Stage
+                  Android 10+ • iOS • Prototype Stage
                 </p>
               </div>
 
@@ -235,7 +235,7 @@ export default function DownloadPage() {
                 className="w-full py-3.5 px-6 rounded-2xl border border-[#303A48] bg-[#1B222D] hover:bg-[#303A48] text-[#F5F6F8] font-medium text-sm flex items-center justify-center gap-2.5 transition-all active:scale-[0.99] cursor-pointer"
               >
                 <Bell size={16} className="text-[#35C98A]" />
-                <span>Join Android Beta Waitlist</span>
+                <span>Join Mobile Beta Waitlist</span>
                 <span className="text-xs text-[#A5AFBD] font-mono font-normal">Coming Soon</span>
               </Link>
 

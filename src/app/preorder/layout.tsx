@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Choose Your Nexus Ring Tier — Kickstarter Rewards",
     description:
-      "Explore Nexus Ring Kickstarter rewards (Maker Edition $79, Founder Edition $89–$199) with lifetime core desktop & Android apps.",
+      "Explore Nexus Ring Kickstarter rewards (Maker Edition $79, Founder Edition $89–$199) with lifetime core desktop, Android & iOS apps.",
     url: "https://www.nexusring.tech/preorder",
   },
 };

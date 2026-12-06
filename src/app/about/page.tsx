@@ -164,7 +164,7 @@ export default function AboutPage() {
               Naqash recognized that software alone cannot solve screen-induced distraction when the solution lives in the same chaotic window.
             </p>
             <p>
-              By combining industrial design, metal-body enclosure engineering, embedded firmware, and native desktop (Windows, macOS, Linux) and Android mobile automation, he created Nexus Ring as a physical switch between human intention and digital workspaces.
+              By combining industrial design, metal-body enclosure engineering, embedded firmware, and native desktop (Windows, macOS, Linux) and Android & iOS mobile automation, he created Nexus Ring as a physical switch between human intention and digital workspaces.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 font-mono text-xs">

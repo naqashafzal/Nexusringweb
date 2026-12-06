@@ -72,7 +72,7 @@ const SIX_FEATURES = [
   },
   {
     title: "Your phone can't betray you.",
-    body: "PC and Android phone lock together over your local network — no back door. VIP contacts, real emergencies and 2FA codes still break through; everything else waits.",
+    body: "PC and phone (Android or iPhone) lock together over your local network — no back door. VIP contacts, real emergencies and 2FA codes still break through; everything else waits.",
   },
   {
     title: "Hard to quit. Proud to finish. Private by design.",
@@ -260,7 +260,7 @@ export default function ReservePage() {
 
           <p className="text-[#A5AFBD] text-lg md:text-2xl font-light leading-relaxed max-w-3xl mx-auto">
             Nexus Ring is a <strong className="text-white font-semibold">physical off-switch for distractions</strong>.
-            Dock the totem, and your PC and Android phone switch into focus — feeds stripped,
+            Dock the totem, and your PC and phone switch into focus — feeds stripped,
             work tools open, excuses blocked. No willpower required. No subscription. Ever.
           </p>
 
@@ -289,7 +289,7 @@ export default function ReservePage() {
               VIP $1 deposit — fully refundable any time · Free reservation always open · Kickstarter Prelaunch Jan 1, 2027
             </p>
             <p className="text-[11px] md:text-xs font-mono text-[#A5AFBD] tracking-[0.2em] uppercase pt-2">
-              100% Local Privacy · Zero Subscriptions · Lifetime Core Apps · Windows · Mac · Linux · Android
+              100% Local Privacy · Zero Subscriptions · Lifetime Core Apps · Windows · Mac · Linux · Android · iOS
             </p>
           </div>
 
@@ -626,7 +626,7 @@ export default function ReservePage() {
                 </li>
                 <li className="flex gap-2.5">
                   <Check size={17} className="text-[#D83A50] shrink-0 mt-0.5" />
-                  <span>One dock runs your whole workspace — PC and Android phone together.</span>
+                  <span>One dock runs your whole workspace — PC and phone together.</span>
                 </li>
                 <li className="flex gap-2.5">
                   <Check size={17} className="text-[#D83A50] shrink-0 mt-0.5" />
@@ -745,8 +745,8 @@ export default function ReservePage() {
           </div>
 
           <p className="text-center text-sm md:text-base font-mono text-[#778292]">
-            Works with Windows · macOS · Linux · Android — iPhone is not in the launch
-            version; phone sync at launch is Android only.
+            Works with Windows · macOS · Linux · Android · iOS — your phone (Android or
+            iPhone) syncs with the dock.
           </p>
 
           <div className="pt-6 space-y-10">
@@ -795,12 +795,12 @@ export default function ReservePage() {
               },
               {
                 item: "Lifetime core apps",
-                detail: "Desktop (Windows, macOS, Linux) + Android companion. Zero subscription, ever.",
+                detail: "Desktop (Windows, macOS, Linux) + Android & iOS companions. Zero subscription, ever.",
               },
               {
                 item: "All six focus features",
                 detail:
-                  "Totem ritual + light language, four brain-state modes, AI Intent Challenge, feed-stripping, PC + Android sync with VIP Dispatch, commitment friction + Focus Session Debrief.",
+                  "Totem ritual + light language, four brain-state modes, AI Intent Challenge, feed-stripping, PC + phone sync with VIP Dispatch, commitment friction + Focus Session Debrief.",
               },
               {
                 item: "Nexus Flow sprints + Nexus Shield",
@@ -1391,7 +1391,7 @@ export default function ReservePage() {
             <ChevronRight size={26} />
           </a>
           <p className="text-xs font-mono text-[#778292]">
-            Nexus Ring · Kickstarter Prelaunch January 1, 2027 · Windows · macOS · Linux · Android · Zero subscriptions
+            Nexus Ring · Kickstarter Prelaunch January 1, 2027 · Windows · macOS · Linux · Android · iOS · Zero subscriptions
           </p>
         </div>
       </section>

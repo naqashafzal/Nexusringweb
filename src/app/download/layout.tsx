@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Download Nexus Ring Core Engine | Windows & Android",
+  title: "Download Nexus Ring Core Engine | Windows, Mac, Linux, Android & iOS",
   description:
-    "Download the official Nexus Ring Core Engine for Windows 10/11 and Android companion app. 100% offline, zero-latency desktop orchestration.",
+    "Download the official Nexus Ring Core Engine for Windows, macOS and Linux, plus the Android & iOS companion apps. 100% offline, zero-latency desktop orchestration.",
   keywords: [
     "Download Nexus Ring",
     "Nexus Ring Windows Setup",
@@ -16,9 +16,9 @@ export const metadata: Metadata = {
     canonical: "/download",
   },
   openGraph: {
-    title: "Download Nexus Ring Core Engine | Windows & Android",
+    title: "Download Nexus Ring Core Engine | Windows, Mac, Linux, Android & iOS",
     description:
-      "Physical focus meets zero-latency desktop orchestration. Download the official installer for Windows 10/11 and Android companion app.",
+      "Physical focus meets zero-latency desktop orchestration. Download the official installers for Windows, macOS and Linux, plus the Android & iOS companion apps.",
     url: "https://www.nexusring.tech/download",
   },
 };

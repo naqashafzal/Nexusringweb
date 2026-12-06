@@ -14,11 +14,11 @@ export const SITE_CONFIG = {
   tagline: "NEXUS RING: THE PHYSICAL OFF-SWITCH FOR DISTRACTIONS.",
   mission: "Stop giving your best hours away.",
   supportingStatement:
-    "Drop the magnetic totem to launch your work apps and silence distractions across PC, Mac, Linux & Android. No subscription.",
+    "Drop the magnetic totem to launch your work apps and silence distractions across PC, Mac, Linux, Android & iOS. No subscription.",
   canonicalProductDefinition:
-    "Nexus Ring is a USB-C desk dock and magnetic totem that switches your PC (Windows, macOS, or Linux) and paired Android phone into the workspace you configure across Deep Work, Creative, Meeting, and Break modes—with lifetime core apps and zero mandatory subscription.",
+    "Nexus Ring is a USB-C desk dock and magnetic totem that switches your PC (Windows, macOS, or Linux) and paired phone (Android or iPhone) into the workspace you configure across Deep Work, Creative, Meeting, and Break modes—with lifetime core apps and zero mandatory subscription.",
   description:
-    "Dock the totem. Open your work tools. Restrict distractions across Windows, macOS, Linux & Android. Built and tested physical focus switch with early access waitlist (Maker Edition $79, Founder Edition waves $89–$199), no subscription.",
+    "Dock the totem. Open your work tools. Restrict distractions across Windows, macOS, Linux, Android & iOS. Built and tested physical focus switch with early access waitlist (Maker Edition $79, Founder Edition waves $89–$199), no subscription.",
   keywords: [
     // Core Brand & Product Identity
     "Nexus Ring",
