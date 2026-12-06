@@ -255,12 +255,12 @@ export default function FeaturesPage() {
 
           <div className="p-8 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-2">
             <Smartphone className="text-[#35C98A] mb-3" size={28} />
-            <h4 className="text-lg font-bold text-white">Mobile Companion (Android)</h4>
+            <h4 className="text-lg font-bold text-white">Mobile Companion (Android & iOS)</h4>
             <span className="text-[10px] font-mono bg-[#35C98A]/10 text-[#35C98A] px-2 py-0.5 rounded border border-[#35C98A]/30 inline-block">
               Local Pairing Included
             </span>
             <p className="text-xs text-[#A5AFBD] leading-relaxed pt-2">
-              Local desktop pairing, mode synchronization, an approved-app launcher, and permission-based distraction shielding and Do Not Disturb on Android. iPhone is not in the launch version — phone sync at launch is Android only.
+              Local desktop pairing, mode synchronization, an approved-app launcher, and permission-based distraction shielding and Do Not Disturb on Android and iOS — your phone (Android or iPhone) syncs with the dock.
             </p>
           </div>
 

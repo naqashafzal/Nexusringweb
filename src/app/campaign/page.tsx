@@ -102,7 +102,7 @@ export default function CampaignPage() {
           </div>
           <div className="px-3 pt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#A5AFBD]">
             <span className="text-white font-bold">LESS SCROLL. MORE LIFE. · DAY (SILVER) &amp; NIGHT (OBSIDIAN BLACK)</span>
-            <span>PC · MAC · LINUX · ANDROID · ZERO SUBSCRIPTIONS</span>
+            <span>PC · MAC · LINUX · ANDROID · IOS · ZERO SUBSCRIPTIONS</span>
           </div>
         </div>
       </section>
@@ -297,7 +297,7 @@ export default function CampaignPage() {
               <strong className="text-white">Reddit and X feed filters</strong> offer the same purposeful approach.
             </p>
             <p className="text-sm text-[#A5AFBD] leading-relaxed">
-              The mobile companion (<strong className="text-white">Android</strong>) brings the session to your phone through{" "}
+              The mobile companion (<strong className="text-white">Android & iOS</strong>) brings the session to your phone through{" "}
               <strong className="text-white">local pairing</strong>, an{" "}
               <strong className="text-white">approved-app launcher</strong>, and permission-based{" "}
               <strong className="text-white">focus shielding and Do Not Disturb</strong>.
@@ -370,7 +370,7 @@ export default function CampaignPage() {
             Choose your Nexus Ring.
           </h2>
           <p className="text-sm text-[#A5AFBD] max-w-2xl mx-auto">
-            Every reward tier includes lifetime core access to the desktop (Windows, macOS, Linux) and Android companion apps with zero mandatory subscription fees. Estimated delivery: <strong className="text-white">July 2027</strong>.
+            Every reward tier includes lifetime core access to the desktop (Windows, macOS, Linux) and Android & iOS companion apps with zero mandatory subscription fees. Estimated delivery: <strong className="text-white">July 2027</strong>.
           </p>
         </div>
 
@@ -584,7 +584,7 @@ export default function CampaignPage() {
               className="w-full h-auto block rounded-2xl"
             />
             <p className="text-xs text-[#A5AFBD]">
-              Unified desk ecosystem — Nexus Ring connects your physical workspace, desktop PC (Windows, macOS, Linux), and Android mobile companion.
+              Unified desk ecosystem — Nexus Ring connects your physical workspace, desktop PC (Windows, macOS, Linux), and Android & iOS mobile companion.
             </p>
           </div>
           <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">

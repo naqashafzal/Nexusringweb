@@ -703,7 +703,7 @@ export default function HardwarePage() {
             { f: "Working physical desk dock & magnetic totem", s: "BUILT & TESTED" },
             { f: "Hall sensor quadrant detection & LED ring", s: "BUILT & TESTED" },
             { f: "Embedded firmware state machine", s: "BUILT & TESTED" },
-            { f: "Desktop (Windows, macOS, Linux) & Android mobile app", s: "BUILT & TESTED" },
+            { f: "Desktop (Windows, macOS, Linux) & Android & iOS mobile apps", s: "BUILT & TESTED" },
             { f: "Browser Intent Gateway extension (YouTube, Reddit, X)", s: "BUILT & TESTED" },
             { f: "First production run (component sourcing & metal enclosure)", s: "KICKSTARTER" },
             { f: "Assembly, unit checks, packaging & worldwide delivery (Jul 2027)", s: "KICKSTARTER" },
@@ -734,7 +734,7 @@ export default function HardwarePage() {
               Nexus Ring is built around a durable desk enclosure — CNC aluminium on the Founder Edition, 3D-printed on the Maker Edition — and magnetic physical switching with a wired USB-C connection, eliminating internal lithium-ion batteries that degrade over time.
             </p>
             <p className="text-xs text-[#A5AFBD] leading-relaxed">
-              Want the same brain for less? The <strong className="text-white">$79 Maker Edition</strong> is a complete, assembled Nexus Ring in a 3D-printed body — identical electronics, software, and features, with lifetime core desktop &amp; Android app access.
+              Want the same brain for less? The <strong className="text-white">$79 Maker Edition</strong> is a complete, assembled Nexus Ring in a 3D-printed body — identical electronics, software, and features, with lifetime core desktop, Android &amp; iOS app access.
             </p>
           </div>
 
@@ -796,7 +796,7 @@ export default function HardwarePage() {
           <span className="text-[#A5AFBD]">Software makes it useful.</span>
         </h2>
         <p className="text-[#A5AFBD] text-base md:text-lg mb-8 max-w-2xl mx-auto font-light leading-relaxed">
-          Back Nexus Ring on Kickstarter or explore how the companion apps connect each physical mode across Windows, macOS, Linux, and Android.
+          Back Nexus Ring on Kickstarter or explore how the companion apps connect each physical mode across Windows, macOS, Linux, Android, and iOS.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <a

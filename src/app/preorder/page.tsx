@@ -43,7 +43,7 @@ export default function PreorderPage() {
           <p className="text-[#A5AFBD] text-base md:text-lg font-light leading-relaxed max-w-2xl mx-auto">
             Compare the Maker Edition and the Founder Edition waves. Choose between{" "}
             <strong className="text-white">Day (Silver)</strong> or{" "}
-            <strong className="text-white">Night (Obsidian Black)</strong> metal-body finishes on the Founder Edition (the Maker Edition is 3D-printed). Every edition includes lifetime core desktop (Windows, macOS, Linux) and Android apps with zero mandatory subscription. Join the waitlist below to reserve your priority spot and receive production logs on Discord.
+            <strong className="text-white">Night (Obsidian Black)</strong> metal-body finishes on the Founder Edition (the Maker Edition is 3D-printed). Every edition includes lifetime core desktop (Windows, macOS, Linux) and Android & iOS apps with zero mandatory subscription. Join the waitlist below to reserve your priority spot and receive production logs on Discord.
           </p>
 
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1B222D] border border-[#303A48] text-xs font-mono text-[#A5AFBD]">
