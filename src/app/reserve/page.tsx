@@ -155,6 +155,7 @@ export default function ReservePage() {
   const [submitted, setSubmitted] = useState(false);
   const [vipInterest, setVipInterest] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [filmPlaying, setFilmPlaying] = useState(false);
 
   const selectedTierName =
     edition === "maker"
@@ -502,39 +503,57 @@ export default function ReservePage() {
               <Play size={14} /> See it, don&apos;t read about it
             </span>
             <h2 className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tighter text-white uppercase leading-[0.95]">
-              Watch it work —<br />
-              <span className="text-[#D83A50]">30 seconds.</span>
+              Watch the<br />
+              <span className="text-[#D83A50]">film.</span>
             </h2>
           </div>
 
-          {/* Video placeholder — the 30-second film will be dropped in here. */}
+          {/* Film — YouTube embed (click-to-load facade with the poster). */}
           <div className="relative rounded-3xl overflow-hidden border border-[#303A48] bg-black shadow-2xl">
             <div className="relative w-full aspect-video">
-              <Image
-                src="/images/kickstarter/ks-hero-poster.png"
-                alt="Nexus Ring — the 30-second film is coming soon"
-                fill
-                className="object-cover opacity-40"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/40" />
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 space-y-5">
-                <span className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-[#D83A50] flex items-center justify-center shadow-[0_0_45px_rgba(255,64,90,0.5)]">
-                  <Play size={38} className="text-white translate-x-0.5" fill="currentColor" />
-                </span>
-                <p className="font-display font-black uppercase tracking-tight text-white text-2xl sm:text-4xl lg:text-5xl leading-tight">
-                  The 30-second film
-                  <br />
-                  drops here
-                </p>
-                <p className="text-sm md:text-base font-mono text-[#A5AFBD]">
-                  Video coming soon — the Nexus Ring story in half a minute.
-                </p>
-              </div>
+              {filmPlaying ? (
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/URiF09A1WXI?rel=0&modestbranding=1&autoplay=1"
+                  title="Nexus Ring — Big Tech built a trap for your attention. We built the exit switch."
+                  loading="lazy"
+                  allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
+                  className="absolute inset-0 w-full h-full"
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setFilmPlaying(true)}
+                  aria-label="Play the Nexus Ring film on YouTube"
+                  className="absolute inset-0 w-full h-full cursor-pointer group"
+                >
+                  <Image
+                    src="/images/kickstarter/ks-hero-poster.png"
+                    alt="Nexus Ring — Big Tech built a trap for your attention. We built the exit switch."
+                    fill
+                    className="object-cover opacity-40"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/40" />
+                  <span className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 space-y-5">
+                    <span className="w-20 h-20 md:w-24 md:h-24 rounded-full bg-[#D83A50] flex items-center justify-center shadow-[0_0_45px_rgba(255,64,90,0.5)] transition-transform group-hover:scale-105">
+                      <Play size={38} className="text-white translate-x-0.5" fill="currentColor" />
+                    </span>
+                    <span className="font-display font-black uppercase tracking-tight text-white text-2xl sm:text-4xl lg:text-5xl leading-tight">
+                      Big Tech built a trap
+                      <br />
+                      for your attention
+                    </span>
+                    <span className="text-sm md:text-base font-mono text-[#A5AFBD]">
+                      Watch the film — 1:37 on YouTube.
+                    </span>
+                  </span>
+                </button>
+              )}
             </div>
           </div>
 
           <p className="text-center text-sm md:text-base font-mono text-[#778292]">
-            One dock. One totem. Your whole desk changes state.
+            Big Tech built a trap for your attention. We built the exit switch.
           </p>
         </div>
       </section>
