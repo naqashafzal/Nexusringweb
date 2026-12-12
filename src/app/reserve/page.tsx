@@ -235,12 +235,44 @@ export default function ReservePage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#080A0E] text-[#F5F6F8] font-sans overflow-x-hidden">
+    <main className="min-h-screen bg-[#080A0E] text-[#F5F6F8] font-sans overflow-x-clip">
       {/* ════════════════ ANNOUNCEMENT BAR ════════════════ */}
       <div className="relative bg-[#D83A50] text-white">
         <p className="max-w-[1300px] mx-auto px-4 py-3 text-center text-[11px] sm:text-xs md:text-sm font-mono font-bold tracking-widest uppercase">
           Kickstarter Prelaunch — Jan 1, 2027 · Founder waves are limited: first 10 @ $89
         </p>
+      </div>
+
+      {/* ════════════════ STICKY CTA ════════════════ */}
+      <div className="fixed md:sticky inset-x-0 bottom-0 md:bottom-auto md:top-0 z-40 border-t md:border-t-0 md:border-b border-[#303A48] bg-[#080A0E]/95 backdrop-blur px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <div className="max-w-[1300px] mx-auto flex items-center justify-between gap-4">
+          <p className="hidden sm:block text-xs md:text-sm font-mono text-[#A5AFBD] tracking-wide">
+            <span className="text-white font-bold">NEXUS RING</span> · First 10 @ $89 · Maker $79 flat
+          </p>
+          <div className="flex flex-1 sm:flex-none items-center justify-end gap-4">
+            <a
+              href="#reserve-form"
+              onClick={() => {
+                setPath("free");
+                trackEvent("reserve_cta_click", { location: "sticky" });
+              }}
+              className="hidden sm:inline-flex text-xs md:text-sm font-mono text-[#A5AFBD] hover:text-white underline underline-offset-4 decoration-[#303A48] hover:decoration-white transition-colors whitespace-nowrap"
+            >
+              or reserve free
+            </a>
+            <a
+              href="#choose-path"
+              onClick={() => {
+                setPath("vip");
+                trackEvent("vip_cta_click", { location: "sticky" });
+              }}
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 md:px-8 rounded-xl font-display font-black uppercase tracking-wide text-sm md:text-base text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_25px_rgba(255,64,90,0.35)]"
+            >
+              <span>Go VIP — $1</span>
+              <ChevronRight size={18} />
+            </a>
+          </div>
+        </div>
       </div>
 
       {/* ════════════════ 1. HERO ════════════════ */}
@@ -1422,37 +1454,6 @@ export default function ReservePage() {
         </p>
       </footer>
 
-      {/* ════════════════ STICKY CTA ════════════════ */}
-      <div className="fixed inset-x-0 bottom-0 md:bottom-auto md:top-0 z-40 border-t md:border-t-0 md:border-b border-[#303A48] bg-[#080A0E]/95 backdrop-blur px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <div className="max-w-[1300px] mx-auto flex items-center justify-between gap-4">
-          <p className="hidden sm:block text-xs md:text-sm font-mono text-[#A5AFBD] tracking-wide">
-            <span className="text-white font-bold">NEXUS RING</span> · First 10 @ $89 · Maker $79 flat
-          </p>
-          <div className="flex flex-1 sm:flex-none items-center justify-end gap-4">
-            <a
-              href="#reserve-form"
-              onClick={() => {
-                setPath("free");
-                trackEvent("reserve_cta_click", { location: "sticky" });
-              }}
-              className="hidden sm:inline-flex text-xs md:text-sm font-mono text-[#A5AFBD] hover:text-white underline underline-offset-4 decoration-[#303A48] hover:decoration-white transition-colors whitespace-nowrap"
-            >
-              or reserve free
-            </a>
-            <a
-              href="#choose-path"
-              onClick={() => {
-                setPath("vip");
-                trackEvent("vip_cta_click", { location: "sticky" });
-              }}
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 md:px-8 rounded-xl font-display font-black uppercase tracking-wide text-sm md:text-base text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-200 shadow-[0_0_25px_rgba(255,64,90,0.35)]"
-            >
-              <span>Go VIP — $1</span>
-              <ChevronRight size={18} />
-            </a>
-          </div>
-        </div>
-      </div>
     </main>
   );
 }
