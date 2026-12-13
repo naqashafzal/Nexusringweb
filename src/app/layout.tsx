@@ -60,6 +60,9 @@ export const metadata: Metadata = {
   icons: {
     icon: "/icon.svg",
   },
+  verification: {
+    google: "5o9AJyZR_uPHz1PlQxGJH5wW3FFn8a7rmudTYjs3shg",
+  },
 };
 
 export const viewport: Viewport = {
