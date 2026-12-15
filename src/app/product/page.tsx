@@ -23,7 +23,7 @@ export default function ProductPage() {
       <summary className="cursor-pointer font-semibold">See exact CAD views</summary>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
       {[
-        { id: "day", title: "DAY", description: "Satin silver aluminium and white plastic bases." },
+        { id: "day", title: "DAY", description: "Satin silver aluminium lid and matching center plate, with white plastic bases." },
         { id: "night", title: "NIGHT", description: "Matte black finish and black plastic bases." },
       ].map(({ id, title, description }) => <figure key={id} className="overflow-hidden rounded-3xl border border-[#303A48] bg-[#11151C]">
         <Image src={"/images/launch/nexus-" + id + "-cad.webp"} width={1350} height={1012} sizes="(min-width: 800px) 450px, 95vw" alt={title + " exact 110 mm Fusion reference with the totem docked"} className="h-auto w-full" />
