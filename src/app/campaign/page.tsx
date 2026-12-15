@@ -450,7 +450,7 @@ export default function CampaignPage() {
           </h2>
           <p className="text-sm text-[#A5AFBD] leading-relaxed">
             Nexus Ring is <strong className="text-white">built and tested</strong>. We&apos;re launching our{" "}
-            <strong className="text-white">first production run</strong>. Choose your assembled device — the 3D-printed Maker Edition ($79, same brain, stays all campaign) or the CNC aluminium Founder Edition (first 10 at $89, next 100 at $109, then $199). The production run covers{" "}
+            <strong className="text-white">first production run</strong>. Choose your assembled device — the 3D-printed Maker Edition ($79, same brain, stays all campaign) or the CNC aluminium Founder Edition (10 VIP-only at $89; public tiers start at $109 for 100 units, then $199). The production run covers{" "}
             <strong className="text-white">
               component sourcing, enclosure manufacturing, assembly, unit checks, packaging, and delivery
             </strong>

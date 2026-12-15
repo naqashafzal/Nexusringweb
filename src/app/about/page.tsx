@@ -138,7 +138,7 @@ export default function AboutPage() {
           </div>
           <div className="p-4 border border-[#D83A50]/40 bg-[#11151C] rounded-xl flex items-center justify-between gap-4">
             <span className="font-bold text-[#D83A50]">Early Access</span>
-            <span className="text-[#A5AFBD]">Waitlist open for first production run ($79 Maker Edition · Founder waves: $89 Early Bird · $109 Special · $199 Founder).</span>
+            <span className="text-[#A5AFBD]">Waitlist open for first production run ($79 Maker Edition · Founder waves: $89 VIP-only · $109 public Special · $199 Founder).</span>
           </div>
           <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-xl flex items-center justify-between gap-4">
             <span className="font-bold text-white">Manufacturing</span>
@@ -202,7 +202,7 @@ export default function AboutPage() {
           Bring Nexus Ring to your desk.
         </h2>
         <p className="text-sm md:text-base text-[#A5AFBD] mb-8 max-w-xl mx-auto font-light leading-relaxed">
-          Join the early access waitlist for our first production run: Maker Edition at $79, or the Founder Edition waves — $89 (Early Bird, first 10), $109 (Special, next 100), then $199.
+          Join the early access waitlist for our first production run: Maker Edition at $79, or the Founder Edition waves — $89 (10 VIP-only), $109 (100 public Special), then $199.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <Link

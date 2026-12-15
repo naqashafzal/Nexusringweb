@@ -21,7 +21,7 @@ export default function ReservePage() {
       <article id="paid" className="scroll-mt-28 rounded-3xl border border-[#D83A50]/65 bg-[#11151C] p-6 sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#EB5268]">Launch-day VIP access</p>
         <h2 className="mt-2 text-3xl font-semibold">VIP reservation · $1 USD</h2>
-        <p className="mt-3 leading-relaxed text-[#A5AFBD]">VIPs receive a private link to a limited Founder Edition reward when the Kickstarter campaign goes live. The $1 deposit is refundable on request or if you pledge at launch.</p>
+        <p className="mt-3 leading-relaxed text-[#A5AFBD]">When Kickstarter goes live, VIPs get a private link to the $89 Founder Edition reward, limited to 10 units. The $1 deposit is refundable on request or if you pledge at launch.</p>
         <p className="mt-3 text-sm text-[#A5AFBD]">The link does not guarantee a unit or early entry to Kickstarter. This is not a product purchase or a Kickstarter pledge.</p>
         <div className="mt-6">
           {checkout ? <a href={checkout} className={primaryClass}>Reserve for $1 on Stripe</a> : <p role="status" className="text-sm text-[#A5AFBD]">VIP reservations are not open here. You can still join the free waitlist.</p>}

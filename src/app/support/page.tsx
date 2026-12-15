@@ -19,7 +19,7 @@ export default function SupportPage() {
     <section id="faq" className="mt-10 scroll-mt-24"><h2 className="mb-4 text-3xl font-semibold">FAQ</h2>{questions.map(([q, a]) => <details key={q} className="border-t border-[#303A48] py-4"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 text-[#A5AFBD]">{a}</p></details>)}</section>
     <section id="vip-reservations" className="mt-10 scroll-mt-24">
       <h2 className="mb-4 text-3xl font-semibold">VIP reservations</h2>
-      <p className="text-[#A5AFBD]">When Kickstarter goes live, VIPs receive a private link to the limited Founder Edition reward. Open it in a browser and sign in to Kickstarter. A reservation does not guarantee a unit, and the pledge is separate.</p>
+      <p className="text-[#A5AFBD]">When Kickstarter goes live, VIPs receive a private link to the $89 Founder Edition reward, limited to 10 units. Open it in a browser and sign in to Kickstarter. A reservation does not guarantee a unit, and the pledge is separate.</p>
       <h3 className="mt-5 font-semibold">How do I request a refund?</h3>
       <p className="mt-2 text-[#A5AFBD]">{vipEmail
         ? <>Email <a className="underline underline-offset-4" href={`mailto:${vipEmail}?subject=Nexus%20Ring%20VIP%20refund`}>{vipEmail}</a></>
