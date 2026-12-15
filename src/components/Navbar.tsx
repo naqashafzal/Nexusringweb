@@ -6,7 +6,7 @@ import Image from "next/image";
 import { Menu, X, ArrowUpRight, Download, Sun, Moon } from "lucide-react";
 
 const links = [
-  { href: "/#modes", label: "Product" },
+  { href: "/product", label: "Product" },
   { href: "/reserve", label: "Reserve" },
   { href: "/campaign", label: "Roadmap" },
   { href: "/hardware", label: "Hardware" },

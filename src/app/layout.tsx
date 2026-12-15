@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     locale: "en_US",
     type: "website",
-    images: [{ url: "/images/kickstarter/ks-fight-for-freedom.jpg", width: 1024, height: 576, alt: "Nexus Ring — Fight for Your Freedom" }],
+    images: [{ url: "/images/launch/nexus-night-desk-render.webp", width: 1536, height: 1024, alt: "NIGHT Nexus Ring design render" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
       "It's not just a device. It's a system built to fight for your freedom. Zero subscriptions. Live on Kickstarter.",
     creator: "@Nexusringtech",
     site: "@Nexusringtech",
-    images: ["/images/kickstarter/ks-fight-for-freedom.jpg"],
+    images: ["/images/launch/nexus-night-desk-render.webp"],
   },
   robots: {
     index: true,

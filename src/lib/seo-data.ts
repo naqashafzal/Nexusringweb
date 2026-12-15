@@ -5,7 +5,6 @@
  */
 
 import { JournalArticle } from "./journal-data";
-import { KICKSTARTER_FAQS, KICKSTARTER_TIERS } from "./kickstarter-data";
 
 export const SITE_CONFIG = {
   name: "Nexus Ring",
@@ -297,8 +296,8 @@ export function getStructuredData() {
     "@id": `${SITE_CONFIG.url}/#product`,
     name: "Nexus Ring: The Physical Off-Switch for Distractions",
     image: [
-      `${SITE_CONFIG.url}/images/kickstarter/ks-less-scroll-more-life.jpg`,
-      `${SITE_CONFIG.url}/images/kickstarter/ks-hero-poster.png`,
+      `${SITE_CONFIG.url}/images/launch/nexus-night-desk-render.webp`,
+      `${SITE_CONFIG.url}/images/launch/nexus-day-desk-render.webp`,
     ],
     description: SITE_CONFIG.canonicalProductDefinition,
     brand: {
@@ -307,31 +306,9 @@ export function getStructuredData() {
     },
     category: "Electronics > Hardware > Productivity Tools",
     material: "CNC aluminium Founder Edition (Day Silver / Night Obsidian Black) and 3D-printed Maker Edition desk enclosures, Magnetic Totem, Wired USB-C",
-    offers: KICKSTARTER_TIERS.map((tier) => ({
-      "@type": "Offer",
-      name: tier.name,
-      availability: "https://schema.org/PreOrder",
-      price: tier.priceNumber.toFixed(2),
-      priceCurrency: "USD",
-      url: `${SITE_CONFIG.url}/preorder`,
-      description: tier.description,
-    })),
   };
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: KICKSTARTER_FAQS.map((faq) => ({
-      "@type": "Question",
-      name: faq.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.a,
-      },
-    })),
-  };
-
-  return [websiteSchema, organizationSchema, productSchema, faqSchema];
+  return [websiteSchema, organizationSchema, productSchema];
 }
 
 /**

@@ -156,10 +156,10 @@ export default function DigitalDistractionPage() {
             <div className="rounded-3xl border border-[#303A48] bg-[#080A0E] p-3 shadow-2xl">
               <div className="relative w-full rounded-2xl overflow-hidden bg-black border border-[#303A48]/50">
                 <Image
-                  src="/images/infographic-trillion-dollar-algorithm.jpg"
-                  alt="You Can't Fight a Trillion-Dollar Algorithm With Willpower - Nexus Ring Infographic"
-                  width={1200}
-                  height={896}
+                  src="/images/proof/cue-flow.svg"
+                  alt="Design diagram: choose a mode, dock the totem, and apply your saved workspace settings"
+                  width={960}
+                  height={540}
                   className="w-full h-auto block rounded-xl"
                 />
               </div>

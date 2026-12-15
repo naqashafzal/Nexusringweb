@@ -73,18 +73,18 @@ export const KICKSTARTER_TIERS: KickstarterTier[] = [
   },
   {
     id: "early-bird",
-    name: "Early Bird: Founder Edition — Nexus & App",
-    shortName: "Early Bird",
+    name: "VIP Founder Edition — Nexus & App",
+    shortName: "VIP Founder Edition",
     price: "$89",
     priceNumber: 89,
     regularPrice: "$199",
-    badge: "First 10 Backers",
-    limit: "Limited to the first 10 backers",
+    badge: "VIP only · 10 units",
+    limit: "10 units via the private launch-day link",
     delivery: "Jul 2027",
     shipping: "Worldwide shipping (post-campaign survey)",
     image: "/images/kickstarter/ks-tier-early-bird-89.jpg",
     description:
-      "Kickstarter-only Early Bird price for the Founder Edition — limited to the first 10 backers. Get the complete, assembled CNC aluminium Nexus Ring physical switch & docking totem, numbered as a Founder unit, plus lifetime core access to the desktop (Windows, macOS, Linux) and Android & iOS companion software with zero recurring subscription fees. Choose between Day (Silver) or Night (Obsidian Black) finish in the post-campaign survey.",
+      "VIP-only launch price for the Founder Edition. Ten units are available through a private Kickstarter link when the campaign opens. Get the complete, assembled CNC aluminium Nexus Ring physical switch & docking totem, numbered as a Founder unit, plus lifetime core access to the desktop (Windows, macOS, Linux) and Android & iOS companion software with zero recurring subscription fees. Choose between Day (Silver) or Night (Obsidian Black) finish in the post-campaign survey.",
     items: [
       { label: "CNC aluminium Nexus Ring desk dock (numbered Founder Edition)", qty: 1 },
       { label: "Magnetic totem", qty: 1 },
@@ -100,13 +100,13 @@ export const KICKSTARTER_TIERS: KickstarterTier[] = [
     priceNumber: 109,
     regularPrice: "$199",
     badge: "Featured",
-    limit: "Limited to the next 100 backers",
+    limit: "100 units available to the public",
     delivery: "Jul 2027",
     shipping: "Worldwide shipping (post-campaign survey)",
     image: "/images/kickstarter/ks-tier-special-109.jpg",
     featured: true,
     description:
-      "Kickstarter-exclusive Founder Edition price (limited to the next 100 backers after the Early Bird wave). One complete, assembled CNC aluminium Nexus Ring physical switch and magnetic docking totem, numbered as a Founder unit, ready to dock and take back control of your workday right out of the box. Includes lifetime core access to the desktop (Windows, macOS, Linux) and Android & iOS companion apps with zero mandatory subscription fees. Choose between Day (Silver) or Night (Obsidian Black) finish in the post-campaign survey.",
+      "Public launch price for the Founder Edition, limited to 100 units. One complete, assembled CNC aluminium Nexus Ring physical switch and magnetic docking totem, numbered as a Founder unit, ready to dock and take back control of your workday right out of the box. Includes lifetime core access to the desktop (Windows, macOS, Linux) and Android & iOS companion apps with zero mandatory subscription fees. Choose between Day (Silver) or Night (Obsidian Black) finish in the post-campaign survey.",
     items: [
       { label: "CNC aluminium Nexus Ring desk dock (numbered Founder Edition)", qty: 1 },
       { label: "Magnetic totem", qty: 1 },
@@ -126,7 +126,7 @@ export const KICKSTARTER_TIERS: KickstarterTier[] = [
     shipping: "Worldwide shipping (post-campaign survey)",
     image: "/images/kickstarter/ks-tier-duo-199.jpg",
     description:
-      "The Founder Edition at its standing campaign price, once the Early Bird (first 10 at $89) and Kickstarter Special (next 100 at $109) waves are gone. One complete, assembled CNC aluminium Nexus Ring physical switch and magnetic docking totem, numbered as a Founder unit. Includes lifetime core access to the desktop (Windows, macOS, Linux) and Android & iOS companion apps with zero mandatory subscription fees. Choose between Day (Silver) or Night (Obsidian Black) finish in the post-campaign survey.",
+      "The Founder Edition at its standing campaign price, once the 100 public Kickstarter Special units at $109 sell out. One complete, assembled CNC aluminium Nexus Ring physical switch and magnetic docking totem, numbered as a Founder unit. Includes lifetime core access to the desktop (Windows, macOS, Linux) and Android & iOS companion apps with zero mandatory subscription fees. Choose between Day (Silver) or Night (Obsidian Black) finish in the post-campaign survey.",
     items: [
       { label: "CNC aluminium Nexus Ring desk dock (numbered Founder Edition)", qty: 1 },
       { label: "Magnetic totem", qty: 1 },
@@ -333,7 +333,7 @@ export const KICKSTARTER_FAQS = [
   },
   {
     q: "What comes with the assembled Nexus Ring tiers?",
-    a: "Every assembled tier includes one Nexus Ring dock, one magnetic totem, a USB-C cable, and lifetime core access to the desktop (Windows, macOS, Linux) and Android & iOS companion apps. The Founder Edition ($89 Early Bird for the first 10, $109 Kickstarter Special for the next 100, then $199) is CNC aluminium and numbered — you will choose Day (Silver) or Night (Obsidian Black) finish in the post-campaign survey. The Maker Edition ($79) is the same brain and software in an assembled 3D-printed body. Estimated hardware delivery is July 2027. Worldwide shipping and applicable taxes are charged separately after the campaign through the pledge manager.",
+    a: "Every assembled tier includes one Nexus Ring dock, one magnetic totem, a USB-C cable, and lifetime core access to the desktop (Windows, macOS, Linux) and Android & iOS companion apps. The Founder Edition ($89 VIP tier limited to 10 units, $109 public Kickstarter Special limited to 100 units, then $199) is CNC aluminium and numbered — you will choose Day (Silver) or Night (Obsidian Black) finish in the post-campaign survey. The Maker Edition ($79) is the same brain and software in an assembled 3D-printed body. Estimated hardware delivery is July 2027. Worldwide shipping and applicable taxes are charged separately after the campaign through the pledge manager.",
   },
   {
     q: "What is the Maker Edition ($79)?",

@@ -32,86 +32,99 @@ const LIVE_DEMO_GIFS = [
     filename: "nexus-ring-live-deep-work-app.gif",
   },
   {
-    title: "Dock Totem to Clear Digital Noise",
-    file: "/images/kickstarter/ks-dock-totem-clear-noise.gif",
-    filename: "nexus-ring-dock-totem-clear-noise.gif",
-  },
-  {
-    title: "Phone & Desk Focus Sync",
-    file: "/images/kickstarter/ks-live-phone-sync.gif",
-    filename: "nexus-ring-live-phone-sync.gif",
-  },
-  {
     title: "Real App: 3D CAD + Nexus Shield & Flow",
     file: "/images/kickstarter/ks-live-cad-workflow.gif",
     filename: "nexus-ring-live-cad-workflow.gif",
   },
 ];
 
-const DESIGN_AND_TIER_BANNERS = [
+const PRODUCT_MEDIA = [
+  { title: "DAY silver and white (CAD-based design render)", file: "/images/launch/nexus-day-desk-render.webp", filename: "nexus-day-desk-render.webp", width: 1536, height: 1024 },
+  { title: "NIGHT matte black (CAD-based design render)", file: "/images/launch/nexus-night-desk-render.webp", filename: "nexus-night-desk-render.webp", width: 1536, height: 1024 },
   {
-    title: "Hero — Less Scroll. More Life. (Day & Night)",
-    file: "/images/kickstarter/ks-less-scroll-more-life.jpg",
-    filename: "nexus-ring-less-scroll-more-life.jpg",
-    width: 1024,
-    height: 576,
+    "file": "/images/proof/desk-angle-lit.webp",
+    "title": "Photograph of the working Nexus Ring prototype, docked beside a keyboard",
+    "width": 1600,
+    "height": 900,
+    "filename": "nexus-desk-angle-lit.webp"
   },
   {
-    title: "Hero Banner — Physical Command Center",
-    file: "/images/kickstarter/ks-hero-poster.png",
-    filename: "nexus-ring-hero-command-center.png",
-    width: 1024,
-    height: 576,
+    "file": "/images/proof/unlit-totem-docked.webp",
+    "title": "Top-down photograph of the unlit Nexus Ring prototype with the magnetic totem docked",
+    "width": 1600,
+    "height": 900,
+    "filename": "nexus-unlit-totem-docked.webp"
   },
   {
-    title: "Four Modes. Your Rules.",
-    file: "/images/kickstarter/ks-four-modes-rules.png",
-    filename: "nexus-ring-four-modes-rules.png",
-    width: 680,
-    height: 383,
+    "file": "/images/launch/nexus-day-cad.webp",
+    "title": "DAY silver and white finish (CAD reference)",
+    "width": 1350,
+    "height": 1012,
+    "filename": "nexus-nexus-day-cad.webp"
   },
   {
-    title: "Unified Desk & Mobile Ecosystem",
-    file: "/images/kickstarter/ks-unified-ecosystem.jpg",
-    filename: "nexus-ring-unified-ecosystem.jpg",
-    width: 680,
-    height: 383,
+    "file": "/images/launch/nexus-night-cad.webp",
+    "title": "NIGHT black finish (CAD reference)",
+    "width": 1350,
+    "height": 1012,
+    "filename": "nexus-nexus-night-cad.webp"
   },
   {
-    title: "100% Local Privacy · Zero Subscriptions",
-    file: "/images/kickstarter/ks-local-control.jpg",
-    filename: "nexus-ring-zero-subscriptions.jpg",
-    width: 680,
-    height: 383,
+    "file": "/images/proof/pcb-cad.webp",
+    "title": "CAD view of the Nexus Ring PCB with headers, buzzer and USB-C connector",
+    "width": 1300,
+    "height": 975,
+    "filename": "nexus-pcb-cad.webp"
   },
   {
-    title: "$89 Early Bird — Founder Edition Banner (First 10 Backers)",
-    file: "/images/kickstarter/ks-tier-early-bird-89.jpg",
-    filename: "nexus-ring-tier-early-bird-89.jpg",
-    width: 680,
-    height: 507,
+    "file": "/images/proof/four-modes.svg",
+    "title": "Four configurable modes: Deep Work, Creative, Meeting and Break",
+    "width": 960,
+    "height": 540,
+    "filename": "nexus-four-modes.svg"
   },
   {
-    title: "$109 Kickstarter Special Banner (Featured)",
-    file: "/images/kickstarter/ks-tier-special-109.jpg",
-    filename: "nexus-ring-tier-special-109.jpg",
-    width: 680,
-    height: 507,
+    "file": "/images/proof/cue-flow.svg",
+    "title": "Design diagram: choose a mode, dock the totem, and apply your saved workspace settings",
+    "width": 960,
+    "height": 540,
+    "filename": "nexus-cue-flow.svg"
   },
   {
-    title: "$199 Founder Edition — Numbered CNC Aluminium",
-    file: "/images/kickstarter/ks-tier-duo-199.jpg",
-    filename: "nexus-ring-tier-founder-edition-199.jpg",
-    width: 680,
-    height: 507,
+    "file": "/images/proof/desk-pairing.svg",
+    "title": "Connection diagram: USB-C dock to desktop, with optional sync to a paired phone",
+    "width": 960,
+    "height": 540,
+    "filename": "nexus-desk-pairing.svg"
   },
   {
-    title: "$79 Maker Edition Banner",
-    file: "/images/kickstarter/ks-tier-maker-39.jpg",
-    filename: "nexus-ring-tier-maker-edition-79.jpg",
-    width: 680,
-    height: 507,
+    "title": "DAY ring without totem (CAD reference)",
+    "file": "/images/proof/day-ring-cad.webp",
+    "filename": "nexus-day-ring-cad.webp",
+    "width": 1200,
+    "height": 900
   },
+  {
+    "title": "NIGHT ring without totem (CAD reference)",
+    "file": "/images/proof/night-ring-cad.webp",
+    "filename": "nexus-night-ring-cad.webp",
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "title": "DAY totem (CAD reference)",
+    "file": "/images/proof/day-totem-cad.webp",
+    "filename": "nexus-day-totem-cad.webp",
+    "width": 1200,
+    "height": 900
+  },
+  {
+    "title": "NIGHT totem (CAD reference)",
+    "file": "/images/proof/night-totem-cad.webp",
+    "filename": "nexus-night-totem-cad.webp",
+    "width": 1200,
+    "height": 900
+  }
 ];
 
 const BRAND_LOGOS = [
@@ -247,7 +260,7 @@ export default function PressPage() {
               <span>
                 <strong className="text-white">Visual Labeling Transparency:</strong> Assets below are separated into{" "}
                 <em>Real Working Prototype Photos</em>, <em>Live Prototype &amp; App Screen Recordings</em>, and{" "}
-                <em>Production Design Concept Banners</em> (final production appearance may vary).
+                <em>CAD references and explanatory diagrams</em> (production finishes may vary).
               </span>
             </div>
           </div>
@@ -332,10 +345,10 @@ export default function PressPage() {
       <section className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-20 space-y-6">
         <div className="flex items-center gap-2 text-[#D83A50] text-xs font-mono uppercase font-bold">
           <Layers size={15} />
-          <span>03 · Production Design Concept Visuals &amp; Reward Banners</span>
+          <span>03 · Prototype photos, CAD references &amp; diagrams</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {DESIGN_AND_TIER_BANNERS.map((img) => (
+          {PRODUCT_MEDIA.map((img) => (
             <div
               key={img.file}
               className="rounded-2xl border border-[#303A48] bg-[#11151C] p-4 space-y-3"

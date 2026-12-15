@@ -38,7 +38,7 @@ export default function Footer() {
           <Link href="/#how-it-works" className="text-xs hover:text-[#F5F6F8] transition-colors">
             Choose. Dock. Work.
           </Link>
-          <Link href="/#modes" className="text-xs hover:text-[#F5F6F8] transition-colors">
+          <Link href="/product#modes" className="text-xs hover:text-[#F5F6F8] transition-colors">
             Four Operating Modes
           </Link>
           <Link href="/hardware" className="text-xs hover:text-[#F5F6F8] transition-colors">
@@ -53,7 +53,7 @@ export default function Footer() {
           >
             Software Download
           </Link>
-          <Link href="/preorder" className="text-xs hover:text-[#F5F6F8] transition-colors">
+          <Link href="/campaign#tiers" className="text-xs hover:text-[#F5F6F8] transition-colors">
             Choose Your Tier
           </Link>
         </div>
@@ -66,7 +66,7 @@ export default function Footer() {
           <Link href="/reserve" className="text-xs text-[#D83A50] hover:text-[#EB5268] font-semibold transition-colors">
             Reserve Your Place in Line →
           </Link>
-          <Link href="/preorder" className="text-xs hover:text-[#F5F6F8] transition-colors">
+          <Link href="/reserve" className="text-xs hover:text-[#F5F6F8] transition-colors">
             Join Early Access Waitlist
           </Link>
           <Link href="/campaign" className="text-xs hover:text-[#F5F6F8] transition-colors">
@@ -122,7 +122,7 @@ export default function Footer() {
             Hardware and companion apps are built and tested. Join the early access waitlist to receive production updates and priority reservation slots.
           </p>
           <Link
-            href="/preorder"
+            href="/reserve"
             className="text-xs text-[#D83A50] font-mono hover:underline"
           >
             Join Early Access Waitlist →

@@ -62,8 +62,8 @@ assert(seoDataContent.includes("Stop giving your best hours away."), "Canonical 
 assert(seoDataContent.includes("canonicalProductDefinition"), "Canonical single-sentence product definition is declared");
 assert(seoDataContent.includes("@type\": \"Organization"), "Organization schema is defined");
 assert(seoDataContent.includes("@type\": \"WebSite"), "WebSite schema is defined");
-assert(seoDataContent.includes("@type\": \"Product"), "Product schema is defined with honest PreOrder offer");
-assert(seoDataContent.includes("@type\": \"FAQPage"), "FAQPage schema is defined for rich snippets");
+assert(seoDataContent.includes("@type\": \"Product"), "Product schema is defined");
+assert(!seoDataContent.includes("https://schema.org/PreOrder"), "Waitlist does not advertise unconfirmed preorder offers");
 assert(seoDataContent.includes("getArticleSchema"), "Article schema generator exists for Focus Journal posts");
 assert(seoDataContent.includes("getBreadcrumbSchema"), "BreadcrumbList schema generator exists");
 
