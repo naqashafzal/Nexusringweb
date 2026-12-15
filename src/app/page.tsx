@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DockingDemo, LifestylePhoto, PrimaryLink } from "@/components/LaunchPages";
+import { DockingDemo, PrototypePhoto, PrimaryLink } from "@/components/LaunchPages";
 
 const description = "Nexus Ring is a 110 mm desk dock and physical switch for focus. Reserve your spot before the Kickstarter campaign opens.";
 
@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   title: { absolute: "Nexus Ring | A physical switch for focus" },
   description,
   alternates: { canonical: "/" },
-  openGraph: { title: "Nexus Ring | A physical switch for focus", description, url: "/", images: ["/images/launch/nexus-day-night-desk.webp"] },
-  twitter: { card: "summary_large_image", title: "Nexus Ring | A physical switch for focus", description, images: ["/images/launch/nexus-day-night-desk.webp"] },
+  openGraph: { title: "Nexus Ring | A physical switch for focus", description, url: "/", images: ["/images/proof/desk-angle-lit.webp"] },
+  twitter: { card: "summary_large_image", title: "Nexus Ring | A physical switch for focus", description, images: ["/images/proof/desk-angle-lit.webp"] },
 };
 
 export default function Home() {
@@ -23,7 +23,7 @@ export default function Home() {
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3"><PrimaryLink href="/reserve#paid">Reserve your spot · $1</PrimaryLink><Link href="/reserve#reserve-form" className="text-sm underline underline-offset-4">Join the free list</Link></div>
           <p className="mt-3 text-sm text-[#A5AFBD]">Refundable deposit for priority access. Not a Kickstarter pledge or purchase.</p>
         </div>
-        <LifestylePhoto preload />
+        <PrototypePhoto preload />
       </section>
       <section id="modes" aria-label="Nexus Ring at a glance" className="mb-10 grid scroll-mt-24 gap-y-5 rounded-2xl border border-[#303A48] bg-[#11151C] px-5 py-6 sm:grid-cols-3 sm:gap-5 sm:px-7">
         <div><h2 className="text-sm font-semibold">One physical move</h2><p className="mt-1 text-sm text-[#A5AFBD]">Choose a dock, place the totem, and start your mode.</p></div>

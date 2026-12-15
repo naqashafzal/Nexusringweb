@@ -1,6 +1,6 @@
 import Link from "next/link";
 import EarlyAccessForm from "@/components/EarlyAccessForm";
-import { LifestylePhoto, PrimaryLink, primaryClass } from "@/components/LaunchPages";
+import { PrototypePhoto, PrimaryLink, primaryClass } from "@/components/LaunchPages";
 import { paidReservationUrl } from "@/lib/reservation-config";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +15,7 @@ export default function ReservePage() {
         <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#A5AFBD]">Want to back Nexus Ring when the campaign opens? A refundable $1 deposit gives you priority access. The free list is open too.</p>
         <div className="mt-6 flex flex-wrap items-center gap-4"><PrimaryLink href="#paid">See the $1 reservation</PrimaryLink><a href="#reserve-form" className="text-sm underline underline-offset-4">Reserve free</a></div>
       </div>
-      <LifestylePhoto preload />
+      <PrototypePhoto preload topDown />
     </section>
     <section aria-label="Choose your reservation" className="mt-10 grid items-start gap-5 md:grid-cols-2">
       <article id="paid" className="scroll-mt-28 rounded-3xl border border-[#D83A50]/65 bg-[#11151C] p-6 sm:p-8">

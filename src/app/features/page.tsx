@@ -284,10 +284,10 @@ export default function FeaturesPage() {
           <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-3 sm:p-4 overflow-hidden flex flex-col justify-between shadow-2xl">
             <div className="relative w-full rounded-2xl overflow-hidden bg-black border border-[#303A48]/50">
               <Image
-                src="/images/product-card-unhackable-shield.jpg"
-                alt="Nexus Ring Unhackable Shield - Physical friction that stops impulsive relapse"
-                width={1200}
-                height={896}
+                src="/images/proof/windows-modes.webp"
+                alt="Still from the prototype recording showing a physical dock and the Creative mode transition on Windows"
+                width={960}
+                height={540}
                 className="w-full h-auto block rounded-xl"
               />
             </div>
@@ -306,10 +306,10 @@ export default function FeaturesPage() {
           <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-3 sm:p-4 overflow-hidden flex flex-col justify-between shadow-2xl">
             <div className="relative w-full rounded-2xl overflow-hidden bg-black border border-[#303A48]/50">
               <Image
-                src="/images/product-card-mindful-rescue.jpg"
-                alt="Nexus Ring Mindful Rescue - Gently pulls you back from lost doomscroll hours"
-                width={1200}
-                height={896}
+                src="/images/proof/top-down-dock.webp"
+                alt="Photograph of the Nexus Ring prototype with the totem removed and all four docking wells visible"
+                width={1600}
+                height={900}
                 className="w-full h-auto block rounded-xl"
               />
             </div>
@@ -329,15 +329,15 @@ export default function FeaturesPage() {
         <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-3 sm:p-4 overflow-hidden shadow-2xl">
           <div className="relative w-full max-w-3xl mx-auto rounded-2xl overflow-hidden bg-black border border-[#303A48]/50">
             <Image
-              src="/images/designer-creating-hardware.jpg"
-              alt="Nexus Ring - Made to Take Your Mind Back"
-              width={896}
-              height={1200}
+              src="/images/proof/unlit-totem-docked.webp"
+              alt="Top-down photograph of the unlit Nexus Ring prototype with the magnetic totem docked"
+              width={1600}
+              height={900}
               className="w-full h-auto block rounded-xl"
             />
           </div>
           <div className="p-4 mt-2 bg-[#080A0E] rounded-xl border border-[#303A48] flex flex-wrap items-center justify-between text-xs font-mono text-[#A5AFBD] gap-3">
-            <span className="text-white font-bold">MADE TO TAKE YOUR MIND BACK</span>
+            <span className="text-white font-bold">WORKING PROTOTYPE</span>
             <span className="text-[#D83A50]">TACTILE AUTHORITY · BESPOKE ARCHITECTURE · FOUR STATES OF MIND</span>
           </div>
         </div>

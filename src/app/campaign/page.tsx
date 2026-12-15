@@ -92,10 +92,10 @@ export default function CampaignPage() {
         <div className="mt-12 rounded-3xl border border-[#303A48] bg-[#11151C] p-3 sm:p-4 shadow-2xl">
           <div className="relative w-full rounded-2xl overflow-hidden bg-black border border-[#303A48]/60">
             <Image
-              src="/images/kickstarter/ks-fight-for-freedom.jpg"
-              alt="It's not just a device. It's a system built to fight for your freedom — Nexus Ring"
-              width={1024}
-              height={576}
+              src="/images/proof/desk-angle-lit.webp"
+              alt="Photograph of the working Nexus Ring prototype, docked beside a keyboard"
+              width={1600}
+              height={900}
               priority
               className="w-full h-auto block rounded-xl"
             />
@@ -128,10 +128,10 @@ export default function CampaignPage() {
           <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
             <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
               <Image
-                src="/images/kickstarter/ks-less-scroll-more-life.jpg"
-                alt="Nexus Ring — Less Scroll. More Life. Day Silver and Night Obsidian Black"
-                width={1024}
-                height={576}
+                src="/images/proof/unlit-totem-docked.webp"
+                alt="Top-down photograph of the unlit Nexus Ring prototype with the magnetic totem docked"
+                width={1600}
+                height={900}
                 className="w-full h-auto block"
               />
             </div>
@@ -143,10 +143,10 @@ export default function CampaignPage() {
           <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
             <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
               <Image
-                src="/images/infographic-trillion-dollar-algorithm.jpg"
-                alt="You Can't Fight a Trillion-Dollar Algorithm With Willpower"
-                width={1200}
-                height={896}
+                src="/images/proof/cue-flow.svg"
+                alt="Design diagram: choose a mode, dock the totem, and apply your saved workspace settings"
+                width={960}
+                height={540}
                 className="w-full h-auto block"
               />
             </div>
@@ -190,11 +190,10 @@ export default function CampaignPage() {
               </div>
               <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
                 <Image
-                  src="/images/kickstarter/ks-dock-totem-clear-noise.gif"
-                  alt="Dock the magnetic totem to clear digital noise and start your configured focus session"
+                  src="/images/kickstarter/ks-live-modes-demo.gif"
+                  alt="Working prototype and real Windows app recording showing mode changes"
                   width={680}
                   height={383}
-                  unoptimized
                   className="w-full h-auto block"
                 />
               </div>
@@ -232,10 +231,10 @@ export default function CampaignPage() {
 
           <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 shadow-2xl">
             <Image
-              src="/images/kickstarter/ks-four-modes-rules.png"
-              alt="Four Modes. Your Rules — Deep Work, Creative, Meeting, Break"
-              width={680}
-              height={383}
+              src="/images/proof/four-modes.svg"
+              alt="Four configurable modes: Deep Work, Creative, Meeting and Break"
+              width={960}
+              height={540}
               className="w-full h-auto block rounded-2xl"
             />
           </div>
@@ -251,7 +250,6 @@ export default function CampaignPage() {
                   alt="Switching live between Deep Work, Creative, Meeting, and Break modes"
                   width={680}
                   height={383}
-                  unoptimized
                   className="w-full h-auto block"
                 />
               </div>
@@ -305,20 +303,19 @@ export default function CampaignPage() {
           </div>
           <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
             <span className="text-[10px] font-mono text-[#35C98A] font-bold uppercase block">
-              ● REAL PROTOTYPE · PHONE &amp; DESK SYNC
+              CONNECTION DIAGRAM · OPTIONAL PHONE PAIRING
             </span>
             <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
               <Image
-                src="/images/kickstarter/ks-live-phone-sync.gif"
-                alt="Docking the totem silences distracting social and video feeds across your paired phone and desk"
-                width={680}
-                height={383}
-                unoptimized
+                src="/images/proof/desk-pairing.svg"
+                alt="Connection diagram: USB-C dock to desktop, with optional sync to a paired phone"
+                width={960}
+                height={540}
                 className="w-full h-auto block"
               />
             </div>
             <p className="text-xs text-[#A5AFBD]">
-              Docking the totem silences distracting social and video feeds across your paired phone and desk.
+              On supported platforms, a paired phone can apply its configured focus controls. Permissions and features vary by platform.
             </p>
           </div>
         </div>
@@ -386,13 +383,7 @@ export default function CampaignPage() {
             >
               <div className="space-y-5">
                 <div className="rounded-2xl overflow-hidden border border-[#303A48]/70 bg-black">
-                  <Image
-                    src={tier.image}
-                    alt={`${tier.price} ${tier.name}`}
-                    width={680}
-                    height={507}
-                    className="w-full h-auto block"
-                  />
+                  <div className="flex min-h-24 flex-col justify-end bg-[#181d25] px-5 py-4" aria-hidden="true"><p className="text-[10px] font-semibold uppercase tracking-widest text-[#A5AFBD]">Nexus Ring · Campaign tier</p><p className="mt-1 text-lg font-semibold">{tier.name}</p></div>
                 </div>
 
                 <div className="flex items-start justify-between gap-4">
@@ -497,8 +488,8 @@ export default function CampaignPage() {
           <div className="rounded-2xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
             <div className="rounded-xl overflow-hidden border border-[#303A48]/60 bg-black">
               <Image
-                src="/images/kickstarter/ks-dock-totem-clear-noise.gif"
-                alt="Dock the magnetic totem to clear digital noise"
+                src="/images/kickstarter/ks-live-modes-demo.gif"
+                alt="Working prototype and real Windows app recording showing mode changes"
                 width={680}
                 height={383}
                 unoptimized
@@ -513,10 +504,10 @@ export default function CampaignPage() {
           <div className="rounded-2xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
             <div className="rounded-xl overflow-hidden border border-[#303A48]/60 bg-black">
               <Image
-                src="/images/hero-nexus-ring-intent-control.jpg"
-                alt="Nexus Ring Intent Control — physical mode controller with magnetic totem"
-                width={1200}
-                height={896}
+                src="/images/proof/desk-angle-lit.webp"
+                alt="Photograph of the working Nexus Ring prototype, docked beside a keyboard"
+                width={1600}
+                height={900}
                 className="w-full h-auto block"
               />
             </div>
@@ -528,10 +519,10 @@ export default function CampaignPage() {
           <div className="rounded-2xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
             <div className="rounded-xl overflow-hidden border border-[#303A48]/60 bg-black">
               <Image
-                src="/images/hardware-custom-silicon.jpg"
-                alt="Custom hardware architecture engineered for tactile, low-latency desktop focus control"
-                width={1200}
-                height={896}
+                src="/images/proof/pcb-cad.webp"
+                alt="CAD view of the Nexus Ring PCB with headers, buzzer and USB-C connector"
+                width={1300}
+                height={975}
                 className="w-full h-auto block"
               />
             </div>
@@ -577,10 +568,10 @@ export default function CampaignPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
           <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
             <Image
-              src="/images/kickstarter/ks-unified-ecosystem.jpg"
-              alt="Unified desk ecosystem connecting desktop PC and mobile companion"
-              width={680}
-              height={383}
+              src="/images/proof/desk-pairing.svg"
+              alt="Connection diagram: USB-C dock to desktop, with optional sync to a paired phone"
+              width={960}
+              height={540}
               className="w-full h-auto block rounded-2xl"
             />
             <p className="text-xs text-[#A5AFBD]">
@@ -589,10 +580,10 @@ export default function CampaignPage() {
           </div>
           <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
             <Image
-              src="/images/kickstarter/ks-local-control.jpg"
-              alt="100% local privacy with zero subscriptions ever"
-              width={680}
-              height={383}
+              src="/images/proof/local-settings.svg"
+              alt="Diagram of mode settings, session tools, and optional software integrations"
+              width={960}
+              height={540}
               className="w-full h-auto block rounded-2xl"
             />
             <p className="text-xs text-[#A5AFBD]">
@@ -625,15 +616,14 @@ export default function CampaignPage() {
 
         <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 max-w-2xl mx-auto space-y-3">
           <Image
-            src="/images/kickstarter/ks-undock-privacy.gif"
-            alt="Lift the totem to undock cleanly and end your session"
-            width={680}
-            height={383}
-            unoptimized
+            src="/images/proof/top-down-dock.webp"
+            alt="Photograph of the Nexus Ring prototype with the totem removed and all four docking wells visible"
+            width={1600}
+            height={900}
             className="w-full h-auto block rounded-2xl"
           />
           <p className="text-xs text-[#A5AFBD] text-center">
-            100% local privacy with zero mandatory subscriptions — lift the totem to undock cleanly and end your session.
+            Working prototype with the totem removed, showing all four docking positions.
           </p>
         </div>
       </section>

@@ -8,10 +8,10 @@ export function PrimaryLink({ href, children }: { href: string; children: ReactN
   return <Link href={href} className={primaryClass}>{children}</Link>;
 }
 
-export function LifestylePhoto({ preload = false }: { preload?: boolean }) {
+export function PrototypePhoto({ preload = false, topDown = false }: { preload?: boolean; topDown?: boolean }) {
   return <figure className="overflow-hidden rounded-3xl border border-[#303A48] bg-[#11151C]">
-    <Image width={1440} height={960} preload={preload} sizes="(min-width: 1024px) 56vw, 95vw" className="h-auto w-full" src="/images/launch/nexus-day-night-desk.webp" alt="DAY silver with white bases and NIGHT matte black Nexus Rings on a desk, each with its magnetic totem docked" />
-    <figcaption className="flex flex-wrap justify-between gap-2 px-5 py-3 text-xs text-[#A5AFBD]"><span>DAY + NIGHT · 110 mm</span><span>Lifestyle visualization</span></figcaption>
+    <Image width={1600} height={900} preload={preload} sizes="(min-width: 1024px) 56vw, 95vw" className="h-auto w-full" src={topDown ? "/images/proof/unlit-totem-docked.webp" : "/images/proof/desk-angle-lit.webp"} alt={topDown ? "Top-down photograph of the unlit Nexus Ring prototype with the magnetic totem docked" : "Photograph of the working Nexus Ring prototype, docked beside a keyboard"} />
+    <figcaption className="flex flex-wrap justify-between gap-2 px-5 py-3 text-xs text-[#A5AFBD]"><span>Actual working prototype</span><Link href="/product#finishes" className="underline underline-offset-4">See DAY and NIGHT</Link></figcaption>
   </figure>;
 }
 

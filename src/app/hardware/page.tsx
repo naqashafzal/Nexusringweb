@@ -310,15 +310,15 @@ export default function HardwarePage() {
             <div className="mt-6 rounded-2xl border border-[#303A48] overflow-hidden bg-[#080A0E] p-2">
               <div className="relative w-full rounded-xl overflow-hidden bg-black">
                 <Image
-                  src="/images/hero-nexus-ring-intent-control.jpg"
-                  alt="Real Nexus Ring physical prototype on desk"
-                  width={4032}
-                  height={2268}
+                  src="/images/proof/desk-angle-lit.webp"
+                  alt="Photograph of the working Nexus Ring prototype, docked beside a keyboard"
+                  width={1600}
+                  height={900}
                   className="w-full h-auto block"
                 />
               </div>
               <div className="p-3 mt-1 bg-[#11151C] rounded-lg border border-[#303A48] flex justify-between text-[10px] font-mono text-[#A5AFBD]">
-                <span>BENCH PROTOTYPE REV 03</span>
+                <span>WORKING PROTOTYPE</span>
                 <span className="text-[#D83A50]">REAL HARDWARE ON DESK</span>
               </div>
             </div>
@@ -510,15 +510,15 @@ export default function HardwarePage() {
             <div className="mt-6 rounded-2xl border border-[#303A48] overflow-hidden bg-[#080A0E] p-2">
               <div className="relative w-full rounded-xl overflow-hidden bg-black">
                 <Image
-                  src="/images/hardware-custom-silicon.jpg"
-                  alt="Bespoke Architecture - Custom silicon engineered purely for human peace"
-                  width={1200}
-                  height={896}
+                  src="/images/proof/pcb-cad.webp"
+                  alt="CAD view of the Nexus Ring PCB with headers, buzzer and USB-C connector"
+                  width={1300}
+                  height={975}
                   className="w-full h-auto block"
                 />
               </div>
               <div className="p-3 mt-1 bg-[#11151C] rounded-lg border border-[#303A48] flex justify-between text-[10px] font-mono text-[#A5AFBD]">
-                <span>BESPOKE ARCHITECTURE</span>
+                <span>PCB ASSEMBLY · CAD VIEW</span>
                 <span className="text-[#35C98A]">RISC-V SILICON LOGIC</span>
               </div>
             </div>
@@ -597,10 +597,10 @@ export default function HardwarePage() {
             <div className="rounded-2xl border border-[#303A48] overflow-hidden bg-[#080A0E] p-2">
               <div className="relative w-full rounded-xl overflow-hidden bg-black">
                 <Image
-                  src="/images/kickstarter/ks-four-modes-rules.png"
-                  alt="Nexus Ring prototype red LED macro diffuse glow"
-                  width={4032}
-                  height={2268}
+                  src="/images/proof/glow-deep-mode-macro.webp"
+                  alt="Real working prototype with the middle light ring glowing red"
+                  width={1600}
+                  height={900}
                   className="w-full h-auto block"
                 />
               </div>
@@ -766,15 +766,15 @@ export default function HardwarePage() {
         <div className="mt-12 rounded-3xl border border-[#303A48] bg-[#11151C] p-3 sm:p-4 overflow-hidden shadow-2xl">
           <div className="relative w-full rounded-2xl overflow-hidden bg-black border border-[#303A48]/50">
             <Image
-              src="/images/kickstarter/ks-less-scroll-more-life.jpg"
-              alt="Nexus Ring — Less Scroll. More Life. Day Silver and Night Obsidian Black"
-              width={1024}
-              height={576}
+              src="/images/proof/unlit-totem-docked.webp"
+              alt="Top-down photograph of the unlit Nexus Ring prototype with the magnetic totem docked"
+              width={1600}
+              height={900}
               className="w-full h-auto block rounded-xl"
             />
           </div>
           <div className="p-4 mt-2 bg-[#080A0E] rounded-xl border border-[#303A48] flex flex-wrap items-center justify-between text-xs font-mono text-[#A5AFBD] gap-3">
-            <span className="text-white font-bold">DAY (SILVER) &amp; NIGHT (OBSIDIAN BLACK)</span>
+            <span className="text-white font-bold">WORKING PROTOTYPE · SEE PRODUCT FOR DAY AND NIGHT</span>
             <span className="text-[#35C98A]">BUILT &amp; TESTED · EST. DELIVERY JUL 2027</span>
           </div>
         </div>

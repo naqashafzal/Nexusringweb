@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     description:
       "You're not lazy — the system is designed to steal your focus. Drop the magnetic totem on your desk to lock in deep work with zero subscriptions. Early access waitlist open.",
     url: "https://www.nexusring.tech/campaign",
-    images: [{ url: "/images/kickstarter/ks-fight-for-freedom.jpg", width: 1024, height: 576, alt: "Nexus Ring — Fight for Your Freedom" }],
+    images: [{ url: "/images/proof/desk-angle-lit.webp", width: 1600, height: 900, alt: "Working Nexus Ring prototype on a desk" }],
   },
 };
 

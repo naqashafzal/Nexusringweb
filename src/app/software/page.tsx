@@ -201,10 +201,10 @@ export default function SoftwarePage() {
         <div className="mt-12 rounded-3xl border border-[#303A48] bg-[#11151C] p-3 sm:p-4 overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12 items-center gap-6">
           <div className="md:col-span-7 relative w-full rounded-2xl overflow-hidden bg-black border border-[#303A48]/50">
             <Image
-              src="/images/product-card-unhackable-shield.jpg"
-              alt="Nexus Ring Unhackable Shield - Physical friction that stops impulsive relapse"
-              width={1200}
-              height={896}
+              src="/images/proof/windows-modes.webp"
+              alt="Still from the prototype recording showing a physical dock and the Creative mode transition on Windows"
+              width={960}
+              height={540}
               className="w-full h-auto block rounded-xl"
             />
           </div>
@@ -238,19 +238,19 @@ export default function SoftwarePage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-3">
             <Image
-              src="/images/kickstarter/ks-unified-ecosystem.jpg"
-              alt="Unified desk ecosystem connecting desktop PC and mobile companion"
-              width={680}
-              height={383}
+              src="/images/proof/desk-pairing.svg"
+              alt="Connection diagram: USB-C dock to desktop, with optional sync to a paired phone"
+              width={960}
+              height={540}
               className="w-full h-auto block rounded-2xl"
             />
           </div>
           <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-3">
             <Image
-              src="/images/kickstarter/ks-local-control.jpg"
-              alt="100% Local Privacy — Zero Subscriptions Ever"
-              width={680}
-              height={383}
+              src="/images/proof/local-settings.svg"
+              alt="Diagram of mode settings, session tools, and optional software integrations"
+              width={960}
+              height={540}
               className="w-full h-auto block rounded-2xl"
             />
           </div>

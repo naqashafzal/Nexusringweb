@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { BrainCircuit, FileText } from "lucide-react";
 
@@ -27,6 +28,10 @@ export default function ResearchPage() {
         </motion.div>
       </section>
 
+      <figure className="relative mx-auto mb-16 max-w-3xl px-6">
+        <Image src="/images/proof/cue-flow.svg" alt="Design diagram: choose a mode, dock the totem, and apply your saved workspace settings" width={960} height={540} className="h-auto w-full rounded-2xl border border-[#303A48]" />
+        <figcaption className="mt-3 text-sm text-[#A5AFBD]">The proposed interaction, not a measured result from a study.</figcaption>
+      </figure>
       {/* 2. RESEARCH PRINCIPLES */}
       <section className="relative max-w-[1000px] mx-auto px-6 md:px-12 mb-28 space-y-8">
         {/* Context Switching */}

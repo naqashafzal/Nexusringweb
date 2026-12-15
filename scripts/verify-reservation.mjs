@@ -60,7 +60,7 @@ try {
   const reserve = await fetchPage("/reserve").then((res) => res.text());
   assert.match(reserve, /Preferred finish/);
   assert.match(reserve, /VIP reservation/);
-  assert.match(homeHtml, /nexus-day-night-desk/);
+  assert.match(homeHtml, /desk-angle-lit/);
   assert.match(homeHtml, /Reserve your spot/);
   assert.match(reserve, /DAY Silver/);
   assert.doesNotMatch(reserve, /buy\.stripe\.com/);
@@ -73,6 +73,28 @@ try {
   assert.match(await support.text(), /Compatibility/);
   for (const path of ["/research", "/focus", "/journal", "/compare", "/press", "/campaign", "/hardware", "/software", "/download", "/digital-distraction", "/about"]) {
     assert.equal((await fetchPage(path)).status, 200, "Detail route is unavailable: " + path);
+  }
+  for (const [route, expected] of [
+    ["/", ["desk-angle-lit.webp", "nexus-prototype-dock.mp4"]],
+    ["/reserve", ["unlit-totem-docked.webp"]],
+    ["/product", ["nexus-day-cad.webp", "nexus-night-cad.webp"]],
+    ["/hardware", ["pcb-cad.webp", "glow-deep-mode-macro.webp"]],
+    ["/software", ["windows-modes.webp", "desk-pairing.svg", "local-settings.svg"]],
+    ["/campaign", ["desk-angle-lit.webp", "pcb-cad.webp", "four-modes.svg"]],
+    ["/research", ["cue-flow.svg"]],
+    ["/press", ["day-ring-cad.webp", "night-ring-cad.webp", "day-totem-cad.webp", "night-totem-cad.webp"]],
+    ["/features", ["windows-modes.webp", "top-down-dock.webp"]],
+    ["/focus", ["top-down-dock.webp"]],
+    ["/digital-distraction", ["cue-flow.svg"]],
+  ]) {
+    const response = await fetchPage(route);
+    assert.equal(response.status, 200, route);
+    const html = await response.text();
+    for (const asset of expected) assert.ok(html.includes(asset), route + " missing " + asset);
+    assert.doesNotMatch(html, /nexus-day-night-desk\.webp/, "Superseded CGI hero found on " + route);
+  }
+  for (const filename of ["desk-angle-lit.webp", "pcb-cad.webp", "windows-modes.webp", "cue-flow.svg", "four-modes.svg", "day-totem-cad.webp"]) {
+    assert.equal((await fetchPage("/images/proof/" + filename)).status, 200);
   }
   const redirect = await fetchPage("/preorder", { redirect: "manual" });
   assert.equal(redirect.status, 308);
