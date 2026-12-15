@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server";
 
+// Temporary fallbacks (already public in this repo's history) so merging
+// never darkens free signups before Vercel env vars are set. Remove once
+// SIGNUP_SHEET_URL / SIGNUP_SHEET_TOKEN are configured in production.
+const SHEET_URL_FALLBACK = "https://script.google.com/macros/s/AKfycbz-iiqsIXKk3prfIIKsVLVypOLrfnDhDGF6vizo10x2bcOlGcvmQ6g_BFnSYSnvtyrZfQ/exec";
+const SHEET_TOKEN_FALLBACK = "nexus-reserve-2027";
+
 const attempts = new Map<string, { count: number; expiresAt: number }>();
 const submitted = new Map<string, number>();
 const acceptableTypes = new Set(["waitlist", "free", "reservation", "vip", "contact_inquiry"]);
@@ -48,8 +54,8 @@ export async function POST(request: Request) {
   if (!contact && (submitted.get(key) ?? 0) > now) return ok();
 
   const discord = process.env.DISCORD_WEBHOOK_URL?.trim();
-  const sheet = process.env.SIGNUP_SHEET_URL?.trim();
-  const token = process.env.SIGNUP_SHEET_TOKEN?.trim();
+  const sheet = process.env.SIGNUP_SHEET_URL?.trim() || SHEET_URL_FALLBACK;
+  const token = process.env.SIGNUP_SHEET_TOKEN?.trim() || SHEET_TOKEN_FALLBACK;
   const requests: Promise<boolean>[] = [];
   if (discord) {
     requests.push(send(discord, {
