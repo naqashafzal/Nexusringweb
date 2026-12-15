@@ -1,36 +1,37 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { DockingDemo, PrimaryLink } from "@/components/LaunchPages";
+import { DockingDemo, LifestylePhoto, PrimaryLink } from "@/components/LaunchPages";
 
-const description = "Nexus Ring is a physical switch for focus. Dock the magnetic totem to switch modes. Join the free early-access waitlist.";
+const description = "Nexus Ring is a 110 mm desk dock and physical switch for focus. Reserve your spot before the Kickstarter campaign opens.";
 
 export const metadata: Metadata = {
   title: { absolute: "Nexus Ring | A physical switch for focus" },
   description,
   alternates: { canonical: "/" },
-  openGraph: { title: "Nexus Ring | A physical switch for focus", description, url: "/", images: ["/images/kickstarter/ks-desk-prototype-hero.jpg"] },
-  twitter: { card: "summary_large_image", title: "Nexus Ring | A physical switch for focus", description, images: ["/images/kickstarter/ks-desk-prototype-hero.jpg"] },
+  openGraph: { title: "Nexus Ring | A physical switch for focus", description, url: "/", images: ["/images/launch/nexus-day-night-desk.webp"] },
+  twitter: { card: "summary_large_image", title: "Nexus Ring | A physical switch for focus", description, images: ["/images/launch/nexus-day-night-desk.webp"] },
 };
 
 export default function Home() {
   return (
     <main id="main" className="mx-auto w-full max-w-6xl px-5 pt-28 pb-16 sm:px-10 sm:pt-36">
-      <section className="grid items-center gap-8 pb-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:pb-24">
+      <section className="grid items-center gap-8 pb-9 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
         <div>
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[.20em] text-[#A5AFBD]">Nexus Ring / Early access</p>
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[.20em] text-[#A5AFBD]">Nexus Ring / Kickstarter early access</p>
           <h1 className="max-w-[13ch] text-5xl font-semibold leading-[.98] tracking-[-.055em] sm:text-6xl lg:text-7xl">A physical switch for focus.</h1>
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-[#A5AFBD]">Dock the magnetic totem to change modes. Lift it when you’re done.</p>
-          <div className="mt-7"><PrimaryLink href="/reserve">Join the free waitlist</PrimaryLink></div>
-          <p className="mt-3 text-sm text-[#A5AFBD]">No payment. Get notified when reservations open.</p>
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-[#A5AFBD]">Dock the magnetic totem to switch your workspace into Deep Work, Creative, Meeting, or Break.</p>
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3"><PrimaryLink href="/reserve#paid">Reserve your spot · $1</PrimaryLink><Link href="/reserve#reserve-form" className="text-sm underline underline-offset-4">Join the free list</Link></div>
+          <p className="mt-3 text-sm text-[#A5AFBD]">Refundable deposit for priority access. Not a Kickstarter pledge or purchase.</p>
         </div>
-        <figure className="overflow-hidden rounded-3xl border border-[#303A48] bg-[#11151C]">
-          <Image width={680} height={383} preload sizes="(min-width: 1024px) 54vw, 95vw" className="h-auto w-full" src="/images/kickstarter/ks-desk-prototype-hero.jpg" alt="Working Nexus Ring prototype with the magnetic totem docked and the center ring lit red" />
-          <figcaption className="flex flex-wrap justify-between gap-2 px-5 py-3 text-xs text-[#A5AFBD]"><span>Working prototype</span><Link href="/product#finishes" className="underline underline-offset-4">See DAY and NIGHT</Link></figcaption>
-        </figure>
+        <LifestylePhoto preload />
+      </section>
+      <section id="modes" aria-label="Nexus Ring at a glance" className="mb-10 grid scroll-mt-24 gap-y-5 rounded-2xl border border-[#303A48] bg-[#11151C] px-5 py-6 sm:grid-cols-3 sm:gap-5 sm:px-7">
+        <div><h2 className="text-sm font-semibold">One physical move</h2><p className="mt-1 text-sm text-[#A5AFBD]">Choose a dock, place the totem, and start your mode.</p></div>
+        <div><h2 className="text-sm font-semibold">110 mm desk dock</h2><p className="mt-1 text-sm text-[#A5AFBD]">Wired USB-C. DAY silver and white or NIGHT black.</p></div>
+        <div><h2 className="text-sm font-semibold">Four modes, your setup</h2><p className="mt-1 text-sm text-[#A5AFBD]">Configure work apps and supported distraction controls.</p></div>
       </section>
       <DockingDemo />
-      <div id="modes" className="pt-8 text-sm text-[#A5AFBD]"><Link href="/product#modes" className="underline underline-offset-4">Explore all four modes</Link><span id="rewards" /></div>
+      <div id="rewards" className="mt-8 flex flex-wrap gap-5 text-sm text-[#A5AFBD]"><Link href="/product" className="underline underline-offset-4">Explore finishes and specs</Link><Link href="/research" className="underline underline-offset-4">Read the design research</Link></div>
     </main>
   );
 }

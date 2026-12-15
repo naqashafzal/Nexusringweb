@@ -25,7 +25,7 @@ await new Promise((resolve) => portProbe.close(resolve));
 const site = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", String(port)], {
   windowsHide: true,
   env: {
-    ...process.env, NEXT_TELEMETRY_DISABLED: "1", NEXUS_VIP_RESERVATION_URL: "",
+    ...process.env, NEXT_TELEMETRY_DISABLED: "1", NEXUS_VIP_RESERVATION_URL: "", VERCEL_ENV: "preview",
     DISCORD_WEBHOOK_URL: `http://127.0.0.1:${sinkPort}`, SIGNUP_SHEET_URL: "", SIGNUP_SHEET_TOKEN: "",
   },
   stdio: ["ignore", "pipe", "pipe"],
@@ -59,6 +59,9 @@ try {
   }
   const reserve = await fetchPage("/reserve").then((res) => res.text());
   assert.match(reserve, /Preferred finish/);
+  assert.match(reserve, /VIP reservation/);
+  assert.match(homeHtml, /nexus-day-night-desk/);
+  assert.match(homeHtml, /Reserve your spot/);
   assert.match(reserve, /DAY Silver/);
   assert.doesNotMatch(reserve, /buy\.stripe\.com/);
   const product = await fetchPage("/product");

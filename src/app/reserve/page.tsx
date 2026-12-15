@@ -1,15 +1,39 @@
 import Link from "next/link";
 import EarlyAccessForm from "@/components/EarlyAccessForm";
+import { LifestylePhoto, PrimaryLink, primaryClass } from "@/components/LaunchPages";
+import { paidReservationUrl } from "@/lib/reservation-config";
+
+export const dynamic = "force-dynamic";
 
 export default function ReservePage() {
-  const url = process.env.NEXUS_VIP_RESERVATION_URL;
-  const vip = url && /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(url) ? url : null;
-  return <main id="main" className="mx-auto w-full max-w-2xl px-5 pt-28 pb-16 sm:px-10 sm:pt-36">
-    <p className="mb-4 text-xs font-semibold uppercase tracking-[.20em] text-[#A5AFBD]">Nexus Ring / Early access</p>
-    <h1 className="text-5xl font-semibold leading-none tracking-tight sm:text-6xl">Join the free waitlist.</h1>
-    <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#A5AFBD]">Get an email when reservations open. No payment or commitment today.</p>
-    <div id="reserve-form" className="mt-8 scroll-mt-24 rounded-3xl border border-[#303A48] bg-[#11151C] p-5 sm:p-8"><EarlyAccessForm /></div>
-    {vip && <p id="choose-path" className="mt-7 text-sm text-[#A5AFBD]">Prefer the paid option? <a className="underline underline-offset-4" href={vip}>View the $1 VIP option on Stripe</a>.</p>}
-    <p className="mt-7 text-sm text-[#A5AFBD]"><Link href="/product#finishes" className="underline underline-offset-4">Compare DAY and NIGHT</Link><span aria-hidden="true"> · </span><Link href="/support#faq" className="underline underline-offset-4">Waitlist FAQ</Link></p>
+  const checkout = paidReservationUrl(process.env);
+  return <main id="main" className="mx-auto w-full max-w-6xl px-5 pt-28 pb-16 sm:px-10 sm:pt-36">
+    <section className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+      <div>
+        <p className="mb-4 text-xs font-semibold uppercase tracking-[.20em] text-[#A5AFBD]">Nexus Ring / Kickstarter prelaunch</p>
+        <h1 className="max-w-[13ch] text-5xl font-semibold leading-none tracking-tight sm:text-6xl">Reserve your spot.</h1>
+        <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#A5AFBD]">Want to back Nexus Ring when the campaign opens? A refundable $1 deposit gives you priority access. The free list is open too.</p>
+        <div className="mt-6 flex flex-wrap items-center gap-4"><PrimaryLink href="#paid">See the $1 reservation</PrimaryLink><a href="#reserve-form" className="text-sm underline underline-offset-4">Reserve free</a></div>
+      </div>
+      <LifestylePhoto preload />
+    </section>
+    <section aria-label="Choose your reservation" className="mt-10 grid items-start gap-5 md:grid-cols-2">
+      <article id="paid" className="scroll-mt-28 rounded-3xl border border-[#D83A50]/65 bg-[#11151C] p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#EB5268]">Priority access</p>
+        <h2 className="mt-2 text-3xl font-semibold">VIP reservation · $1 USD</h2>
+        <p className="mt-3 leading-relaxed text-[#A5AFBD]">A one-time deposit for a priority place in the Founder Edition line. Fully refundable when you pledge at launch or any time on request.</p>
+        <p className="mt-3 text-sm text-[#A5AFBD]">This is not a product purchase or a Kickstarter pledge.</p>
+        <div className="mt-6">
+          {checkout ? <a href={checkout} className={primaryClass}>Reserve for $1 on Stripe</a> : <p role="status" className="text-sm text-[#A5AFBD]">Live payments aren’t enabled in this preview.</p>}
+        </div>
+      </article>
+      <article id="reserve-form" className="scroll-mt-28 rounded-3xl border border-[#303A48] bg-[#11151C] p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#A5AFBD]">No payment</p>
+        <h2 className="mt-2 text-3xl font-semibold">Free waitlist</h2>
+        <p className="mt-3 mb-5 text-sm leading-relaxed text-[#A5AFBD]">Get an email when reservations open. Tell us your preferred finish if you like.</p>
+        <EarlyAccessForm />
+      </article>
+    </section>
+    <p className="mt-7 text-sm text-[#A5AFBD]"><Link href="/product#finishes" className="underline underline-offset-4">Compare DAY and NIGHT</Link><span aria-hidden="true"> · </span><Link href="/support#faq" className="underline underline-offset-4">Reservation FAQ</Link></p>
   </main>;
 }
