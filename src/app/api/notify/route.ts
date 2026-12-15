@@ -1,264 +1,83 @@
 import { NextResponse } from "next/server";
 
-// Optional second signup sink: a web-app URL (e.g. Google Apps Script) that
-// appends each signup to the owner's spreadsheet. Set SIGNUP_SHEET_URL in the
-// environment to enable it, or fill in SHEET_URL_DEFAULT here. Sheet delivery
-// is best-effort only — it never fails a signup.
-export const SHEET_URL_DEFAULT = "https://script.google.com/macros/s/AKfycbz-iiqsIXKk3prfIIKsVLVypOLrfnDhDGF6vizo10x2bcOlGcvmQ6g_BFnSYSnvtyrZfQ/exec";
+const attempts = new Map<string, { count: number; expiresAt: number }>();
+const submitted = new Map<string, number>();
+const acceptableTypes = new Set(["waitlist", "free", "reservation", "vip", "contact_inquiry"]);
+const safe = (value: unknown, max: number) => typeof value === "string" ? value.trim().slice(0, max) : "";
+const ok = () => NextResponse.json({ success: true });
+const error = (message: string, status: number) => NextResponse.json({ error: message }, { status });
 
-// Simple in-memory rate-limiter & de-duplication cache
-// Limits requests to 5 per minute per IP, and prevents duplicate submissions for the same email within 5 minutes.
-const rateLimitMap = new Map<string, { count: number; expiresAt: number }>();
-const emailSubmissions = new Map<string, number>();
-
-function maskEmail(email: string): string {
-  const [local, domain] = email.split("@");
-  if (!domain) return "***";
-  const maskedLocal = local.length > 2 ? `${local[0]}***${local[local.length - 1]}` : "***";
-  return `${maskedLocal}@${domain}`;
+async function send(url: string, body: object) {
+  try {
+    const result = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(8_000),
+    });
+    return result.ok;
+  } catch {
+    return false;
+  }
 }
 
 export async function POST(request: Request) {
-  try {
-    // 1. IP rate limiting (best effort)
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown-ip";
-    const now = Date.now();
-    const clientLimit = rateLimitMap.get(ip);
+  const now = Date.now();
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const current = attempts.get(ip);
+  if (current && current.expiresAt > now) {
+    if (current.count >= 10) return error("Too many requests. Try again in a minute.", 429);
+    current.count++;
+  } else attempts.set(ip, { count: 1, expiresAt: now + 60_000 });
+  if (attempts.size > 2000) for (const [key, value] of attempts) if (value.expiresAt <= now) attempts.delete(key);
+  if (submitted.size > 2000) for (const [key, value] of submitted) if (value <= now) submitted.delete(key);
 
-    if (clientLimit && clientLimit.expiresAt > now) {
-      if (clientLimit.count >= 10) {
-        return NextResponse.json(
-          { error: "Too many requests. Please wait a moment before trying again." },
-          { status: 429 }
-        );
-      }
-      clientLimit.count += 1;
-    } else {
-      rateLimitMap.set(ip, { count: 1, expiresAt: now + 60_000 });
-    }
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== "object" || Array.isArray(body)) return error("Invalid signup.", 400);
+  const type = body.type ?? "waitlist";
+  if (typeof type !== "string" || !acceptableTypes.has(type)) return error("Invalid signup type.", 400);
+  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return error("Enter a valid email address.", 400);
 
-    // Clean up old rate limit entries periodically
-    if (rateLimitMap.size > 2000) {
-      for (const [key, val] of rateLimitMap.entries()) {
-        if (val.expiresAt <= now) rateLimitMap.delete(key);
-      }
-    }
+  const source = safe(body.source, 50) || "/";
+  const tier = safe(body.tier, 80) || "Early access";
+  const finish = safe(body.finish, 50);
+  const price = safe(body.price, 40);
+  const contact = type === "contact_inquiry";
+  const key = JSON.stringify([type, email, tier, finish]);
+  if (!contact && (submitted.get(key) ?? 0) > now) return ok();
 
-    // 2. Parse payload
-    const body = await request.json().catch(() => null);
-    if (!body || typeof body !== "object") {
-      return NextResponse.json({ error: "Invalid JSON payload" }, { status: 400 });
-    }
-
-    const {
-      type = "waitlist",
-      email,
-      name,
-      message,
-      tier,
-      finish,
-      price,
-      source = "unknown",
-    } = body;
-
-    // 3. Email validation
-    if (
-      typeof email !== "string" ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
-      email.length > 254
-    ) {
-      return NextResponse.json(
-        { error: "Please provide a valid email address." },
-        { status: 400 }
-      );
-    }
-
-    const normalizedEmail = email.trim().toLowerCase();
-
-    // Check duplicate submissions within 5 minutes
-    const lastSubmitted = emailSubmissions.get(normalizedEmail);
-    if (lastSubmitted && now - lastSubmitted < 300_000) {
-      return NextResponse.json({
-        success: true,
-        message: "You're already on the list! We'll keep you updated on progress.",
-      });
-    }
-
-    const discordWebhookUrl =
-      process.env.DISCORD_WEBHOOK_URL?.trim() ||
-      "https://discord.com/api/webhooks/1551006628692754432/R0wztwn016LbDfsEyquTvHiezX1z7Sh-dS8gnTlZodIGRywl6q7-H5EOQGInChgcsFD8";
-
-    // Prepare notification
-    const nowIso = new Date().toISOString();
-    let embed;
-
-    if (type === "contact_inquiry") {
-      embed = {
-        title: "📬 New Project Inquiry",
-        description: `Inquiry submitted via **${String(source).slice(0, 50)}**.`,
-        color: 0xff405a, // Nexus Brand Accent
-        fields: [
-          {
-            name: "👤 Sender",
-            value: typeof name === "string" ? name.slice(0, 100) : "Not provided",
-            inline: true,
-          },
-          {
-            name: "📧 Email",
-            value: `\`${normalizedEmail}\``,
-            inline: true,
-          },
-          {
-            name: "💬 Message",
-            value: typeof message === "string" ? message.slice(0, 1000) : "No message",
-            inline: false,
-          },
-          {
-            name: "🌐 Source",
-            value: `\`${String(source).slice(0, 50)}\``,
-            inline: false,
-          },
+  const discord = process.env.DISCORD_WEBHOOK_URL?.trim();
+  const sheet = process.env.SIGNUP_SHEET_URL?.trim();
+  const token = process.env.SIGNUP_SHEET_TOKEN?.trim();
+  const requests: Promise<boolean>[] = [];
+  if (discord) {
+    requests.push(send(discord, {
+      username: "Nexus Ring Bot",
+      allowed_mentions: { parse: [] },
+      embeds: [{
+        title: contact ? "New project inquiry" : "New Nexus Ring signup",
+        color: 0xd83a50,
+        fields: contact ? [
+          { name: "Sender", value: safe(body.name, 100) || "Not provided" },
+          { name: "Email", value: email },
+          { name: "Message", value: safe(body.message, 1000) || "Not provided" },
+          { name: "Source", value: source },
+        ] : [
+          { name: "Email", value: email },
+          { name: "Interest", value: [tier, finish, price].filter(Boolean).join(" / ") },
+          { name: "Path", value: type },
+          { name: "Source", value: source },
         ],
-        footer: { text: "Nexus Ring • Contact Engine" },
-        timestamp: nowIso,
-      };
-    } else {
-      // Waitlist / Early Access / Preorder Reservation
-      const tierInterest =
-        finish && price
-          ? `${tier || "Hardware Edition"} (${finish}) · ${price}`
-          : finish
-          ? `${tier || "Hardware Edition"} (${finish})`
-          : tier || "Priority Waitlist";
-
-      const isVip = type === "vip";
-      const pathLabel =
-        type === "vip"
-          ? "VIP — $1 deposit"
-          : type === "free"
-            ? "Free reservation"
-            : type === "reservation"
-              ? "Reservation"
-              : "Waitlist";
-
-      embed = {
-        title: isVip ? "⭐ VIP — New Reservation" : "✨ New Waitlist Signup",
-        description: isVip
-          ? "A visitor claimed a VIP place in the wave line."
-          : "A visitor joined the development updates list.",
-        color: 0xff405a, // Nexus Brand Accent (matches Discord screenshot)
-        fields: [
-          {
-            name: "📧 Email",
-            value: `\`${normalizedEmail}\``,
-            inline: true,
-          },
-          {
-            name: "🏷️ Tier / Interest",
-            value: String(tierInterest).slice(0, 100),
-            inline: true,
-          },
-          {
-            name: "🎟️ Path",
-            value: pathLabel,
-            inline: true,
-          },
-          {
-            name: "🌐 Source",
-            value: `\`${String(source).slice(0, 50)}\``,
-            inline: false,
-          },
-        ],
-        footer: { text: "Nexus Ring • Development Waitlist" },
-        timestamp: nowIso,
-      };
-    }
-
-    if (discordWebhookUrl) {
-      const discordPayload = {
-        username: "Nexus Ring Bot",
-        avatar_url: "https://www.nexusring.tech/icon.svg",
-        embeds: [embed],
-      };
-
-      const res = await fetch(discordWebhookUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(discordPayload),
-      });
-
-      if (!res.ok) {
-        console.error(`[Webhook delivery failed] Status: ${res.status}`);
-        return NextResponse.json(
-          { error: "Could not save your registration. Please try again shortly." },
-          { status: 502 }
-        );
-      }
-    } else {
-      // In development mode when no webhook is set
-      console.log(`[DEV] Registration recorded for: ${maskEmail(normalizedEmail)} (${type})`);
-    }
-
-    // Record submission to prevent spam duplicates
-    emailSubmissions.set(normalizedEmail, now);
-    if (emailSubmissions.size > 2000) {
-      for (const [key, val] of emailSubmissions.entries()) {
-        if (now - val > 300_000) emailSubmissions.delete(key);
-      }
-    }
-
-    // Backup to local file if environment allows
-    try {
-      const fs = await import("fs/promises");
-      const path = await import("path");
-      const dataDir = path.join(process.cwd(), "data");
-      await fs.mkdir(dataDir, { recursive: true });
-      const record = JSON.stringify({
-        email: normalizedEmail,
-        type,
-        tier: tier || "Waitlist",
-        finish: finish || null,
-        price: price || null,
-        source: source || "/",
-        date: nowIso,
-      }) + "\n";
-      await fs.appendFile(path.join(dataDir, "waitlist_signups.jsonl"), record, "utf8");
-    } catch {
-      // Ignore filesystem errors in serverless/readonly environments
-    }
-
-    // Second sink: append the signup to the owner's spreadsheet, if configured.
-    // Fire-and-forget — a sheet failure must never fail the signup.
-    const sheetUrl = process.env.SIGNUP_SHEET_URL?.trim() || SHEET_URL_DEFAULT;
-    if (sheetUrl && type !== "contact_inquiry") {
-      try {
-        await fetch(sheetUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            token: "nexus-reserve-2027",
-            email: normalizedEmail,
-            type,
-            tier: tier || null,
-            finish: finish || null,
-            price: price || null,
-            source: source || "/",
-          }),
-        });
-      } catch {
-        // Ignore sheet delivery errors
-      }
-    }
-
-    return NextResponse.json({
-      success: true,
-      message: "You're on the list! We'll keep you updated with genuine development progress.",
-    });
-  } catch (err) {
-    console.error("[Notify API Error]:", err instanceof Error ? err.message : "Unknown error");
-    return NextResponse.json(
-      { error: "An unexpected error occurred. Please try again later." },
-      { status: 500 }
-    );
+        timestamp: new Date(now).toISOString(),
+      }],
+    }));
   }
+  if (!contact && sheet && token) {
+    requests.push(send(sheet, { token, email, type, tier, finish: finish || null, price: price || null, source }));
+  }
+  if (!requests.length) return error("Registrations are temporarily unavailable.", 503);
+  if (!(await Promise.all(requests)).some(Boolean)) return error("Could not save your registration. Please try again shortly.", 502);
+  if (!contact) submitted.set(key, now + 300_000);
+  return ok();
 }

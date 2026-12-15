@@ -3,17 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, ArrowUpRight, Download, Sun, Moon } from "lucide-react";
+import { Menu, X, ArrowUpRight, Sun, Moon } from "lucide-react";
 
 const links = [
-  { href: "/#modes", label: "Product" },
-  { href: "/reserve", label: "Reserve" },
-  { href: "/campaign", label: "Roadmap" },
-  { href: "/hardware", label: "Hardware" },
-  { href: "/software", label: "Software" },
-  { href: "/download", label: "Download" },
-  { href: "/digital-distraction", label: "Our Mission" },
-  { href: "/journal", label: "Journal" },
+  { href: "/product", label: "Product" },
+  { href: "/support", label: "Support" },
 ];
 
 export default function Navbar() {
@@ -70,14 +64,9 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className={`transition-colors py-1 ${link.href === "/download"
-                  ? "text-[#F5F6F8] font-semibold hover:text-[#EB5268] flex items-center gap-1.5"
-                  : "hover:text-[#F5F6F8]"
-                }`}
+              className="py-1 hover:underline focus-visible:underline"
             >
-              {link.href === "/download" && (
-                <Download size={13} className="text-[#D83A50]" />
-              )}
+
               {link.label}
             </Link>
           ))}
@@ -141,9 +130,7 @@ export default function Navbar() {
               className="hover:text-[#F5F6F8] transition-colors py-2 border-b border-[#303A48]/40 flex items-center justify-between"
             >
               <span>{link.label}</span>
-              {link.href === "/download" && (
-                <Download size={14} className="text-[#D83A50]" />
-              )}
+
             </Link>
           ))}
         </nav>
