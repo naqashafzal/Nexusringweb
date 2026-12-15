@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     locale: "en_US",
     type: "website",
-    images: [{ url: "/images/proof/desk-angle-lit.webp", width: 1600, height: 900, alt: "Working Nexus Ring prototype on a desk" }],
+    images: [{ url: "/images/launch/nexus-night-desk-render.webp", width: 1536, height: 1024, alt: "NIGHT Nexus Ring design render" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
       "It's not just a device. It's a system built to fight for your freedom. Zero subscriptions. Live on Kickstarter.",
     creator: "@Nexusringtech",
     site: "@Nexusringtech",
-    images: ["/images/proof/desk-angle-lit.webp"],
+    images: ["/images/launch/nexus-night-desk-render.webp"],
   },
   robots: {
     index: true,

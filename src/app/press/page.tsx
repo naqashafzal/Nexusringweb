@@ -39,6 +39,8 @@ const LIVE_DEMO_GIFS = [
 ];
 
 const PRODUCT_MEDIA = [
+  { title: "DAY silver and white (CAD-based design render)", file: "/images/launch/nexus-day-desk-render.webp", filename: "nexus-day-desk-render.webp", width: 1536, height: 1024 },
+  { title: "NIGHT matte black (CAD-based design render)", file: "/images/launch/nexus-night-desk-render.webp", filename: "nexus-night-desk-render.webp", width: 1536, height: 1024 },
   {
     "file": "/images/proof/desk-angle-lit.webp",
     "title": "Photograph of the working Nexus Ring prototype, docked beside a keyboard",

@@ -47,7 +47,7 @@ try {
   assert.equal(home?.status, 200, serverLogs);
   const homeHtml = await home.text();
   assert.match(homeHtml, /A physical switch for focus\./);
-  assert.match(homeHtml, /nexus-prototype-dock\.mp4/);
+  assert.match(homeHtml, /nexus-night-desk-render/);
   assert.doesNotMatch(homeHtml, /Prelaunch opens in|Claim VIP/);
   const header = homeHtml.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? "";
   const footer = homeHtml.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? "";
@@ -60,7 +60,7 @@ try {
   const reserve = await fetchPage("/reserve").then((res) => res.text());
   assert.match(reserve, /Preferred finish/);
   assert.match(reserve, /VIP reservation/);
-  assert.match(homeHtml, /desk-angle-lit/);
+  assert.match(homeHtml, /nexus-night-desk-render/);
   assert.match(homeHtml, /Reserve your spot/);
   assert.match(reserve, /DAY Silver/);
   assert.doesNotMatch(reserve, /buy\.stripe\.com/);
@@ -75,12 +75,12 @@ try {
     assert.equal((await fetchPage(path)).status, 200, "Detail route is unavailable: " + path);
   }
   for (const [route, expected] of [
-    ["/", ["desk-angle-lit.webp", "nexus-prototype-dock.mp4"]],
-    ["/reserve", ["unlit-totem-docked.webp"]],
-    ["/product", ["nexus-day-cad.webp", "nexus-night-cad.webp"]],
-    ["/hardware", ["pcb-cad.webp", "glow-deep-mode-macro.webp"]],
+    ["/", ["nexus-night-desk-render.webp", "nexus-day-desk-render.webp"]],
+    ["/reserve", ["nexus-day-desk-render.webp"]],
+    ["/product", ["nexus-day-cad.webp", "nexus-night-cad.webp", "nexus-day-desk-render.webp", "nexus-night-desk-render.webp"]],
+    ["/hardware", ["pcb-cad.webp", "glow-deep-mode-macro.webp", "nexus-prototype-dock.mp4"]],
     ["/software", ["windows-modes.webp", "desk-pairing.svg", "local-settings.svg"]],
-    ["/campaign", ["desk-angle-lit.webp", "pcb-cad.webp", "four-modes.svg"]],
+    ["/campaign", ["nexus-night-desk-render.webp", "pcb-cad.webp", "four-modes.svg"]],
     ["/research", ["cue-flow.svg"]],
     ["/press", ["day-ring-cad.webp", "night-ring-cad.webp", "day-totem-cad.webp", "night-totem-cad.webp"]],
     ["/features", ["windows-modes.webp", "top-down-dock.webp"]],
@@ -92,6 +92,7 @@ try {
     const html = await response.text();
     for (const asset of expected) assert.ok(html.includes(asset), route + " missing " + asset);
     assert.doesNotMatch(html, /nexus-day-night-desk\.webp/, "Superseded CGI hero found on " + route);
+    if (["/", "/reserve", "/product", "/campaign"].includes(route)) assert.doesNotMatch(html, /desk-angle-lit\.webp|unlit-totem-docked\.webp|nexus-prototype-dock\.mp4|ks-live-[^"]+\.gif/, "Prototype media still on " + route);
   }
   for (const filename of ["desk-angle-lit.webp", "pcb-cad.webp", "windows-modes.webp", "cue-flow.svg", "four-modes.svg", "day-totem-cad.webp"]) {
     assert.equal((await fetchPage("/images/proof/" + filename)).status, 200);

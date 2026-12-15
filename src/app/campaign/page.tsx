@@ -92,10 +92,10 @@ export default function CampaignPage() {
         <div className="mt-12 rounded-3xl border border-[#303A48] bg-[#11151C] p-3 sm:p-4 shadow-2xl">
           <div className="relative w-full rounded-2xl overflow-hidden bg-black border border-[#303A48]/60">
             <Image
-              src="/images/proof/desk-angle-lit.webp"
-              alt="Photograph of the working Nexus Ring prototype, docked beside a keyboard"
-              width={1600}
-              height={900}
+              src="/images/launch/nexus-night-desk-render.webp"
+              alt="${productAlt}, NIGHT matte black"
+              width={1536}
+              height={1024}
               priority
               className="w-full h-auto block rounded-xl"
             />
@@ -128,10 +128,10 @@ export default function CampaignPage() {
           <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
             <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
               <Image
-                src="/images/proof/unlit-totem-docked.webp"
-                alt="Top-down photograph of the unlit Nexus Ring prototype with the magnetic totem docked"
-                width={1600}
-                height={900}
+                src="/images/launch/nexus-day-desk-render.webp"
+                alt="${productAlt}, DAY silver and white"
+                width={1536}
+                height={1024}
                 className="w-full h-auto block"
               />
             </div>
@@ -185,17 +185,11 @@ export default function CampaignPage() {
           <div className="lg:col-span-7 space-y-4">
             <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 shadow-2xl space-y-3">
               <div className="flex items-center justify-between text-[11px] font-mono text-[#A5AFBD]">
-                <span className="text-[#35C98A] font-bold">● REAL PROTOTYPE FOOTAGE</span>
+                <span className="text-[#35C98A] font-bold">PROTOTYPE DEMO · ON THE HARDWARE PAGE</span>
                 <span>DOCK TO CLEAR DIGITAL NOISE</span>
               </div>
               <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
-                <Image
-                  src="/images/kickstarter/ks-live-modes-demo.gif"
-                  alt="Working prototype and real Windows app recording showing mode changes"
-                  width={680}
-                  height={383}
-                  className="w-full h-auto block"
-                />
+                <Link href="/hardware#prototype-demo" className="block rounded-xl bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">Watch the working prototype on Hardware</Link>
               </div>
               <p className="text-xs text-[#A5AFBD]">
                 Dock the magnetic totem to clear digital noise and start your configured focus session.
@@ -242,16 +236,10 @@ export default function CampaignPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
               <span className="text-[10px] font-mono text-[#35C98A] font-bold uppercase block">
-                ● REAL PROTOTYPE + REAL WINDOWS APP RECORDING
+                PROTOTYPE DEMO · ON THE HARDWARE PAGE
               </span>
               <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
-                <Image
-                  src="/images/kickstarter/ks-live-modes-demo.gif"
-                  alt="Switching live between Deep Work, Creative, Meeting, and Break modes"
-                  width={680}
-                  height={383}
-                  className="w-full h-auto block"
-                />
+                <Link href="/hardware#prototype-demo" className="block rounded-xl bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">Watch the working prototype on Hardware</Link>
               </div>
               <p className="text-xs text-[#A5AFBD]">
                 Switching live between Deep Work, Creative, Meeting, and Break modes.
@@ -260,17 +248,10 @@ export default function CampaignPage() {
 
             <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
               <span className="text-[10px] font-mono text-[#35C98A] font-bold uppercase block">
-                ● REAL WINDOWS APP RECORDING
+                APP RECORDING · IN PRESS
               </span>
               <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
-                <Image
-                  src="/images/kickstarter/ks-live-deep-work-app.gif"
-                  alt="Docking into Deep Work blocks distracting websites, launches work tools, and starts a Nexus Flow sprint"
-                  width={680}
-                  height={383}
-                  unoptimized
-                  className="w-full h-auto block"
-                />
+                <Link href="/press" className="block rounded-xl bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">See the real app recording in Press</Link>
               </div>
               <p className="text-xs text-[#A5AFBD]">
                 Docking into Deep Work blocks distracting websites, launches your work tools, and starts a Nexus Flow sprint.
@@ -323,17 +304,10 @@ export default function CampaignPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3 order-2 lg:order-1">
             <span className="text-[10px] font-mono text-[#35C98A] font-bold uppercase block">
-              ● REAL APP RECORDING · NEXUS SHIELD &amp; NEXUS FLOW
+              APP RECORDING · IN PRESS
             </span>
             <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
-              <Image
-                src="/images/kickstarter/ks-live-cad-workflow.gif"
-                alt="Real App Recording — Nexus Shield and Nexus Flow paired with a 3D CAD workflow"
-                width={680}
-                height={383}
-                unoptimized
-                className="w-full h-auto block"
-              />
+              <Link href="/press" className="block rounded-xl bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">See the real app recording in Press</Link>
             </div>
             <p className="text-xs text-[#A5AFBD]">
               Nexus Shield and Nexus Flow paired with a real 3D CAD workflow.
@@ -487,14 +461,7 @@ export default function CampaignPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="rounded-2xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
             <div className="rounded-xl overflow-hidden border border-[#303A48]/60 bg-black">
-              <Image
-                src="/images/kickstarter/ks-live-modes-demo.gif"
-                alt="Working prototype and real Windows app recording showing mode changes"
-                width={680}
-                height={383}
-                unoptimized
-                className="w-full h-auto block"
-              />
+              <Link href="/hardware#prototype-demo" className="block rounded-xl bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">Watch the working prototype on Hardware</Link>
             </div>
             <p className="text-xs text-[#A5AFBD]">
               Dock the magnetic totem to clear digital noise and start your configured focus session.
@@ -504,10 +471,10 @@ export default function CampaignPage() {
           <div className="rounded-2xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
             <div className="rounded-xl overflow-hidden border border-[#303A48]/60 bg-black">
               <Image
-                src="/images/proof/desk-angle-lit.webp"
-                alt="Photograph of the working Nexus Ring prototype, docked beside a keyboard"
-                width={1600}
-                height={900}
+                src="/images/launch/nexus-night-desk-render.webp"
+                alt="${productAlt}, NIGHT matte black"
+                width={1536}
+                height={1024}
                 className="w-full h-auto block"
               />
             </div>
@@ -615,15 +582,9 @@ export default function CampaignPage() {
         </div>
 
         <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 max-w-2xl mx-auto space-y-3">
-          <Image
-            src="/images/proof/top-down-dock.webp"
-            alt="Photograph of the Nexus Ring prototype with the totem removed and all four docking wells visible"
-            width={1600}
-            height={900}
-            className="w-full h-auto block rounded-2xl"
-          />
+          <Link href="/hardware#prototype-demo" className="block rounded-xl bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">See the working prototype on Hardware</Link>
           <p className="text-xs text-[#A5AFBD] text-center">
-            Working prototype with the totem removed, showing all four docking positions.
+            Prototype footage and reference photographs are collected on the Hardware and Press pages.
           </p>
         </div>
       </section>

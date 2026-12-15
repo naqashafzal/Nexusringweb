@@ -11,6 +11,7 @@ import {
   Cpu,
   ArrowUpRight,
 } from "lucide-react";
+import { DockingDemo } from "@/components/LaunchPages";
 import { KICKSTARTER_URL } from "@/lib/kickstarter-data";
 
 const ExplodedRingCanvas = dynamic(() => import("@/components/ExplodedRingCanvas"), {
@@ -780,6 +781,7 @@ export default function HardwarePage() {
         </div>
       </section>
 
+      <div className="relative mx-auto mb-20 max-w-[1100px] px-6 md:px-12"><DockingDemo /></div>
       {/* ════════════════ SECTION 8: BOTTOM CTA ════════════════ */}
       <section className="relative max-w-[1000px] mx-auto px-6 md:px-12 text-center bg-[#11151C] border border-[#303A48] p-12 md:p-20 rounded-3xl">
         <div className="flex justify-center mb-6">
