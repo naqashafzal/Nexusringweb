@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FinishPhoto, PrimaryLink } from "@/components/LaunchPages";
+import { FinishPhoto, primaryClass } from "@/components/LaunchPages";
+import ExplodedView from "@/components/ExplodedView";
+import VenomLink from "@/components/VenomLink";
 
 const description = "Nexus Ring is a 110 mm desk dock and physical switch for focus. Reserve your spot before the Kickstarter campaign opens.";
 
@@ -20,7 +22,7 @@ export default function Home() {
           <p className="mb-5 text-xs font-semibold uppercase tracking-[.20em] text-[#A5AFBD]">Nexus Ring / Kickstarter early access</p>
           <h1 className="max-w-[13ch] text-5xl font-semibold leading-[.98] tracking-[-.055em] sm:text-6xl lg:text-7xl">A physical switch for focus.</h1>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-[#A5AFBD]">Dock the magnetic totem to switch your workspace into Deep Work, Creative, Meeting, or Break.</p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3"><PrimaryLink href="/reserve#paid">Reserve your spot · $1</PrimaryLink><Link href="/reserve#reserve-form" className="text-sm underline underline-offset-4">Join the free list</Link></div>
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3"><VenomLink href="/reserve#paid" event="reserve_cta_click" source="/" className={primaryClass}>Reserve your spot · $1</VenomLink><Link href="/reserve#reserve-form" className="text-sm underline underline-offset-4">Join the free list</Link></div>
           <p className="mt-3 text-sm text-[#A5AFBD]">See how the refundable $1 launch-day VIP reservation works. Not a Kickstarter pledge or purchase.</p>
         </div>
         <FinishPhoto preload />
@@ -30,6 +32,7 @@ export default function Home() {
         <div><h2 className="text-sm font-semibold">110 mm desk dock</h2><p className="mt-1 text-sm text-[#A5AFBD]">Wired USB-C. DAY silver and white or NIGHT black.</p></div>
         <div><h2 className="text-sm font-semibold">Four modes, your setup</h2><p className="mt-1 text-sm text-[#A5AFBD]">Configure work apps and supported distraction controls.</p></div>
       </section>
+      <ExplodedView />
       <section id="how-it-works" aria-labelledby="choose-dock" className="grid items-center gap-7 border-t border-[#303A48] pt-9 md:grid-cols-2 md:gap-10">
         <div>
           <h2 id="choose-dock" className="text-3xl font-semibold tracking-tight sm:text-4xl">Choose. Dock. Begin.</h2>
