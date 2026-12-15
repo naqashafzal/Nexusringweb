@@ -49,6 +49,14 @@ try {
   assert.match(homeHtml, /A physical switch for focus\./);
   assert.match(homeHtml, /nexus-prototype-dock\.mp4/);
   assert.doesNotMatch(homeHtml, /Prelaunch opens in|Claim VIP/);
+  const header = homeHtml.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? "";
+  const footer = homeHtml.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? "";
+  for (const path of ["/product", "/reserve", "/campaign", "/hardware", "/software", "/download", "/digital-distraction", "/journal"]) {
+    assert.ok(header.includes('href="' + path + '"'), "Missing original header link: " + path);
+  }
+  for (const path of ["/#how-it-works", "/product#modes", "/hardware", "/software", "/download", "/reserve", "/campaign", "/campaign#tiers", "/press", "/research", "/digital-distraction", "/focus", "/journal", "/about", "/compare"]) {
+    assert.ok(footer.includes('href="' + path + '"'), "Missing original footer link: " + path);
+  }
   const reserve = await fetchPage("/reserve").then((res) => res.text());
   assert.match(reserve, /Preferred finish/);
   assert.match(reserve, /DAY Silver/);
@@ -60,6 +68,9 @@ try {
   const support = await fetchPage("/support");
   assert.equal(support.status, 200);
   assert.match(await support.text(), /Compatibility/);
+  for (const path of ["/research", "/focus", "/journal", "/compare", "/press", "/campaign", "/hardware", "/software", "/download", "/digital-distraction", "/about"]) {
+    assert.equal((await fetchPage(path)).status, 200, "Detail route is unavailable: " + path);
+  }
   const redirect = await fetchPage("/preorder", { redirect: "manual" });
   assert.equal(redirect.status, 308);
   assert.equal(redirect.headers.get("location"), "/reserve");
