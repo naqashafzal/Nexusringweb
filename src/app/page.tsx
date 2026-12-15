@@ -21,7 +21,7 @@ export default function Home() {
           <h1 className="max-w-[13ch] text-5xl font-semibold leading-[.98] tracking-[-.055em] sm:text-6xl lg:text-7xl">A physical switch for focus.</h1>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-[#A5AFBD]">Dock the magnetic totem to switch your workspace into Deep Work, Creative, Meeting, or Break.</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3"><PrimaryLink href="/reserve#paid">Reserve your spot · $1</PrimaryLink><Link href="/reserve#reserve-form" className="text-sm underline underline-offset-4">Join the free list</Link></div>
-          <p className="mt-3 text-sm text-[#A5AFBD]">Refundable deposit for priority access. Not a Kickstarter pledge or purchase.</p>
+          <p className="mt-3 text-sm text-[#A5AFBD]">See how the refundable $1 launch-day VIP reservation works. Not a Kickstarter pledge or purchase.</p>
         </div>
         <FinishPhoto preload />
       </section>

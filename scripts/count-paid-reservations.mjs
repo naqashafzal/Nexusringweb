@@ -1,6 +1,18 @@
 import { pathToFileURL } from "node:url";
 
-export function summarizePaidReservations(sessions, paymentLink) {
+export function reservationWindow(start, end) {
+  const parse = (value) => {
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value ?? "")) throw new Error("Use UTC timestamps such as 2027-01-01T00:00:00Z.");
+    const date = new Date(value);
+    if (!Number.isFinite(date.getTime()) || date.toISOString() !== value.replace("Z", ".000Z")) throw new Error("Invalid UTC cohort timestamp.");
+    return date.getTime() / 1000;
+  };
+  const from = parse(start), until = parse(end);
+  if (from >= until) throw new Error("The cohort end must be after its start.");
+  return { from, until };
+}
+
+export function summarizePaidReservations(sessions, paymentLink, { from, until }) {
   const buyers = new Set();
   let paidReservations = 0;
   let missingIdentity = 0;
@@ -8,6 +20,7 @@ export function summarizePaidReservations(sessions, paymentLink) {
   const seen = new Set();
   for (const s of sessions) {
     if (s.payment_link !== paymentLink || !s.livemode || s.status !== "complete" || s.payment_status !== "paid" || seen.has(s.id)) continue;
+    if (!Number.isInteger(s.created) || s.created < from || s.created >= until) continue;
     seen.add(s.id);
     const intent = s.payment_intent;
     const charge = typeof intent === "object" ? intent?.latest_charge : null;
@@ -31,6 +44,9 @@ async function main() {
   if (!key?.startsWith("rk_live_") || !/^plink_[A-Za-z0-9]+$/.test(link ?? "")) {
     throw new Error("Set a live read-only Stripe restricted key and the Nexus VIP plink_ ID locally.");
   }
+  const start = process.env.STRIPE_RESERVATION_COHORT_START;
+  const end = process.env.STRIPE_RESERVATION_COHORT_END;
+  const window = reservationWindow(start, end);
   let cursor;
   const sessions = [];
   do {
@@ -38,6 +54,8 @@ async function main() {
     url.searchParams.set("payment_link", link);
     url.searchParams.set("status", "complete");
     url.searchParams.set("limit", "100");
+    url.searchParams.set("created[gte]", String(window.from));
+    url.searchParams.set("created[lt]", String(window.until));
     url.searchParams.append("expand[]", "data.payment_intent.latest_charge");
     if (cursor) url.searchParams.set("starting_after", cursor);
     const res = await fetch(url, {
@@ -52,7 +70,7 @@ async function main() {
     sessions.push(...page.data);
     cursor = page.has_more ? page.data.at(-1).id : null;
   } while (cursor);
-  console.log(JSON.stringify(summarizePaidReservations(sessions, link), null, 2));
+  console.log(JSON.stringify({ start, end, ...summarizePaidReservations(sessions, link, window) }, null, 2));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
