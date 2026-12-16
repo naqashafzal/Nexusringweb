@@ -17,7 +17,7 @@ const faqs = [
   ["Is reserving really free?", "Yes. Email only — no card, no charge, nothing owed. You pay on Kickstarter at launch, only if you choose to back."],
   ["What is Nexus Ring, exactly?", "A metal USB-C desk dock with a magnetic totem — not a wearable, not a health tracker. Dock the totem in a mode well and your PC (Windows, macOS, Linux) and phone (Android and iOS) switch together."],
   ["When does it launch?", "Kickstarter prelaunch opens 1 January 2027. Reserving puts your launch email ahead of the public announcement."],
-  ["What does the $1 VIP upgrade do?", "It’s optional, after your free reservation. Only 10 Founder rewards are set aside at $89; VIPs get the private launch-day link to that reward. The $1 is refundable on request. It doesn’t guarantee a unit — Kickstarter still decides."],
+  ["What does the $1 VIP upgrade do?", "It’s optional, after your free reservation. Only 10 VIPs get Founder at $89, with a private launch-day link. Free reservations are for the $109 public Founder price and do not lock $89. The $1 is refundable on request."],
   ["Subscriptions?", "Zero. It runs locally. Buy the dock, own the ritual."],
 ];
 
@@ -47,7 +47,7 @@ export default function ReservePage() {
               Dock the magnetic totem. Deep Work, Creative, Meeting, or Break. Shorts and feeds disappear; the tutorial you actually need stays.
             </p>
             <ul className="mt-7 grid max-w-xl gap-2.5 text-sm font-medium text-[#E6EAF0] sm:grid-cols-2">
-              {["Free to reserve — no card", "Founder Edition $89 (first 100)", "PC + phone, together", "100% local · zero subscriptions"].map((t) => (
+              {["Free to reserve — no card", "Founder $109 · $89 VIP-only (10)", "PC + phone, together", "100% local · zero subscriptions"].map((t) => (
                 <li key={t} className="flex items-center gap-2.5"><span aria-hidden className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-xs text-emerald-300">✓</span>{t}</li>
               ))}
             </ul>
@@ -63,7 +63,7 @@ export default function ReservePage() {
           <div id="reserve-form" className="scroll-mt-28 rounded-[2rem] border border-white/12 bg-[#11151C]/95 p-6 shadow-[0_40px_120px_rgba(0,0,0,.65)] backdrop-blur sm:p-8">
             <p className="text-xs font-bold uppercase tracking-[.2em] text-emerald-300">Reserve free · 30 seconds</p>
             <h2 className="mt-2.5 text-3xl font-semibold tracking-tight">Claim your launch spot.</h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#A5AFBD]">First 100 Founder Editions are $89 — then $109, then $199. Reserving costs nothing and puts you first in line.</p>
+            <p className="mt-2.5 text-sm leading-relaxed text-[#A5AFBD]">Free reservation = launch access at Founder $109 (next 100, then $199). Only 10 VIPs who add the optional $1 get $89. No card to reserve.</p>
             <div className="mt-6"><ReservationFunnel checkout={checkout} /></div>
           </div>
         </div>
@@ -128,7 +128,7 @@ export default function ReservePage() {
 
       {/* MOBILE STICKY CTA */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#080A0E]/92 p-3 backdrop-blur lg:hidden">
-        <a href="#reserve-form" className="flex min-h-13 items-center justify-center rounded-full bg-[#b4233d] px-6 py-3.5 font-bold text-white">Reserve free — Founder $89 →</a>
+        <a href="#reserve-form" className="flex min-h-13 items-center justify-center rounded-full bg-[#b4233d] px-6 py-3.5 font-bold text-white">Reserve free — Founder $109 →</a>
       </div>
       <div aria-hidden className="h-20 lg:hidden" />
     </main>
