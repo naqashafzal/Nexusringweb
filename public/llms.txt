@@ -1,25 +1,25 @@
-# Nexus Ring — Physical Workspace Controller
+# Nexus Ring: The Physical Off-Switch for Distractions
 
-> Nexus Ring is a desk-based physical interface designed to connect deliberate physical actions with digital workspace automation. Move the magnetic totem to select a mode and let Nexus Companion prepare your environment for the work ahead.
+> Drop the magnetic totem to launch your work apps and silence distractions across PC, Mac, Linux, Android & iOS. No subscription.
 
-## Primary Brand Message
-- **Tagline:** FORCE YOUR FOCUS. ENGINEER SUCCESS.
-- **Supporting Headline:** One physical move. Your workspace follows.
-- **Philosophy:** Physical Intent Computing. Calm technology that bridges the gap between intention and action without demanding another screen.
-
-## Status Labels
-- **VALIDATED:** Demonstrated and verified in current prototype.
-- **PROTOTYPE:** Functional hardware/chassis test unit.
-- **IN DEVELOPMENT:** Actively being engineered.
-- **PLANNED:** On the production roadmap.
+## Primary Campaign Message
+- **Title:** Nexus Ring: The Physical Off-Switch for Distractions
+- **Headline:** Stop giving your best hours away.
+- **Early Access Waitlist:** https://www.nexusring.tech/preorder
+- **Philosophy:** Physical Intent Computing — turning the decision to focus into a repeatable physical action across desktop and mobile without mandatory subscriptions.
 
 ## Quick Facts
-- **Product Type:** Desk-based physical interface & companion software controller
-- **Target Pricing:** Provisional targets — $15 (Maker Edition), $49 (Hacker Edition), $129 (Pro Desk Set). Final pricing to be announced at campaign launch.
-- **Availability:** Early Access Waitlist Active. No payment required today.
-- **Hardware Architecture (IN DEVELOPMENT):** Dual-shell 3D chassis, 4-quadrant Hall-effect magnetic sensor array, ESP32-C3 RISC-V controller, 360° diffuse ambient LED system, weighted magnetic totem, USB Type-C interface.
-- **Software Architecture (IN DEVELOPMENT):** Local Nexus Companion daemon for Windows, macOS, and Linux. Local-first execution for website filtering, application orchestration, notification muting, and focus timers.
-- **Founder:** Naqash Afzal
+- **Product Type:** USB-C metal-body desk dock, magnetic totem, desktop & mobile companion apps, and browser Intent Gateway extension (not a wearable ring)
+- **Planned Production Editions & Kits (Est. Delivery July 2027):**
+  - **$39 — Nexus: Digital Maker Kit:** 3D-printable STL/STEP files, BOM, embedded firmware & flashing guide, assembly guide, and lifetime core desktop & mobile apps (digital only)
+  - **$89 — Early Bird: Nexus & App (First 50):** Complete assembled metal-body Nexus Ring (Day Silver or Night Obsidian Black), magnetic totem, USB-C cable, and lifetime core desktop & mobile apps
+  - **$109 — Nexus + Apps (Featured · First 200):** Complete assembled metal-body Nexus Ring (Day Silver or Night Obsidian Black), magnetic totem, USB-C cable, and lifetime core desktop & mobile apps
+  - **$199 — Nexus Ring Duo Pack — Day & Night Edition (50 Units):** 2× complete assembled Nexus Ring units (both Day Silver and Night Obsidian Black), 2× magnetic totems, 2× USB-C cables, and lifetime core desktop & mobile apps
+- **Release Status:** Early access waitlist open. Worldwide shipping for assembled editions.
+- **Hardware Status:** Built and tested; launching first production run. Wired USB-C metal-body enclosure eliminates internal lithium-ion battery degradation.
+- **Supported Platforms:** Windows, macOS, Linux (Desktop), Android & iOS (Mobile Companion via local pairing), and Chromium desktop browsers (Intent Gateway extension for YouTube, Reddit, and X feed filtering).
+- **Subscription & AI:** Zero mandatory Nexus subscription for core apps. Core tasks, notes, focus audio, and session records stay local. Optional AI supports Gemini, OpenAI, or a compatible local model endpoint.
+- **Creator:** Naqash Afzal Zakria (Lahore, Pakistan)
   - GitHub: https://github.com/naqashafzal
   - MakerWorld: https://makerworld.com/en/@naqash
   - LinkedIn: https://www.linkedin.com/in/naqashafzal/

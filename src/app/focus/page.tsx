@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import ComingSoonModal from "@/components/ComingSoonModal";
 import {
   Code,
   Palette,
@@ -15,7 +14,6 @@ import {
 } from "lucide-react";
 
 export default function FocusHubPage() {
-  const [showModal, setShowModal] = useState(false);
   const [activePersona, setActivePersona] = useState<"developers" | "designers" | "students" | "founders">("developers");
 
   const breadcrumbs = [
@@ -181,10 +179,10 @@ export default function FocusHubPage() {
           <div className="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#080A0E] border border-[#303A48] rounded-3xl p-6 sm:p-8">
             <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-[#303A48] relative bg-black p-1">
               <Image
-                src="/images/product-card-mindful-rescue.jpg"
-                alt="Nexus Ring Mindful Rescue - Gently pulls you back from lost doomscroll hours"
-                width={1200}
-                height={896}
+                src="/images/proof/top-down-dock.webp"
+                alt="Photograph of the Nexus Ring prototype with the totem removed and all four docking wells visible"
+                width={1600}
+                height={900}
                 className="w-full h-auto block rounded-xl"
               />
             </div>
@@ -337,17 +335,14 @@ export default function FocusHubPage() {
           >
             Digital Distraction Explained
           </Link>
-          <button
-            type="button"
-            onClick={() => setShowModal(true)}
+          <Link
+            href="/reserve"
             className="px-8 py-3.5 rounded-full font-medium text-sm text-[#A5AFBD] hover:text-white border border-[#303A48] transition-all cursor-pointer"
           >
             Join Early Access
-          </button>
+          </Link>
         </div>
       </section>
-
-      <ComingSoonModal isOpen={showModal} onClose={() => setShowModal(false)} />
     </main>
   );
 }

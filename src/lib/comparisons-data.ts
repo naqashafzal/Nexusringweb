@@ -58,7 +58,7 @@ export const COMPARISONS: Record<string, ComparisonItem> = {
     comparisonMatrix: [
       { feature: "Physical trigger", nexusRing: "Yes (Magnetic Totem)", competitor: "No", advantage: "nexus" },
       { feature: "Desktop support", nexusRing: "Native apps (Windows, macOS, Linux)", competitor: "Extension only", advantage: "nexus" },
-      { feature: "Mobile support", nexusRing: "Planned", competitor: "Full iOS/Android Support", advantage: "competitor" },
+      { feature: "Mobile support", nexusRing: "Full iOS/Android Support", competitor: "Full iOS/Android Support", advantage: "neutral" },
       { feature: "Website blocking", nexusRing: "Yes (Local routing)", competitor: "Yes (Local VPN)", advantage: "neutral" },
       { feature: "App blocking", nexusRing: "Yes", competitor: "Yes", advantage: "neutral" },
       { feature: "Custom automations", nexusRing: "Yes", competitor: "No", advantage: "nexus" },

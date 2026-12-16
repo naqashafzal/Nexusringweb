@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Early Access Registration",
+  title: "Choose Your Nexus Ring Tier — Kickstarter Rewards",
   description:
-    "Register interest for Nexus Ring early access. Follow prototype milestones and receive early backer notification with no payment required.",
+    "Explore Nexus Ring Kickstarter rewards (Maker Edition $79, Founder Edition waves: $89 Early Bird for the first 10, $109 Kickstarter Special for the next 100, then $199). Choose Day (Silver) or Night (Obsidian Black) finish on the Founder Edition.",
   keywords: [
-    "Nexus Ring Early Access",
-    "Physical Workspace Controller",
+    "Nexus Ring Kickstarter",
+    "Nexus Ring Preorder",
+    "Day Silver Nexus Ring",
+    "Night Obsidian Black Nexus Ring",
+    "Maker Edition",
     "Focus Hardware",
-    "Waitlist Registration",
-    "Prototype Updates",
   ],
   alternates: {
     canonical: "/preorder",
   },
   openGraph: {
-    title: "Early Access Registration | Nexus Ring",
+    title: "Choose Your Nexus Ring Tier — Kickstarter Rewards",
     description:
-      "Register interest for Nexus Ring early access. Follow prototype milestones and receive early backer notification with no payment required.",
+      "Explore Nexus Ring Kickstarter rewards (Maker Edition $79, Founder Edition $89–$199) with lifetime core desktop, Android & iOS apps.",
     url: "https://www.nexusring.tech/preorder",
   },
 };

@@ -1,17 +1,26 @@
 import type { Metadata, Viewport } from "next";
+import { Audiowide } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import SiteAnalytics from "@/components/Analytics";
+import SiteChrome from "@/components/SiteChrome";
 import { SITE_CONFIG, getStructuredData } from "@/lib/seo-data";
 import "./globals.css";
+
+const audiowide = Audiowide({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-audiowide",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: "Nexus Ring | Physical Focus & Productivity Controller",
+    default: "Nexus Ring — Less Scroll. More Life.",
     template: "%s | Nexus Ring",
   },
-  description: SITE_CONFIG.description,
+  description:
+    "You're not lazy — the system is designed to steal your focus. Nexus Ring is the physical off-switch on your desk that fights for your freedom across PC, Mac, Linux & phone. Zero subscriptions.",
   keywords: SITE_CONFIG.keywords,
   authors: [{ name: SITE_CONFIG.founder.name }, { name: SITE_CONFIG.name }],
   creator: SITE_CONFIG.founder.name,
@@ -19,19 +28,23 @@ export const metadata: Metadata = {
   applicationName: "Nexus Ring",
   category: "technology",
   openGraph: {
-    title: "Nexus Ring | Physical Focus & Productivity Controller",
-    description: SITE_CONFIG.description,
+    title: "Nexus Ring — Less Scroll. More Life.",
+    description:
+      "It's not just a device. It's a system built to fight for your freedom. Drop the magnetic totem to silence Shorts & feeds across PC, Mac, Linux & phone. Zero subscriptions.",
     url: SITE_CONFIG.url,
     siteName: SITE_CONFIG.name,
     locale: "en_US",
     type: "website",
+    images: [{ url: "/images/launch/nexus-night-desk-render.webp", width: 1536, height: 1024, alt: "NIGHT Nexus Ring design render" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nexus Ring | Physical Focus & Productivity Controller",
-    description: SITE_CONFIG.description,
-    creator: "@nexusring",
-    site: "@nexusring",
+    title: "Nexus Ring — Less Scroll. More Life.",
+    description:
+      "It's not just a device. It's a system built to fight for your freedom. Zero subscriptions. Live on Kickstarter.",
+    creator: "@Nexusringtech",
+    site: "@Nexusringtech",
+    images: ["/images/launch/nexus-night-desk-render.webp"],
   },
   robots: {
     index: true,
@@ -46,6 +59,9 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: "/icon.svg",
+  },
+  verification: {
+    google: "5o9AJyZR_uPHz1PlQxGJH5wW3FFn8a7rmudTYjs3shg",
   },
 };
 
@@ -66,9 +82,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="font-inter font-space-grotesk h-full antialiased"
+      data-theme="night"
+      suppressHydrationWarning
+      className={`${audiowide.variable} h-full antialiased`}
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('nexus-theme');if(t==='day'||t==='night'){document.documentElement.dataset.theme=t;}}catch(e){}})();`,
+          }}
+        />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
         <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Nexus Ring RSS Feed" />
         <script
@@ -77,10 +100,9 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-[#080A0E] text-[#F5F6F8] selection:bg-[#D83A50]/25 selection:text-white">
-        <Navbar />
-        {children}
-        <Footer />
+        <SiteChrome>{children}</SiteChrome>
         <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );

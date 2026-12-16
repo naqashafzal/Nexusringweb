@@ -1,24 +1,28 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Development & Campaign Roadmap",
+  title: "Hardware Roadmap & Early Access — Nexus Ring: Less Scroll. More Life.",
   description:
-    "Follow the open development trail of Nexus Ring. Transparent production roadmap, maker CAD files, and planned crowdfunding tiers.",
+    "You're not lazy — the system is designed to steal your focus. Nexus Ring is a physical off-switch on your desk that fights for your freedom across PC, Mac, Linux & phone. Zero subscriptions. Join early access waitlist.",
   keywords: [
-    "Nexus Ring Development",
-    "Crowdfunding Roadmap",
-    "Maker Hardware",
-    "Physical Intent Computing",
-    "Workspace Automation",
+    "Nexus Ring Early Access",
+    "Nexus Ring Waitlist",
+    "Less Scroll More Life",
+    "Physical Off-Switch for Distractions",
+    "ADHD Focus Tool",
+    "Maker Edition",
+    "Zero Subscription Focus Blocker",
+    "Nexus Ring Focus Switch",
   ],
   alternates: {
     canonical: "/campaign",
   },
   openGraph: {
-    title: "Development & Campaign Roadmap | Nexus Ring",
+    title: "Nexus Ring — It's a System Built to Fight for Your Freedom",
     description:
-      "Follow the open development trail of Nexus Ring. Transparent production roadmap, maker CAD files, and planned crowdfunding tiers.",
+      "You're not lazy — the system is designed to steal your focus. Drop the magnetic totem on your desk to lock in deep work with zero subscriptions. Early access waitlist open.",
     url: "https://www.nexusring.tech/campaign",
+    images: [{ url: "/images/launch/nexus-night-desk-render.webp", width: 1536, height: 1024, alt: "NIGHT Nexus Ring design render" }],
   },
 };
 

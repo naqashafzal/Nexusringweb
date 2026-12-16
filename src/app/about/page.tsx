@@ -1,15 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import ComingSoonModal from "@/components/ComingSoonModal";
 
 export default function AboutPage() {
-  const [showComingSoon, setShowComingSoon] = useState(false);
-
   return (
     <main className="min-h-screen bg-[#080A0E] text-[#F5F6F8] font-sans pt-32 pb-32 overflow-x-hidden selection:bg-[#D83A50]/30 selection:text-white">
       <div className="fixed inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#303A48_1px,transparent_1px)] [background-size:24px_24px]" />
@@ -49,13 +46,12 @@ export default function AboutPage() {
             >
               Explore the Hardware <ChevronRight size={15} />
             </Link>
-            <button
-              type="button"
-              onClick={() => setShowComingSoon(true)}
+            <Link
+              href="/reserve"
               className="px-8 py-3.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#F5F6F8] hover:border-[#A5AFBD] transition-all font-mono text-sm cursor-pointer"
             >
               Join Early Access
-            </button>
+            </Link>
           </div>
         </motion.div>
       </section>
@@ -131,26 +127,26 @@ export default function AboutPage() {
 
       {/* 5. ROADMAP */}
       <section className="relative max-w-[900px] mx-auto px-6 md:px-12 mb-28 text-center">
-        <span className="eyebrow block">Evolution</span>
+        <span className="eyebrow block">First Production Run</span>
         <h2 className="text-3xl font-display font-bold text-white mb-8">
-          One physical interface for digital state.
+          Built, tested, and ready for your desk.
         </h2>
         <div className="flex flex-col gap-3 max-w-xl mx-auto text-left text-xs font-mono">
-          <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-xl flex items-center justify-between">
-            <span className="font-bold text-white">Current Focus</span>
-            <span className="text-[#A5AFBD]">Desktop hardware prototype &amp; Hall sensor testing.</span>
+          <div className="p-4 border border-[#35C98A]/30 bg-[#11151C] rounded-xl flex items-center justify-between gap-4">
+            <span className="font-bold text-[#35C98A]">Completed</span>
+            <span className="text-[#A5AFBD]">Hardware prototype, firmware, desktop &amp; mobile companion apps built &amp; tested.</span>
           </div>
-          <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-xl flex items-center justify-between">
-            <span className="font-bold text-white">Next Stage</span>
-            <span className="text-[#A5AFBD]">Desktop companion daemon + configurable profiles.</span>
+          <div className="p-4 border border-[#D83A50]/40 bg-[#11151C] rounded-xl flex items-center justify-between gap-4">
+            <span className="font-bold text-[#D83A50]">Early Access</span>
+            <span className="text-[#A5AFBD]">Waitlist open for first production run ($79 Maker Edition · Founder waves: $89 VIP-only · $109 public Special · $199 Founder).</span>
           </div>
-          <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-xl flex items-center justify-between">
-            <span className="font-bold text-white">Maker Release</span>
-            <span className="text-[#A5AFBD]">Open CAD files, BOM, and assembly guides for makers.</span>
+          <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-xl flex items-center justify-between gap-4">
+            <span className="font-bold text-white">Manufacturing</span>
+            <span className="text-[#A5AFBD]">Component sourcing, metal-body enclosure manufacturing, assembly &amp; unit checks.</span>
           </div>
-          <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-xl flex items-center justify-between">
-            <span className="font-bold text-white">Production</span>
-            <span className="text-[#A5AFBD]">Tooling, pilot manufacturing, and backer fulfillment.</span>
+          <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-xl flex items-center justify-between gap-4">
+            <span className="font-bold text-white">Jul 2027</span>
+            <span className="text-[#A5AFBD]">Estimated worldwide hardware fulfillment for Maker &amp; Founder Editions.</span>
           </div>
         </div>
       </section>
@@ -158,8 +154,8 @@ export default function AboutPage() {
       {/* 6. FOUNDER SECTION */}
       <section id="founder" className="relative max-w-[800px] mx-auto px-6 md:px-12 mb-28">
         <div className="p-8 md:p-12 border border-[#303A48] bg-[#11151C] rounded-3xl">
-          <span className="eyebrow block">The Creator</span>
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-1">Naqash Afzal</h2>
+          <span className="eyebrow block">The Creator · Lahore, Pakistan</span>
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-1">Naqash Afzal Zakria</h2>
           <p className="text-[#D83A50] font-mono text-xs tracking-widest uppercase mb-6">
             Founder &amp; Hardware Architect
           </p>
@@ -168,7 +164,7 @@ export default function AboutPage() {
               Naqash recognized that software alone cannot solve screen-induced distraction when the solution lives in the same chaotic window.
             </p>
             <p>
-              By combining industrial design, 3D additive fabrication, microcontroller firmware, and native desktop automation, he created Nexus Ring as a tangible bridge between human intention and digital workspaces.
+              By combining industrial design, metal-body enclosure engineering, embedded firmware, and native desktop (Windows, macOS, Linux) and Android & iOS mobile automation, he created Nexus Ring as a physical switch between human intention and digital workspaces.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 font-mono text-xs">
@@ -203,29 +199,27 @@ export default function AboutPage() {
       {/* 7. CTA */}
       <section className="relative max-w-[900px] mx-auto px-6 md:px-12 text-center bg-[#11151C] border border-[#303A48] p-12 md:p-20 rounded-3xl">
         <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
-          Follow the journey from prototype to production.
+          Bring Nexus Ring to your desk.
         </h2>
         <p className="text-sm md:text-base text-[#A5AFBD] mb-8 max-w-xl mx-auto font-light leading-relaxed">
-          Join our waitlist for genuine engineering updates, 3D printing files, and notification when early access batches open.
+          Join the early access waitlist for our first production run: Maker Edition at $79, or the Founder Edition waves — $89 (10 VIP-only), $109 (100 public Special), then $199.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <button
-            type="button"
-            onClick={() => setShowComingSoon(true)}
-            className="px-8 py-4 rounded-xl bg-[#D83A50] text-white font-bold tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_25px_rgba(255,64,90,0.35)] cursor-pointer"
+          <Link
+            href="/reserve"
+            className="px-8 py-4 rounded-xl bg-[#D83A50] text-white font-bold tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_25px_rgba(255,64,90,0.35)] inline-flex items-center gap-2 cursor-pointer"
           >
-            Join the Waitlist
-          </button>
+            <span>Join Early Access Waitlist</span>
+            <ChevronRight size={16} />
+          </Link>
           <Link
             href="/hardware"
-            className="px-8 py-4 rounded-xl border border-[#303A48] text-white hover:border-[#D83A50] transition-all font-mono text-sm"
+            className="px-8 py-4 rounded-xl border border-[#303A48] bg-[#11151C] text-white hover:border-[#D83A50] transition-all font-mono text-sm inline-flex items-center gap-2"
           >
-            Explore the Hardware
+            <span>Explore the Hardware</span>
           </Link>
         </div>
       </section>
-
-      <ComingSoonModal isOpen={showComingSoon} onClose={() => setShowComingSoon(false)} />
     </main>
   );
 }

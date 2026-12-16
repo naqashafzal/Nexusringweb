@@ -1,816 +1,271 @@
-"use client";
-
-import React, { useState } from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import HardwareModesShowcase from "@/components/HardwareModesShowcase";
-import ComingSoonModal from "@/components/ComingSoonModal";
-import {
-  ChevronRight,
-  ChevronDown,
-  ArrowRight,
-  Cpu,
-  Layers,
-  ShieldCheck,
-  Compass,
-  HardDrive,
-  CloudOff,
-  Camera,
-} from "lucide-react";
+import { FinishPhoto, primaryClass } from "@/components/LaunchPages";
+import ExplodedView from "@/components/ExplodedView";
+import VenomLink from "@/components/VenomLink";
+import FilmEmbed from "@/components/FilmEmbed";
+import EmailCapture from "@/components/EmailCapture";
+import CountdownBar from "@/components/CountdownBar";
 
-function Reveal({
-  children,
-  className = "",
-  delay = 0,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  delay?: number;
-}) {
-  const reducedMotion = useReducedMotion();
-  return (
-    <motion.div
-      initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.45, delay, ease: [0.16, 1, 0.3, 1] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
+const description =
+  "Nexus Ring is a physical switch for focus: dock the magnetic totem and your PC and phone enter Deep Work, Creative, Meeting, or Break. Less Scroll. More Life.";
 
-const FAQ_ITEMS = [
+export const metadata: Metadata = {
+  title: { absolute: "Nexus Ring | Less Scroll. More Life." },
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title: "Nexus Ring | Less Scroll. More Life.", description, url: "/", images: ["/images/launch/nexus-night-desk-render.webp"] },
+  twitter: { card: "summary_large_image", title: "Nexus Ring | Less Scroll. More Life.", description, images: ["/images/launch/nexus-night-desk-render.webp"] },
+};
+
+const MODES = [
   {
-    q: "What is Nexus Ring?",
-    a: "Nexus Ring is a desk-based physical interface designed to connect deliberate physical actions with digital workspace automation. A user moves a magnetic totem into one of four designated positions to select their intended working mode.",
+    name: "Deep Work", color: "#D83A50", glow: "rgba(216,58,80,.35)",
+    line: "Feeds and Shorts stripped. Your tools open. One task, protected.",
+    detail: "Keep the Tutorial. Kill the Trap — search and direct videos still work.",
   },
   {
-    q: "How does the magnetic totem communicate with software?",
-    a: "When the totem is placed into a slot, internal Hall-effect sensors detect the magnetic field change without requiring physical push-buttons. The onboard controller interprets the selected position and transmits the mode event to Nexus Companion software running on your computer.",
+    name: "Creative", color: "#8B5CF6", glow: "rgba(139,92,246,.35)",
+    line: "Reference open, rabbit holes closed. Consume with intent, then create.",
+    detail: "Tutorial player and a guard that notices when watching replaces making.",
   },
   {
-    q: "Can I customize what happens in each mode?",
-    a: "Yes. In the product vision for Nexus Companion, users will be able to customize profile rules for each mode position—such as website filters, notification silencing, application launches, or project setup scripts.",
+    name: "Meeting", color: "#22D3EE", glow: "rgba(34,211,238,.30)",
+    line: "One click to join. Notifications silenced. Screen-share shield on.",
+    detail: "Your dock glows cyan — everyone can see you are in the room.",
   },
   {
-    q: "Is Nexus Ring available to purchase today?",
-    a: "Nexus Ring is currently in active hardware and software development. We have opened a non-binding waitlist so interested builders, makers, and focus enthusiasts can receive genuine prototype milestones and early notice when production batches open. No payment is required.",
-  },
-  {
-    q: "What does local-first mean for privacy?",
-    a: "Core mode switching and workspace automation rules are designed to execute locally on your machine. We believe basic tool switching should not require external cloud routing or telemetry to function.",
-  },
-  {
-    q: "What editions will be available?",
-    a: "We are designing three paths: a Maker Edition for 3D-printing enthusiasts with CAD files and BOM; a Hacker Kit supplying the custom PCB and electronics; and a fully assembled Pro Desk Set.",
+    name: "Break", color: "#F59E0B", glow: "rgba(245,158,11,.30)",
+    line: "Real rest: breathing, 20-20-20 for your eyes, feeds stay paused.",
+    detail: "A break that actually restores you — not a scroll in disguise.",
   },
 ];
 
+const FAQS: [string, string][] = [
+  ["Does it work with iPhone?", "Yes. Full support for Android and iOS, plus Windows, macOS and Linux on your computer. Docking the totem switches all of them together."],
+  ["Is there a subscription?", "No. Zero subscriptions, ever. The core apps are yours for life with the hardware."],
+  ["What exactly does the $1 VIP reservation do?", "It reserves your access to a private Kickstarter link for the $89 Founder Edition — only 10 units — on launch day. The $1 is fully refundable anytime, and refunded when you pledge. It is not a purchase or a pledge."],
+  ["When does it ship?", "The Kickstarter prelaunch opens January 1, 2027. Hardware delivery is estimated for July 2027; shipping is charged after the campaign so you pay the real cost for your country."],
+  ["What about my privacy?", "Everything runs 100% locally on your devices. No cloud account, no tracking of what you block or browse."],
+  ["Can I still use YouTube for work?", "Yes — that is the point. Nexus strips the feed and Shorts, but search and direct tutorial links keep working. Keep the Tutorial. Kill the Trap."],
+];
+
 export default function Home() {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [showComingSoon, setShowComingSoon] = useState(false);
-
   return (
-    <main className="bg-[#080A0E] text-[#F5F6F8] font-sans overflow-x-hidden selection:bg-[#D83A50]/20 selection:text-white">
-      {/* ════════════════ SECTION A: CINEMATIC FULL-BLEED HERO ════════════════ */}
-      <section className="relative w-full min-h-[92vh] flex flex-col justify-between pt-28 pb-16 px-6 md:px-12 max-w-[1500px] mx-auto overflow-hidden">
-        {/* Subtle radial ambient backdrop */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-[radial-gradient(circle_at_center,rgba(216,58,80,0.12)_0%,rgba(17,21,28,0.05)_50%,transparent_75%)] pointer-events-none blur-3xl z-0" />
-        <div className="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#303A48_1px,transparent_1px)] [background-size:32px_32px]" />
+    <main id="main" className="mx-auto w-full max-w-6xl px-5 pb-24 pt-24 sm:px-10 sm:pt-32">
+      <CountdownBar />
 
-        {/* ── TOP: High-Impact Editorial Typography ── */}
-        <div className="relative z-20 text-center max-w-4xl mx-auto space-y-5">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#303A48] bg-[#11151C]/90 backdrop-blur-md text-[#A5AFBD] text-[11px] font-mono tracking-widest uppercase shadow-lg">
-            <Image
-              src="/branding/nexus-emblem.svg"
-              alt="Nexus Ring Emblem"
-              width={14}
-              height={14}
-              className="w-3.5 h-3.5 object-contain"
-            />
-            NEXUS RING / PHYSICAL WORKSPACE CONTROL
-          </div>
-
-          <div className="space-y-3">
-            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-display font-black tracking-tight leading-[0.92] text-[#F5F6F8] uppercase">
-              RECLAIM YOUR ATTENTION.
-            </h1>
-            <p className="text-lg sm:text-2xl font-display font-bold text-[#D83A50] tracking-wider uppercase">
-              FORCE YOUR FOCUS. ENGINEER SUCCESS.
-            </p>
-          </div>
-
-          <p className="text-[#A5AFBD] text-base sm:text-lg font-light leading-relaxed max-w-2xl mx-auto">
-            In a digital world competing for your attention, Nexus Ring is being developed to help you create a more intentional workspace through a simple physical interaction.
+      {/* HERO */}
+      <section className="grid items-center gap-8 pb-12 pt-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+        <div>
+          <p className="mb-5 text-xs font-semibold uppercase tracking-[.20em] text-[#EB5268]">Less Scroll. More Life.</p>
+          <h1 className="max-w-[14ch] text-5xl font-semibold leading-[.98] tracking-[-.055em] sm:text-6xl lg:text-7xl">
+            Your phone is winning. Take the desk back.
+          </h1>
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-[#A5AFBD]">
+            Nexus Ring is a physical switch for focus. Dock the magnetic totem and your computer
+            <em> and</em> phone enter Deep Work, Creative, Meeting, or Break — feeds stripped,
+            tools open, mind clear.
           </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <Link
-              href="#how-it-works"
-              className="px-8 py-3.5 rounded-full font-semibold text-sm tracking-wide text-[#F5F6F8] bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-150 shadow-[0_0_25px_rgba(216,58,80,0.35)] cursor-pointer flex items-center gap-2"
-            >
-              <span>Explore Nexus Ring</span>
-              <ChevronDown size={14} />
-            </Link>
-            <button
-              type="button"
-              onClick={() => setShowComingSoon(true)}
-              className="px-8 py-3.5 rounded-full font-medium text-sm text-[#F5F6F8] hover:text-white border border-[#303A48] bg-[#11151C]/80 hover:border-[#A5AFBD] transition-all duration-150 cursor-pointer flex items-center gap-2 backdrop-blur-sm"
-            >
-              <span>Join Early Access</span>
-              <ChevronRight size={15} />
-            </button>
+          <div className="mt-7">
+            <EmailCapture />
           </div>
-
-          <p className="text-[11px] font-mono text-[#778292] tracking-wider">
-            Currently in development.
+          <p className="mt-4 text-sm text-[#A5AFBD]">
+            Or skip the line:{" "}
+            <VenomLink href="/reserve#paid" event="reserve_cta_click" source="/" className="font-semibold text-white underline decoration-[#D83A50] decoration-2 underline-offset-4">
+              reserve VIP for a refundable $1
+            </VenomLink>
+          </p>
+          <p className="mt-5 text-xs uppercase tracking-[.14em] text-[#A5AFBD]">
+            No subscription · 100% local privacy · Android &amp; iOS · Windows, macOS, Linux
           </p>
         </div>
+        <FinishPhoto preload />
+      </section>
 
-        {/* ── CENTER: Official Hardware Hero Centerpiece (100% Uncropped Full-Fidelity Display) ── */}
-        <div className="relative z-10 w-full max-w-5xl mx-auto my-8 p-2.5 sm:p-4 rounded-3xl border border-[#303A48] bg-[#11151C]/90 backdrop-blur-xl shadow-[0_0_80px_rgba(216,58,80,0.2)] transition-all duration-300 hover:border-[#D83A50]/50 group">
-          {/* Top Telemetry & Mode Indicator Bar */}
-          <div className="flex flex-wrap items-center justify-between px-3 sm:px-4 py-2 mb-3 border-b border-[#303A48]/80 text-xs font-mono text-[#A5AFBD] gap-2">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#D83A50] animate-pulse" />
-              <span className="text-[#F5F6F8] font-bold tracking-wider uppercase text-[11px] sm:text-xs">
-                NEXUS RING // PHYSICAL INTENT CONTROLLER
-              </span>
-            </div>
-            <div className="flex items-center gap-3 text-[10px] sm:text-[11px] text-[#778292]">
-              <span className="hidden md:inline">RADIAL HALL-EFFECT DOCK</span>
-              <span className="text-[#35C98A] font-semibold">● ESP32-C3 RISC-V</span>
-              <span className="px-2 py-0.5 rounded bg-[#080A0E] border border-[#303A48] text-[#D83A50] font-bold">
-                HERO EDITION
-              </span>
-            </div>
+      {/* PROBLEM */}
+      <section aria-label="The problem" className="border-t border-[#303A48] py-12">
+        <div className="grid gap-8 md:grid-cols-3">
+          <div>
+            <p className="text-5xl font-semibold tracking-tight">6h 38m</p>
+            <p className="mt-2 leading-relaxed text-[#A5AFBD]">The average person now spends online every single day. That is 100 days a year.</p>
           </div>
-
-          {/* Full-Fidelity Uncropped Hero Product Artwork */}
-          <div className="relative w-full overflow-hidden rounded-2xl bg-[#080A0E] border border-[#303A48]/60">
-            <Image
-              src="/images/hero-nexus-ring-intent-control.jpg"
-              alt="Nexus Ring Intent Control - Physical Mode Controller with Magnetic Totem docked in Creative Mode"
-              width={2400}
-              height={1792}
-              priority
-              quality={95}
-              className="w-full h-auto block rounded-2xl group-hover:scale-[1.01] transition-transform duration-700 ease-out"
-            />
+          <div>
+            <p className="text-5xl font-semibold tracking-tight">“Skip”</p>
+            <p className="mt-2 leading-relaxed text-[#A5AFBD]">You tried screen-time limits and blocker apps. One tap on “skip” and you were back in the feed.</p>
           </div>
-
-          {/* Bottom Architectural Specification Bar */}
-          <div className="flex flex-wrap items-center justify-between px-3 sm:px-4 py-3 mt-3 border-t border-[#303A48]/80 text-[10px] sm:text-[11px] font-mono text-[#A5AFBD] gap-2">
-            <div className="flex items-center gap-2">
-              <span className="text-[#D83A50] font-bold uppercase">FOUR STATES OF MIND:</span>
-              <span className="text-[#F5F6F8]">DEEP WORK · CREATIVE · MEETING · REST</span>
-            </div>
-            <div className="text-[#778292] uppercase tracking-wider">
-              FRICTIONLESS MAGNETIC FLUX DETENTS · ZERO MICRO-MENUS
-            </div>
-          </div>
-        </div>
-
-        {/* ── BOTTOM: Architectural Spec Strip ── */}
-        <div className="relative z-20 w-full grid grid-cols-2 lg:grid-cols-4 gap-4 pt-6 border-t border-[#303A48]/80 max-w-5xl mx-auto">
-          <div className="space-y-1 text-left">
-            <p className="text-xs font-mono text-[#F5F6F8] font-bold">
-              Four Operating Modes
-            </p>
-            <p className="text-[11px] font-mono text-[#778292] uppercase tracking-wider">
-              Deep Work · Creative · Meeting · Break
-            </p>
-          </div>
-          <div className="space-y-1 text-left">
-            <p className="text-xs font-mono text-[#F5F6F8] font-bold">
-              Contactless Sensing
-            </p>
-            <p className="text-[11px] font-mono text-[#778292] uppercase tracking-wider">
-              Radial Hall-Effect Magnetics
-            </p>
-          </div>
-          <div className="space-y-1 text-left">
-            <p className="text-xs font-mono text-[#F5F6F8] font-bold">
-              Local-First Automation
-            </p>
-            <p className="text-[11px] font-mono text-[#778292] uppercase tracking-wider">
-              Zero Cloud Surveillance
-            </p>
-          </div>
-          <div className="space-y-1 text-left">
-            <p className="text-xs font-mono text-[#F5F6F8] font-bold">
-              Peripheral Lighting
-            </p>
-            <p className="text-[11px] font-mono text-[#778292] uppercase tracking-wider">
-              360° Glanceable Ambient Ring
-            </p>
+          <div>
+            <p className="text-5xl font-semibold tracking-tight text-[#EB5268]">Physical</p>
+            <p className="mt-2 leading-relaxed text-[#A5AFBD]">Willpower is software. Nexus is hardware — a real object, a real ritual, a switch your hand makes.</p>
           </div>
         </div>
       </section>
 
-      {/* ════════════════ SECTION B: HOW IT WORKS ════════════════ */}
-      <section id="how-it-works" className="relative z-20 bg-[#11151C] py-28 border-y border-[#303A48]">
-        <div className="max-w-[1200px] mx-auto px-6 md:px-12">
-          <Reveal className="max-w-2xl mb-16">
-            <span className="eyebrow block">The Workflow</span>
-            <h2 className="text-4xl md:text-5xl font-display font-bold tracking-tight text-[#F5F6F8] mb-4">
-              From intention to action.
-            </h2>
-            <p className="text-[#A5AFBD] text-lg leading-relaxed font-light">
-              Software switches live inside the very screens that interrupt you. Nexus Ring shifts the decision out into the physical world through three clear steps.
-            </p>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                step: "01",
-                title: "Choose your work mode",
-                desc: "Identify what kind of work you intend to do: focused deep work, open exploration, team communication, or rest.",
-                tag: "Cognitive Intention",
-              },
-              {
-                step: "02",
-                title: "Move the magnetic totem",
-                desc: "Place the weighted totem into the corresponding position. Contactless Hall-effect sensors detect the position change without mechanical wear.",
-                tag: "Physical Trigger",
-              },
-              {
-                step: "03",
-                title: "Nexus Companion responds",
-                desc: "The local companion software executes the matching profile, adjusting website filters, muting alerts, and opening target tools.",
-                tag: "Workspace Automation",
-              },
-            ].map((s, idx) => (
-              <Reveal key={s.step} delay={idx * 0.1}>
-                <div className="p-8 rounded-3xl border border-[#303A48] bg-[#1B222D] h-full flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <span className="text-2xl font-display font-black text-[#D83A50]">
-                        {s.step}
-                      </span>
-                      <span className="text-[10px] font-mono tracking-widest text-[#778292] uppercase border border-[#303A48] px-2.5 py-1 rounded-full bg-[#080A0E]">
-                        {s.tag}
-                      </span>
-                    </div>
-                    <h3 className="text-xl font-display font-bold text-[#F5F6F8] mb-3">
-                      {s.title}
-                    </h3>
-                    <p className="text-sm text-[#A5AFBD] leading-relaxed font-light">
-                      {s.desc}
-                    </p>
-                  </div>
-                  <div className="mt-8 pt-4 border-t border-[#303A48] text-[11px] font-mono text-[#778292]">
-                    {idx === 2 ? "Integrations in active development" : "Firmware prototype demonstrated"}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          {/* Visual Interaction Demonstrations (100% Uncropped Square Animations) */}
-          <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-            <Reveal className="p-6 rounded-3xl border border-[#303A48] bg-[#1B222D]/80 backdrop-blur-sm space-y-4 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between text-xs font-mono text-[#A5AFBD] mb-3">
-                  <span className="text-[#D83A50] font-bold uppercase tracking-wider">SEQUENCE 01</span>
-                  <span>TOTEM DOCKING &amp; IGNITION</span>
-                </div>
-                <div className="relative aspect-square max-w-[400px] mx-auto rounded-2xl overflow-hidden border border-[#303A48] bg-[#080A0E] flex items-center justify-center p-1">
-                  <Image
-                    src="/images/nexus-totem-ignites-hub.gif"
-                    alt="Nexus Totem Ignites Hub Animation"
-                    width={358}
-                    height={358}
-                    className="w-full h-full object-contain rounded-xl"
-                    unoptimized
-                  />
-                </div>
+      {/* HOW IT WORKS */}
+      <section aria-label="How it works" className="border-t border-[#303A48] py-12">
+        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Choose. Dock. Begin.</h2>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {[
+            ["1 · Choose your mode", "Four wells, four states of mind. Pick the one your next hour deserves.", "/images/kickstarter/ks-live-modes-demo.gif"],
+            ["2 · Dock the totem", "Feel the magnetic click. The light ring answers in your mode’s colour.", "/images/kickstarter/ks-dock-totem-clear-noise.gif"],
+            ["3 · Everything switches", "PC and phone sync instantly — feeds stripped, tools open, focus protected.", "/images/kickstarter/ks-live-phone-sync.gif"],
+          ].map(([title, text, gif]) => (
+            <article key={title} className="overflow-hidden rounded-3xl border border-[#303A48] bg-[#11151C]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={gif} alt={title} loading="lazy" className="aspect-video w-full object-cover" />
+              <div className="p-5">
+                <h3 className="font-semibold">{title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-[#A5AFBD]">{text}</p>
               </div>
-              <p className="text-xs text-[#A5AFBD] leading-relaxed pt-2 border-t border-[#303A48]/60">
-                Placing the fluted magnetic totem closes the magnetic flux loop across internal Hall sensors, triggering immediate glanceable LED ring ignition.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.15} className="p-6 rounded-3xl border border-[#303A48] bg-[#1B222D]/80 backdrop-blur-sm space-y-4 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between text-xs font-mono text-[#A5AFBD] mb-3">
-                  <span className="text-[#35C98A] font-bold uppercase tracking-wider">SEQUENCE 02</span>
-                  <span>QUADRANT MODE TRANSITIONS</span>
-                </div>
-                <div className="relative aspect-square max-w-[400px] mx-auto rounded-2xl overflow-hidden border border-[#303A48] bg-[#080A0E] flex items-center justify-center p-1">
-                  <Image
-                    src="/images/nexus-mode-transition-montage.gif"
-                    alt="Nexus Mode Transition Montage Animation"
-                    width={439}
-                    height={439}
-                    className="w-full h-full object-contain rounded-xl"
-                    unoptimized
-                  />
-                </div>
-              </div>
-              <p className="text-xs text-[#A5AFBD] leading-relaxed pt-2 border-t border-[#303A48]/60">
-                Shifting between Deep Work, Creative, Meeting, and Rest reconfigures your desktop profile locally in under 12 milliseconds without opening software.
-              </p>
-            </Reveal>
-          </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* ════════════════ BRAND MANIFESTO ════════════════ */}
-      <section className="relative z-20 bg-[#080A0E] py-28 border-b border-[#303A48]">
-        <div className="max-w-[1200px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <Reveal className="lg:col-span-6 space-y-6 text-left">
-            <span className="eyebrow block">Brand Manifesto</span>
-            <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-[#F5F6F8] uppercase leading-[1.05]">
-              The World is Fighting for Your Attention.
-            </h2>
-            <div className="space-y-3 text-[#A5AFBD] text-base leading-relaxed">
-              <p className="border-b border-[#303A48]/80 pb-2.5">Every notification wants an immediate response.</p>
-              <p className="border-b border-[#303A48]/80 pb-2.5">Every feed wants another infinite scroll.</p>
-              <p className="border-b border-[#303A48]/80 pb-2.5">Every recommendation algorithm wants to capture your cognitive capacity.</p>
-              <p className="text-[#F5F6F8] font-medium pt-1">Your ambitions and life work deserve that attention.</p>
-              <p className="text-sm bg-[#11151C] p-4 rounded-2xl border border-[#303A48] text-[#F5F6F8]">
-                We believe technology should support human purpose, not compete against it. We believe discipline becomes easier when our physical environment reinforces our decisions.
-              </p>
-            </div>
-            <div className="pt-2">
-              <p className="text-xs font-mono tracking-widest text-[#D83A50] uppercase font-bold">
-                FORCE YOUR FOCUS · ENGINEER SUCCESS
-              </p>
-            </div>
-            <div className="pt-2 flex flex-wrap items-center gap-4">
-              <Link
-                href="/digital-distraction"
-                className="px-6 py-3 rounded-full text-xs font-mono text-[#D83A50] border border-[#D83A50]/40 hover:bg-[#D83A50]/10 transition-colors flex items-center gap-2"
-              >
-                <span>Read: Fighting Trillion-Dollar Algorithms</span>
-                <ArrowRight size={14} />
-              </Link>
-            </div>
-          </Reveal>
-
-          {/* Infographic (100% Uncropped Full Dimensions) */}
-          <Reveal delay={0.2} className="lg:col-span-6">
-            <div className="relative rounded-3xl border border-[#303A48] bg-[#11151C] p-3 sm:p-4 shadow-2xl group">
-              <div className="relative w-full rounded-2xl overflow-hidden bg-[#080A0E] border border-[#303A48]/60">
-                <Image
-                  src="/images/infographic-trillion-dollar-algorithm.jpg"
-                  alt="You Can't Fight a Trillion-Dollar Algorithm With Willpower - Nexus Ring Infographic"
-                  width={1200}
-                  height={896}
-                  className="w-full h-auto block rounded-2xl group-hover:scale-[1.01] transition-transform duration-700"
-                />
-              </div>
-              <div className="p-3 bg-[#11151C] flex items-center justify-between text-[11px] font-mono text-[#A5AFBD]">
-                <span className="text-[#D83A50] font-bold">COGNITIVE ARCHITECTURE</span>
-                <span>8X COGNITIVE DENSITY RATIO</span>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ════════════════ DEDICATED WORKING PROTOTYPE GALLERY ════════════════ */}
-      <section className="relative z-20 bg-[#11151C] py-28 border-b border-[#303A48]">
-        <div className="max-w-[1200px] mx-auto px-6 md:px-12">
-          <Reveal className="max-w-3xl mb-16 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#D83A50]/40 bg-[#D83A50]/10 text-[#D83A50] text-[11px] font-mono uppercase tracking-widest">
-              <Camera size={13} />
-              <span>LAB BENCH PHOTOGRAPHS · REAL PHYSICAL HARDWARE</span>
-            </div>
-            <h2 className="text-4xl sm:text-5xl font-display font-black tracking-tight text-[#F5F6F8]">
-              Not vaporware. Real hardware in testing.
-            </h2>
-            <p className="text-[#A5AFBD] text-base sm:text-lg font-light leading-relaxed">
-              We build, test, and iterate on genuine 3D-printed chassis, custom Hall-effect magnetic sensor boards, and embedded ESP32 firmware right on our desk.
-            </p>
-          </Reveal>
-
-          {/* Prototype Photo Grid (100% Uncropped Formats) */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-            {/* Primary Hero Prototype Image (4032x2268, 16:9 widescreen) */}
-            <Reveal className="md:col-span-7 flex flex-col">
-              <div className="h-full rounded-3xl border border-[#303A48] bg-[#080A0E] overflow-hidden shadow-2xl relative group flex flex-col justify-between p-3 sm:p-4">
-                <div className="relative w-full rounded-2xl overflow-hidden bg-black border border-[#303A48]/50">
-                  <Image
-                    src="/images/prototype-desk-angle-lit.jpg"
-                    alt="Nexus Ring Physical Prototype illuminated on desk with USB-C connection"
-                    width={4032}
-                    height={2268}
-                    quality={90}
-                    className="w-full h-auto block rounded-xl group-hover:scale-[1.01] transition-transform duration-700"
-                  />
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#080A0E]/85 backdrop-blur-md border border-[#303A48] text-[10px] font-mono text-[#F5F6F8] uppercase tracking-wider">
-                    Desk Benchmark 03 · Active Illuminated Mode
-                  </div>
-                </div>
-                <div className="p-4 sm:p-6 bg-[#1B222D]/90 rounded-2xl border border-[#303A48] mt-3 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-[#D83A50] font-bold">PROTOTYPE BENCH TEST</span>
-                    <span className="text-[#778292]">ESP32-C3 + WS2812 GLOW RING</span>
-                  </div>
-                  <h3 className="text-lg font-display font-bold text-white">
-                    Working Desk Integration &amp; Quadrant Detents
-                  </h3>
-                  <p className="text-xs text-[#A5AFBD] leading-relaxed">
-                    Actual photograph of the Rev 3 3D-printed black chassis connected over USB-C. The weighted cylindrical totem is seated into the active mode slot, triggering the peripheral red LED state confirmation.
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-
-            {/* Secondary Prototype Detail Photos */}
-            <div className="md:col-span-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-6">
-              {/* Vertical Photo Displayed in Full Height (2268 x 4032) */}
-              <Reveal delay={0.1}>
-                <div className="rounded-3xl border border-[#303A48] bg-[#080A0E] p-3 sm:p-4 shadow-xl relative group">
-                  <div className="relative aspect-[3/4] sm:aspect-[4/5] max-h-[360px] w-full rounded-2xl overflow-hidden bg-black border border-[#303A48]/50 flex items-center justify-center">
-                    <Image
-                      src="/images/prototype-top-down-lit.jpg"
-                      alt="Nexus Ring top-down view showing illuminated LED ring and radial mode cups"
-                      width={2268}
-                      height={4032}
-                      className="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-700"
-                    />
-                    <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#080A0E]/85 backdrop-blur-md border border-[#303A48] text-[9px] font-mono text-[#F5F6F8] uppercase tracking-wider">
-                      Radial 4-Mode Detents
-                    </div>
-                  </div>
-                  <div className="p-3 bg-[#1B222D]/90 rounded-xl border border-[#303A48] mt-3">
-                    <h4 className="text-sm font-bold text-white">Top-Down Detent Geometry</h4>
-                    <p className="text-[11px] text-[#A5AFBD] mt-1 leading-snug">
-                      Four radial stations with embedded Hall sensors read quadrant switches without physical button failure.
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-
-              {/* Horizontal Low-Light Glow (4032 x 2268) */}
-              <Reveal delay={0.2}>
-                <div className="rounded-3xl border border-[#303A48] bg-[#080A0E] p-3 sm:p-4 shadow-xl relative group">
-                  <div className="relative w-full rounded-2xl overflow-hidden bg-black border border-[#303A48]/50">
-                    <Image
-                      src="/images/prototype-glow-deep-mode.jpg"
-                      alt="Nexus Ring prototype red LED ambient glow in low light"
-                      width={4032}
-                      height={2268}
-                      className="w-full h-auto block rounded-xl group-hover:scale-[1.01] transition-transform duration-700"
-                    />
-                    <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#080A0E]/85 backdrop-blur-md border border-[#303A48] text-[9px] font-mono text-[#F5F6F8] uppercase tracking-wider">
-                      Ambient Optical Diffuser
-                    </div>
-                  </div>
-                  <div className="p-3 bg-[#1B222D]/90 rounded-xl border border-[#303A48] mt-3">
-                    <h4 className="text-sm font-bold text-white">Glanceable Peripheral Glow</h4>
-                    <p className="text-[11px] text-[#A5AFBD] mt-1 leading-snug">
-                      Engineered for low-light desk ergonomics to keep you aware of current mode without adding screen fatigue.
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-
-          {/* Prototype Macro Details Strip (100% Full Uncropped 16:9 images) */}
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
-            <Reveal delay={0.25} className="p-4 rounded-2xl border border-[#303A48] bg-[#080A0E] space-y-3">
-              <div className="relative w-full rounded-xl overflow-hidden border border-[#303A48] bg-black">
-                <Image
-                  src="/images/prototype-top-down-dock.jpg"
-                  alt="Nexus Ring chassis unlit top down view"
-                  width={4032}
-                  height={2268}
-                  className="w-full h-auto block"
-                />
-              </div>
-              <div>
-                <h5 className="text-xs font-mono font-bold text-white">3D-Printed Carbon Matrix</h5>
-                <p className="text-[11px] text-[#A5AFBD] mt-1">High-infill FDM enclosure providing desk heft and anti-slip stability.</p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.3} className="p-4 rounded-2xl border border-[#303A48] bg-[#080A0E] space-y-3">
-              <div className="relative w-full rounded-xl overflow-hidden border border-[#303A48] bg-black">
-                <Image
-                  src="/images/prototype-unlit-totem-docked.jpg"
-                  alt="Nexus Ring totem docked in unlit chassis"
-                  width={4032}
-                  height={2268}
-                  className="w-full h-auto block"
-                />
-              </div>
-              <div>
-                <h5 className="text-xs font-mono font-bold text-white">Totem Docking Detents</h5>
-                <p className="text-[11px] text-[#A5AFBD] mt-1">Satisfying magnetic snap when docking the totem into target modes.</p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.35} className="p-4 rounded-2xl border border-[#303A48] bg-[#080A0E] space-y-3">
-              <div className="relative w-full rounded-xl overflow-hidden border border-[#303A48] bg-black">
-                <Image
-                  src="/images/prototype-glow-deep-mode-macro.jpg"
-                  alt="Nexus Ring macro close up of glowing red LED ring"
-                  width={4032}
-                  height={2268}
-                  className="w-full h-auto block"
-                />
-              </div>
-              <div>
-                <h5 className="text-xs font-mono font-bold text-white">Macro Diffuser Ring</h5>
-                <p className="text-[11px] text-[#A5AFBD] mt-1">Light guide chamber dispersing discrete LED points into a continuous halo.</p>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════ SECTION C: FOUR OPERATING MODES ════════════════ */}
-      <section id="modes" className="relative z-20 bg-[#080A0E] py-28 md:py-36">
-        <div className="max-w-[1200px] mx-auto px-6 md:px-12">
-          <Reveal className="max-w-2xl mb-12">
-            <span className="eyebrow block">The Modes</span>
-            <h2 className="text-4xl md:text-5xl font-display font-bold tracking-tight text-[#F5F6F8] mb-4">
-              Four modes. Built for purpose.
-            </h2>
-            <p className="text-[#A5AFBD] text-lg leading-relaxed font-light">
-              Your workday is not one uniform state. Nexus Ring provides dedicated physical anchors for the distinct modes of modern technical and creative work.
-            </p>
-          </Reveal>
-
-          <HardwareModesShowcase />
-        </div>
-      </section>
-
-      {/* ════════════════ SECTION D: PRODUCT HARDWARE PREVIEW ════════════════ */}
-      <section className="relative z-20 bg-[#11151C] py-28 border-y border-[#303A48]">
-        <div className="max-w-[1200px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <Reveal className="lg:col-span-6 space-y-6">
-            <span className="eyebrow block">Industrial Architecture</span>
-            <h2 className="text-4xl md:text-5xl font-display font-bold tracking-tight text-[#F5F6F8] leading-tight">
-              Engineered for intention.
-            </h2>
-            <p className="text-[#A5AFBD] text-lg leading-relaxed font-light">
-              Nexus Ring is designed as a substantial desk object. A weighted magnetic totem provides tactile resistance, seating into precision Hall-sensor quadrants connected to an ESP32 microcontroller.
-            </p>
-            <p className="text-sm text-[#A5AFBD] leading-relaxed border-l-2 border-[#D83A50] pl-4">
-              No screens, no notifications, and no micro-menus. Status is communicated through diffuse ambient light that you can read from the corner of your eye.
-            </p>
-            <div className="pt-2">
-              <Link
-                href="/hardware"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm bg-[#1B222D] border border-[#303A48] text-[#F5F6F8] hover:border-[#D83A50] transition-colors"
-              >
-                <span>Explore the Engineering</span>
-                <ArrowRight size={15} className="text-[#D83A50]" />
-              </Link>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.2} className="lg:col-span-6">
-            <div className="grid grid-cols-2 gap-4">
-              <div className="p-6 rounded-2xl border border-[#303A48] bg-[#1B222D] space-y-3">
-                <Cpu size={22} className="text-[#D83A50]" />
-                <h4 className="font-display font-bold text-[#F5F6F8] text-base">Local Controller</h4>
-                <p className="text-xs text-[#A5AFBD] leading-relaxed">
-                  ESP32-C3 architecture reading Hall-effect sensor inputs and managing LED ring state locally.
-                </p>
-              </div>
-              <div className="p-6 rounded-2xl border border-[#303A48] bg-[#1B222D] space-y-3">
-                <Compass size={22} className="text-[#35C98A]" />
-                <h4 className="font-display font-bold text-[#F5F6F8] text-base">Contactless Sensing</h4>
-                <p className="text-xs text-[#A5AFBD] leading-relaxed">
-                  Magnetic field detection replaces fragile mechanical switches with smooth, repeatable positioning.
-                </p>
-              </div>
-              <div className="p-6 rounded-2xl border border-[#303A48] bg-[#1B222D] space-y-3">
-                <Layers size={22} className="text-[#F5F6F8]" />
-                <h4 className="font-display font-bold text-[#F5F6F8] text-base">Weighted Totem</h4>
-                <p className="text-xs text-[#A5AFBD] leading-relaxed">
-                  Engineered with deliberate heft so mode transitions require intentional physical action.
-                </p>
-              </div>
-              <div className="p-6 rounded-2xl border border-[#303A48] bg-[#1B222D] space-y-3">
-                <ShieldCheck size={22} className="text-[#F0B35A]" />
-                <h4 className="font-display font-bold text-[#F5F6F8] text-base">Screen-Free Feedback</h4>
-                <p className="text-xs text-[#A5AFBD] leading-relaxed">
-                  360° light ring provides glanceable state confirmation without adding another glowing display.
-                </p>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ════════════════ SECTION E: LOCAL-FIRST PHILOSOPHY ════════════════ */}
-      <section className="relative z-20 bg-[#080A0E] py-28">
-        <div className="max-w-[1200px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <Reveal className="space-y-6">
-            <span className="eyebrow block">Architecture Principle</span>
-            <h2 className="text-4xl md:text-5xl font-display font-bold tracking-tight text-[#F5F6F8] leading-tight">
-              Your workspace.<br />Your rules.
-            </h2>
-            <p className="text-[#A5AFBD] text-lg leading-relaxed font-light">
-              We believe a productivity controller should serve you, not collect behavioral metrics. Core mode switching runs locally on your computer via Nexus Companion.
-            </p>
-            <div className="space-y-3 text-sm text-[#A5AFBD]">
-              <div className="flex items-start gap-3">
-                <HardDrive size={18} className="text-[#35C98A] shrink-0 mt-0.5" />
-                <span>
-                  <strong className="text-[#F5F6F8]">Local-First Automations:</strong> Mode triggers, local scripts, and app launching execute directly on your host machine.
-                </span>
-              </div>
-              <div className="flex items-start gap-3">
-                <CloudOff size={18} className="text-[#778292] shrink-0 mt-0.5" />
-                <span>
-                  <strong className="text-[#F5F6F8]">Clear Network Boundaries:</strong> No cloud connection is needed for basic operation. Only optional integrations (such as calendar sync) require external network access.
-                </span>
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.2} className="space-y-4">
-            <div className="rounded-2xl border border-[#303A48] bg-[#11151C] overflow-hidden p-4 space-y-3">
-              <div className="flex items-center justify-between text-[11px] font-mono text-[#A5AFBD]">
-                <span className="text-[#35C98A] font-bold">DESK AUTOMATION FLOW</span>
-                <span>PHYSICAL-TO-DIGITAL BRIDGE</span>
-              </div>
-              <div className="relative aspect-square max-w-[340px] mx-auto rounded-xl overflow-hidden border border-[#303A48] bg-[#080A0E] flex items-center justify-center p-1">
-                <Image
-                  src="/images/nexus-flow-desk-transformation.gif"
-                  alt="Nexus Flow Desk Transformation Animation"
-                  width={358}
-                  height={358}
-                  className="w-full h-full object-contain rounded-lg"
-                  unoptimized
-                />
-              </div>
-            </div>
-
-            <Link
-              href="/hardware"
-              className="flex items-center justify-between gap-6 p-6 rounded-2xl border border-[#303A48] bg-[#11151C] hover:border-[#D83A50] hover:bg-[#1B222D] transition-all duration-150"
+      {/* FOUR MODES */}
+      <section aria-label="Four modes" className="border-t border-[#303A48] py-12">
+        <p className="text-xs font-semibold uppercase tracking-[.20em] text-[#A5AFBD]">Four modes, four colours</p>
+        <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Your brain has states. Now your desk does too.</h2>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          {MODES.map((mode) => (
+            <article
+              key={mode.name}
+              className="rounded-3xl border border-[#303A48] bg-[#11151C] p-6"
+              style={{ boxShadow: `inset 0 0 60px ${mode.glow}` }}
             >
-              <div>
-                <span className="eyebrow block mb-1">Hardware Engineering</span>
-                <span className="text-lg font-bold text-[#F5F6F8]">Physical Dock Architecture</span>
-                <span className="block text-xs text-[#A5AFBD] mt-1.5">
-                  Examine the controller, Hall-effect sensors, magnetic totem, and printable chassis.
-                </span>
-              </div>
-              <ChevronRight className="shrink-0 text-[#D83A50]" />
-            </Link>
-
-            <Link
-              href="/software"
-              className="flex items-center justify-between gap-6 p-6 rounded-2xl border border-[#303A48] bg-[#11151C] hover:border-[#D83A50] hover:bg-[#1B222D] transition-all duration-150"
-            >
-              <div>
-                <span className="eyebrow block mb-1">Software Companion</span>
-                <span className="text-lg font-bold text-[#F5F6F8]">Nexus Companion Profiles</span>
-                <span className="block text-xs text-[#A5AFBD] mt-1.5">
-                  Discover how physical mode triggers connect to local operating system automations.
-                </span>
-              </div>
-              <ChevronRight className="shrink-0 text-[#D83A50]" />
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ════════════════ SECTION F: DEVELOPMENT TRANSPARENCY ════════════════ */}
-      <section id="development" className="relative z-20 bg-[#11151C] py-28 border-t border-[#303A48]">
-        <div className="max-w-[1200px] mx-auto px-6 md:px-12">
-          <Reveal className="p-8 md:p-12 rounded-3xl border border-[#303A48] bg-[#1B222D] flex flex-col md:flex-row gap-10 md:items-center justify-between">
-            <div className="max-w-xl space-y-4">
-              <span className="eyebrow block">Built In The Open</span>
-              <h2 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-[#F5F6F8]">
-                Built in the open. Developed with purpose.
-              </h2>
-              <p className="text-[#A5AFBD] text-sm md:text-base leading-relaxed font-light">
-                Nexus Ring is not a mass-produced product yet. We are actively refining 3D chassis designs, testing Hall sensor PCB layouts, and writing Companion software. Follow every milestone honestly.
+              <p className="flex items-center gap-3 font-semibold">
+                <span aria-hidden="true" className="inline-block h-3.5 w-3.5 rounded-full" style={{ background: mode.color, boxShadow: `0 0 16px ${mode.color}` }} />
+                {mode.name}
               </p>
-              <div className="flex flex-wrap gap-2 text-[10px] font-mono text-[#778292] pt-2">
-                <span className="px-2.5 py-1 rounded bg-[#080A0E] border border-[#303A48]">Industrial CAD: Validated</span>
-                <span className="px-2.5 py-1 rounded bg-[#080A0E] border border-[#303A48]">Magnetic Totem: Functional Prototype</span>
-                <span className="px-2.5 py-1 rounded bg-[#080A0E] border border-[#303A48]">ESP32 Firmware: In Testing</span>
-              </div>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-4 shrink-0">
-              <Link
-                href="/campaign"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#080A0E] border border-[#303A48] hover:border-[#D83A50] text-[#F5F6F8] px-6 py-3.5 text-xs font-mono tracking-wider uppercase transition-colors"
-              >
-                <span>View Development Roadmap</span>
-                <ChevronRight size={14} className="text-[#D83A50]" />
-              </Link>
-            </div>
-          </Reveal>
+              <p className="mt-3 leading-relaxed">{mode.line}</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#A5AFBD]">{mode.detail}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* ════════════════ INTERACTIVE FAQ ════════════════ */}
-      <section
-        id="faq"
-        aria-labelledby="faq-title"
-        className="relative z-10 bg-[#080A0E] py-28 border-t border-[#303A48]"
-      >
-        <div className="max-w-[900px] mx-auto px-6 md:px-12">
-          <Reveal className="text-center mb-16 space-y-3">
-            <span className="eyebrow block">Questions &amp; Answers</span>
-            <h2
-              id="faq-title"
-              className="text-3xl md:text-4xl font-display font-bold tracking-tight text-[#F5F6F8]"
-            >
-              Frequently Asked Questions.
-            </h2>
-            <p className="text-[#A5AFBD] text-sm font-light">
-              Clear facts about the product, architecture, and development status.
-            </p>
-          </Reveal>
+      {/* FILM */}
+      <section aria-label="Watch the film" className="border-t border-[#303A48] py-12">
+        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Watch the film.</h2>
+        <p className="mt-3 max-w-2xl leading-relaxed text-[#A5AFBD]">Big Tech built a trap for your attention. We built the exit switch.</p>
+        <div className="mt-6"><FilmEmbed /></div>
+      </section>
 
-          <div className="space-y-3">
-            {FAQ_ITEMS.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <Reveal key={item.q} delay={idx * 0.04}>
-                  <div className="rounded-2xl border border-[#303A48] bg-[#11151C] overflow-hidden transition-colors">
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="w-full px-6 py-5 flex items-center justify-between text-left text-[#F5F6F8] font-medium text-sm sm:text-base hover:text-[#A5AFBD] transition-colors gap-4 cursor-pointer"
-                      aria-expanded={isOpen}
-                    >
-                      <span className="font-display font-bold">{item.q}</span>
-                      <ChevronDown
-                        size={18}
-                        className={`text-[#778292] shrink-0 transition-transform duration-200 ${
-                          isOpen ? "rotate-180 text-[#D83A50]" : ""
-                        }`}
-                      />
-                    </button>
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.2, ease: "easeInOut" }}
-                          className="overflow-hidden"
-                        >
-                          <div className="px-6 pb-6 pt-2 text-[#A5AFBD] text-xs sm:text-sm leading-relaxed border-t border-[#303A48]">
-                            {item.a}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
+      {/* EXPLODED VIEW */}
+      <ExplodedView />
+
+      {/* COMPARISON */}
+      <section aria-label="Comparison" className="border-t border-[#303A48] py-12">
+        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Why not just an app?</h2>
+        <div className="mt-8 overflow-x-auto rounded-3xl border border-[#303A48]">
+          <table className="w-full min-w-[560px] text-left text-sm">
+            <thead>
+              <tr className="bg-[#11151C]">
+                <th className="p-4 font-semibold"></th>
+                <th className="p-4 font-semibold text-[#EB5268]">Nexus Ring</th>
+                <th className="p-4 font-semibold">Blocker apps</th>
+                <th className="p-4 font-semibold">Phone-only devices</th>
+              </tr>
+            </thead>
+            <tbody className="[&_td]:border-t [&_td]:border-[#303A48] [&_td]:p-4 [&_td]:text-[#A5AFBD]">
+              <tr><td className="font-semibold text-white">Covers PC + phone together</td><td>Yes — one dock, both switch</td><td>Sometimes</td><td>No — phone only</td></tr>
+              <tr><td className="font-semibold text-white">Strips feeds, keeps tutorials</td><td>Yes — surgical</td><td>All or nothing</td><td>All or nothing</td></tr>
+              <tr><td className="font-semibold text-white">Physical ritual</td><td>Magnetic totem, four wells</td><td>A tap on “skip”</td><td>A tap</td></tr>
+              <tr><td className="font-semibold text-white">Subscription</td><td>Never</td><td>Usually monthly</td><td>—</td></tr>
+              <tr><td className="font-semibold text-white">Privacy</td><td>100% local</td><td>Cloud accounts</td><td>Cloud accounts</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
-      {/* ════════════════ SECTION G: FINAL WAITLIST CTA ════════════════ */}
-      <section className="relative z-10 bg-[#11151C] py-32 text-center overflow-hidden border-t border-[#303A48]">
-        <Reveal className="relative z-10 max-w-2xl mx-auto px-6 md:px-12 space-y-6">
-          <div className="flex justify-center mb-2">
-            <Image
-              src="/branding/nexus-logo-vertical.png"
-              alt="Nexus Ring Vertical Mark"
-              width={72}
-              height={64}
-              className="h-16 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity"
-            />
-          </div>
-          <span className="eyebrow block">Early Access</span>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-black tracking-tight text-[#F5F6F8] leading-tight">
-            Build a more intentional workspace.
-          </h2>
-          <p className="text-[#A5AFBD] text-base md:text-lg font-light max-w-md mx-auto leading-relaxed">
-            Follow Nexus Ring&apos;s development, get prototype updates, and hear when early access becomes available.
+      {/* EDITIONS */}
+      <section aria-label="Editions and pricing" className="border-t border-[#303A48] py-12">
+        <p className="text-xs font-semibold uppercase tracking-[.20em] text-[#A5AFBD]">Kickstarter editions</p>
+        <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Reserve the price, not just the product.</h2>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          <article className="rounded-3xl border border-[#303A48] bg-[#11151C] p-6">
+            <h3 className="font-semibold">Maker Edition</h3>
+            <p className="mt-3 text-4xl font-semibold">$79</p>
+            <p className="mt-2 text-sm leading-relaxed text-[#A5AFBD]">The same Nexus brain in a 3D-printed body, assembled and ready to dock. Unlimited, all campaign.</p>
+          </article>
+          <article className="rounded-3xl border border-[#D83A50]/70 bg-[#11151C] p-6" style={{ boxShadow: "0 0 50px rgba(216,58,80,.25)" }}>
+            <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#EB5268]">VIP only · 10 units</p>
+            <h3 className="mt-1 font-semibold">Founder Edition</h3>
+            <p className="mt-3 text-4xl font-semibold">$89 <span className="text-lg text-[#A5AFBD] line-through">$199</span></p>
+            <p className="mt-2 text-sm leading-relaxed text-[#A5AFBD]">Numbered CNC aluminium dock + totem, DAY or NIGHT. Private launch-day link for $1 VIPs only.</p>
+            <VenomLink href="/reserve#paid" event="vip_cta_click" source="/-editions" className={`${primaryClass} mt-5`}>
+              Reserve VIP for $1
+            </VenomLink>
+          </article>
+          <article className="rounded-3xl border border-[#303A48] bg-[#11151C] p-6">
+            <h3 className="font-semibold">Founder Edition</h3>
+            <p className="mt-3 text-4xl font-semibold">$109</p>
+            <p className="mt-2 text-sm leading-relaxed text-[#A5AFBD]">The public launch wave — 100 numbered CNC aluminium units, then $199.</p>
+          </article>
+        </div>
+        <p className="mt-4 text-sm text-[#A5AFBD]">Every edition: lifetime core apps, zero subscriptions. $1 VIP deposit fully refundable anytime.</p>
+      </section>
+
+      {/* FOUNDER */}
+      <section aria-label="Meet the maker" className="grid items-center gap-8 border-t border-[#303A48] py-12 md:grid-cols-2">
+        <Image
+          src="/images/kickstarter/ks-desk-prototype-hero.jpg"
+          alt="The real Nexus Ring aluminium prototype on the maker’s desk"
+          width={1200}
+          height={900}
+          className="h-auto w-full rounded-3xl border border-[#303A48] object-cover"
+        />
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[.20em] text-[#A5AFBD]">Meet the maker</p>
+          <h2 className="mt-2 text-3xl font-semibold tracking-tight">Built by hand. Tested on my own brain.</h2>
+          <p className="mt-4 leading-relaxed text-[#A5AFBD]">
+            I’m Naqash Afzal — a Maker World Featured Creator with 100+ published designs. I built Nexus
+            because I was losing my own days to the feed, and every app I tried had a “skip” button.
+            The aluminium dock in this photo is real: CNC-machined, polished, and running our custom PCB.
           </p>
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={() => setShowComingSoon(true)}
-              className="inline-flex items-center gap-3 px-10 py-4 rounded-full font-semibold text-sm tracking-wide text-[#F5F6F8] bg-[#D83A50] hover:bg-[#EB5268] transition-all duration-150 shadow-[0_0_20px_rgba(216,58,80,0.3)] cursor-pointer"
-            >
-              <span>Join Early Access</span>
-              <ChevronRight size={16} />
-            </button>
-          </div>
-          <p className="text-[#778292] text-xs font-mono tracking-widest pt-2">
-            Currently in development · No payment required
+          <p className="mt-3 leading-relaxed text-[#A5AFBD]">
+            No venture theatre, no subscription trap. Just a physical switch that gives you your
+            attention back — <span className="text-white">Less Scroll. More Life.</span>
           </p>
-        </Reveal>
+          <Link href="/about" className="mt-4 inline-flex text-sm underline underline-offset-4">Read the full story</Link>
+        </div>
       </section>
 
-      <ComingSoonModal isOpen={showComingSoon} onClose={() => setShowComingSoon(false)} />
+      {/* FAQ */}
+      <section aria-label="Frequently asked questions" className="border-t border-[#303A48] py-12">
+        <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Questions, answered straight.</h2>
+        <div className="mt-8 divide-y divide-[#303A48] rounded-3xl border border-[#303A48] bg-[#11151C]">
+          {FAQS.map(([q, a]) => (
+            <details key={q} className="group p-5">
+              <summary className="cursor-pointer font-semibold marker:text-[#EB5268]">{q}</summary>
+              <p className="mt-2 leading-relaxed text-[#A5AFBD]">{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section aria-label="Reserve" className="rounded-3xl border border-[#D83A50]/60 bg-[#11151C] p-8 text-center sm:p-12" style={{ boxShadow: "0 0 70px rgba(216,58,80,.20)" }}>
+        <h2 className="mx-auto max-w-[20ch] text-3xl font-semibold tracking-tight sm:text-5xl">January 1. Ten VIP units. One switch.</h2>
+        <p className="mx-auto mt-4 max-w-xl leading-relaxed text-[#A5AFBD]">
+          Join the free list, or reserve the private $89 Founder link with a refundable $1.
+          Either way, your future self says thanks.
+        </p>
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+          <VenomLink href="/reserve#paid" event="vip_cta_click" source="/-final" className={primaryClass}>
+            Reserve VIP for $1
+          </VenomLink>
+          <Link href="/reserve#reserve-form" className="text-sm underline underline-offset-4">Join the free list</Link>
+        </div>
+      </section>
+
+      {/* STICKY MOBILE CTA */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[#303A48] bg-[#080A0E]/95 px-4 py-3 backdrop-blur sm:hidden">
+        <VenomLink href="/reserve#paid" event="vip_cta_click" source="/-sticky" className={`${primaryClass} w-full`}>
+          Reserve VIP for $1 · Jan 1
+        </VenomLink>
+      </div>
     </main>
   );
 }

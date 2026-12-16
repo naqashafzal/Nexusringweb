@@ -51,12 +51,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/campaign`,
-      lastModified: "2026-10-31",
+      lastModified: "2026-11-18",
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/preorder`,
+      url: `${baseUrl}/press`,
+      lastModified: "2026-11-18",
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/reserve`,
       lastModified: "2026-10-31",
       changeFrequency: "weekly",
       priority: 0.9,
@@ -80,6 +86,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
   ];
+
+  coreRoutes.push({ url: `${baseUrl}/product` }, { url: `${baseUrl}/support` });
 
   // Comparison Hub deep-dive pages
   const comparisonRoutes: MetadataRoute.Sitemap = Object.keys(COMPARISONS).map(

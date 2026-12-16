@@ -1,393 +1,682 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ChevronRight, Wrench } from "lucide-react";
-import ComingSoonModal from "@/components/ComingSoonModal";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronRight,
+  Leaf,
+  ShieldCheck,
+  Sparkles,
+  Wrench,
+} from "lucide-react";
+import {
+  KICKSTARTER_CAMPAIGN,
+  KICKSTARTER_COMPATIBILITY,
+  KICKSTARTER_ENVIRONMENTAL,
+  KICKSTARTER_FAQS,
+  KICKSTARTER_MODES,
+  KICKSTARTER_RISKS,
+  KICKSTARTER_TIERS,
+  KICKSTARTER_TOOL_GROUPS,
+} from "@/lib/kickstarter-data";
 
 export default function CampaignPage() {
-  const [showComingSoon, setShowComingSoon] = useState(false);
-  const [selectedTier, setSelectedTier] = useState<string>("Maker Edition");
-
-  const handleSelectTier = (tierName: string) => {
-    setSelectedTier(tierName);
-    setShowComingSoon(true);
-  };
-
   return (
     <main className="min-h-screen bg-[#080A0E] text-[#F5F6F8] font-sans pt-32 pb-32 overflow-x-hidden selection:bg-[#D83A50]/30 selection:text-white">
       <div className="fixed inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#303A48_1px,transparent_1px)] [background-size:24px_24px]" />
 
-      {/* 1. HERO */}
-      <section className="relative max-w-[1000px] mx-auto px-6 md:px-12 mb-28 text-center">
-        <motion.div initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="space-y-6 relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-mono tracking-widest uppercase">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#D83A50]" />
-            Development &amp; Crowdfunding Roadmap
+      {/* 1. KICKSTARTER HERO */}
+      <section className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-24 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="space-y-6 relative z-10"
+        >
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#35C98A]/40 bg-[#35C98A]/10 text-[#35C98A] text-[11px] font-mono tracking-widest uppercase">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#35C98A] animate-pulse" />
+            Open Development &amp; Community Roadmap · Maker Community
           </div>
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tighter leading-[0.95] text-white">
-            FOLLOW THE BUILD.<br />
-            <span className="text-[#A5AFBD]">BRING NEXUS RING TO LIFE.</span>
+
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tighter leading-[0.95] text-white uppercase">
+            IT&apos;S NOT JUST A DEVICE.<br />
+            <span className="text-[#D83A50]">IT&apos;S A SYSTEM BUILT TO FIGHT FOR YOUR FREEDOM.</span>
           </h1>
+
           <p className="text-[#A5AFBD] text-base sm:text-lg font-light leading-relaxed max-w-2xl mx-auto">
-            We are engineering the Nexus Ring from prototype to production. Follow our open development trail, inspect our CAD and firmware milestones, and register interest for the upcoming backer launch.
+            {KICKSTARTER_CAMPAIGN.blurb}
           </p>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto pt-2 text-left font-mono">
+            <div className="p-3.5 rounded-2xl border border-[#303A48] bg-[#11151C]">
+              <span className="text-[10px] text-[#778292] uppercase block">Hardware Status</span>
+              <span className="text-sm font-bold text-[#35C98A]">Tested Prototypes</span>
+            </div>
+            <div className="p-3.5 rounded-2xl border border-[#303A48] bg-[#11151C]">
+              <span className="text-[10px] text-[#778292] uppercase block">Community</span>
+              <span className="text-sm font-bold text-white">Discord Active</span>
+            </div>
+            <div className="p-3.5 rounded-2xl border border-[#303A48] bg-[#11151C]">
+              <span className="text-[10px] text-[#778292] uppercase block">Registration</span>
+              <span className="text-sm font-bold text-white">Free Waitlist</span>
+            </div>
+            <div className="p-3.5 rounded-2xl border border-[#303A48] bg-[#11151C]">
+              <span className="text-[10px] text-[#778292] uppercase block">Subscriptions</span>
+              <span className="text-sm font-bold text-[#D83A50]">$0 Forever</span>
+            </div>
+          </div>
+
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <button
-              type="button"
-              onClick={() => handleSelectTier("Priority Launch List")}
-              className="px-8 py-4 rounded-xl bg-[#D83A50] text-white font-bold text-sm tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_25px_rgba(255,64,90,0.35)] flex items-center gap-2 cursor-pointer"
+            <Link
+              href="/reserve"
+              className="px-8 py-4 rounded-xl bg-[#D83A50] text-white font-bold text-sm tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_25px_rgba(216,58,80,0.35)] flex items-center gap-2 cursor-pointer"
             >
-              <span>Register Early Interest</span> <ChevronRight size={16} />
-            </button>
+              <span>Join Early Access Waitlist</span>
+              <ArrowUpRight size={16} />
+            </Link>
             <a
-              href="#roadmap"
+              href="#tiers"
               className="px-8 py-4 rounded-xl border border-[#303A48] bg-[#11151C] text-white hover:border-[#D83A50] transition-all font-mono text-sm flex items-center gap-2"
             >
-              View Production Stages
+              <span>See Planned Editions</span>
+              <ChevronRight size={15} />
             </a>
           </div>
-          <p className="text-[11px] font-mono text-[#A5AFBD]">
-            No payment collected today · Transparent milestone updates
-          </p>
         </motion.div>
-      </section>
 
-      {/* 2. DEMO & STORY */}
-      <section id="demo" className="relative max-w-[1000px] mx-auto px-6 md:px-12 mb-28">
-        <div className="max-w-[540px] mx-auto aspect-square bg-[#11151C] border border-[#303A48] rounded-3xl overflow-hidden shadow-2xl mb-16 relative group p-2 flex items-center justify-center">
-          <Image
-            src="/images/nexus-totem-ignites-hub.gif"
-            alt="Nexus Ring Prototype Totem Docking & Ignition Demonstration"
-            width={358}
-            height={358}
-            className="w-full h-full object-contain rounded-2xl"
-            unoptimized
-          />
-          <div className="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-[#080A0E]/85 backdrop-blur-md border border-[#303A48] text-[10px] font-mono text-[#F5F6F8] uppercase tracking-wider flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#35C98A] animate-pulse" />
-            <span>Interactive Totem Ignition Sequence</span>
+        {/* Official Kickstarter Hero Visual */}
+        <div className="mt-12 rounded-3xl border border-[#303A48] bg-[#11151C] p-3 sm:p-4 shadow-2xl">
+          <div className="relative w-full rounded-2xl overflow-hidden bg-black border border-[#303A48]/60">
+            <Image
+              src="/images/launch/nexus-night-desk-render.webp"
+              alt="${productAlt}, NIGHT matte black"
+              width={1536}
+              height={1024}
+              priority
+              className="w-full h-auto block rounded-xl"
+            />
           </div>
-          <div className="absolute bottom-4 left-6 z-20 text-[10px] font-mono text-[#A5AFBD] uppercase bg-[#080A0E]/80 px-3 py-1 rounded-full border border-[#303A48]">
-            Functional Lab Prototype Benchmark
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-          <div className="space-y-4">
-            <span className="eyebrow block">The Intention</span>
-            <h2 className="text-2xl sm:text-3xl font-display font-bold text-white">
-              Why physical boundaries matter.
-            </h2>
-            <p className="text-sm text-[#A5AFBD] leading-relaxed font-light">
-              Digital app blockers and browser tabs compete for attention inside the exact same screen where distraction lives. A single click closes them.
-            </p>
-            <p className="text-sm text-[#A5AFBD] leading-relaxed font-light">
-              Nexus Ring introduces physical friction: a weighted totem that provides a tangible anchor for your mental state.
-            </p>
-          </div>
-          <div className="p-6 bg-[#11151C] border border-[#303A48] rounded-2xl flex flex-col items-center justify-center font-mono text-xs text-center space-y-2">
-            <span className="text-white font-bold">1. PHYSICAL TOTEM SEATING</span>
-            <span className="text-[#A5AFBD]">↓</span>
-            <span className="text-[#D83A50]">2. HALL-EFFECT CONTACTLESS SENSING</span>
-            <span className="text-[#A5AFBD]">↓</span>
-            <span className="text-white">3. ESP32-C3 FIRMWARE EVENT</span>
-            <span className="text-[#A5AFBD]">↓</span>
-            <span className="text-[#35C98A]">4. NEXUS COMPANION AUTOMATION</span>
-            <span className="text-[#A5AFBD]">↓</span>
-            <span className="text-white font-bold">5. WORKSPACE ADAPTS LOCALLY</span>
+          <div className="px-3 pt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#A5AFBD]">
+            <span className="text-white font-bold">LESS SCROLL. MORE LIFE. · DAY (SILVER) &amp; NIGHT (OBSIDIAN BLACK)</span>
+            <span>PC · MAC · LINUX · ANDROID · IOS · ZERO SUBSCRIPTIONS</span>
           </div>
         </div>
       </section>
 
-      {/* 2.5 ENGINEERING & CAD PROTOTYPING SHOWCASE */}
-      <section className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-6 rounded-3xl border border-[#303A48] bg-[#11151C] p-3 shadow-2xl">
-            <div className="relative aspect-[3/4] max-w-[420px] mx-auto rounded-2xl overflow-hidden bg-[#080A0E] border border-[#303A48]/50 flex items-center justify-center">
+      {/* 2. YOU'RE NOT LAZY — BREAK OUT OF THE DISTRACTION MATRIX */}
+      <section className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-24 space-y-10">
+        <div className="max-w-3xl space-y-4">
+          <span className="eyebrow block">Time to Break Out of the Distraction Matrix</span>
+          <h2 className="text-3xl sm:text-5xl font-display font-black text-white">
+            You&apos;re not lazy. The system is designed to steal your focus.
+          </h2>
+          <p className="text-base text-[#A5AFBD] leading-relaxed">
+            How many times have you sat down to work, study, or build something that actually matters — and five minutes later, one notification or one YouTube Short stole two hours of your life? You&apos;re trying to fight trillion-dollar algorithms using focus apps that live{" "}
+            <strong className="text-white">inside the exact screen trapping you</strong>.
+          </p>
+          <p className="text-base text-[#A5AFBD] leading-relaxed">
+            <strong className="text-white">Nexus Ring</strong> moves that decision off your screen onto your desk. One physical move opens your work tools, strips away Shorts and endless scroll traps (while keeping direct tutorials and search working), and syncs focus across your computer and phone —{" "}
+            <strong className="text-white">with zero monthly subscriptions, ever.</strong>
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+            <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
               <Image
-                src="/images/designer-creating-hardware.jpg"
-                alt="Graphic designer & CAD engineer modeling Nexus Ring hardware"
-                width={896}
-                height={1200}
-                className="w-full h-full object-contain rounded-xl"
+                src="/images/launch/nexus-day-desk-render.webp"
+                alt="${productAlt}, DAY silver and white"
+                width={1536}
+                height={1024}
+                className="w-full h-auto block"
               />
             </div>
-            <div className="p-3 mt-2 bg-[#080A0E] rounded-xl border border-[#303A48] flex justify-between text-[11px] font-mono text-[#A5AFBD]">
-              <span>INDUSTRIAL DESIGN &amp; CAD</span>
-              <span className="text-[#D83A50]">SURFACE MODELING &amp; TOLERANCING</span>
-            </div>
+            <p className="text-xs text-[#A5AFBD] font-mono">
+              Day (Silver) &amp; Night (Obsidian Black) — Less Scroll. More Life.
+            </p>
           </div>
 
-          <div className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#303A48] bg-[#11151C] text-[11px] font-mono text-[#35C98A] uppercase">
-              <Wrench size={13} />
-              <span>Design Iteration 04</span>
+          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+            <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
+              <Image
+                src="/images/proof/cue-flow.svg"
+                alt="Design diagram: choose a mode, dock the totem, and apply your saved workspace settings"
+                width={960}
+                height={540}
+                className="w-full h-auto block"
+              />
             </div>
-            <h3 className="text-2xl sm:text-3xl font-display font-bold text-white">
-              Engineered with industrial precision.
-            </h3>
-            <p className="text-sm text-[#A5AFBD] leading-relaxed font-light">
-              Every curve, chamfer, and internal component pocket is designed with parametric CAD tools to ensure exact alignment between the Neodymium core, Hall-effect ICs, and 360° light ring.
+            <p className="text-xs text-[#A5AFBD] font-mono">
+              You can&apos;t fight trillion-dollar algorithms with willpower alone — give your focus a physical switch.
             </p>
-            <div className="grid grid-cols-2 gap-3 pt-2">
-              <div className="p-3.5 rounded-xl border border-[#303A48] bg-[#11151C]">
-                <span className="text-[10px] font-mono text-[#D83A50] block uppercase">Tolerancing</span>
-                <span className="text-xs font-bold text-white">±0.15mm Detent Fit</span>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. CHOOSE. DOCK. WORK. + LIVE PROTOTYPE & APP RECORDINGS */}
+      <section id="demo" className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-24 space-y-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-5 space-y-5">
+            <span className="eyebrow block">How It Works</span>
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">
+              Choose. Dock. Work.
+            </h2>
+            <ul className="space-y-4 text-sm text-[#A5AFBD] leading-relaxed">
+              <li className="p-4 rounded-2xl border border-[#303A48] bg-[#11151C]">
+                <strong className="text-white">Choose your workspace.</strong> Set the apps, websites, and notification settings for each mode.
+              </li>
+              <li className="p-4 rounded-2xl border border-[#303A48] bg-[#11151C]">
+                <strong className="text-white">Place the totem.</strong> Nexus opens your selected tools and applies your focus rules. The light shows your active mode.
+              </li>
+              <li className="p-4 rounded-2xl border border-[#303A48] bg-[#11151C]">
+                <strong className="text-white">Lift it when you finish.</strong> Undocked mode ends the focus configuration.
+              </li>
+            </ul>
+            <p className="text-xs text-[#A5AFBD] leading-relaxed border-l-2 border-[#D83A50] pl-4">
+              The totem stays in view while you work. Repeating the same small movement gives each session a familiar beginning—and makes changing your intention a{" "}
+              <strong className="text-white">deliberate action</strong>.
+            </p>
+          </div>
+
+          <div className="lg:col-span-7 space-y-4">
+            <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 shadow-2xl space-y-3">
+              <div className="flex items-center justify-between text-[11px] font-mono text-[#A5AFBD]">
+                <span className="text-[#35C98A] font-bold">PROTOTYPE DEMO · ON THE HARDWARE PAGE</span>
+                <span>DOCK TO CLEAR DIGITAL NOISE</span>
               </div>
-              <div className="p-3.5 rounded-xl border border-[#303A48] bg-[#11151C]">
-                <span className="text-[10px] font-mono text-[#35C98A] block uppercase">Chassis Infill</span>
-                <span className="text-xs font-bold text-white">Carbon Matrix FDM</span>
+              <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
+                <Link href="/hardware#prototype-demo" className="block rounded-xl bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">Watch the working prototype on Hardware</Link>
               </div>
+              <p className="text-xs text-[#A5AFBD]">
+                Dock the magnetic totem to clear digital noise and start your configured focus session.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* One Desk. Four Ways to Take Control. */}
+        <div className="pt-8 space-y-8">
+          <div className="max-w-3xl space-y-3">
+            <span className="eyebrow block">Four Modes</span>
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">
+              One desk. Four ways to take control.
+            </h2>
+            <p className="text-sm text-[#A5AFBD] leading-relaxed">
+              Build a workspace around your actual work. Open your editor for writing, gather your creative tools, or prepare a call. Configure apps to launch, close, or remain available, with supported{" "}
+              <strong className="text-white">website, notification, audio, theme, and wallpaper controls</strong>.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {KICKSTARTER_MODES.map((m) => (
+              <div key={m.name} className="p-5 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-2">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: m.color }} />
+                  <strong className="text-white font-display text-base">{m.name}</strong>
+                </div>
+                <p className="text-xs text-[#A5AFBD] leading-relaxed">{m.summary}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 shadow-2xl">
+            <Image
+              src="/images/proof/four-modes.svg"
+              alt="Four configurable modes: Deep Work, Creative, Meeting and Break"
+              width={960}
+              height={540}
+              className="w-full h-auto block rounded-2xl"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+              <span className="text-[10px] font-mono text-[#35C98A] font-bold uppercase block">
+                PROTOTYPE DEMO · ON THE HARDWARE PAGE
+              </span>
+              <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
+                <Link href="/hardware#prototype-demo" className="block rounded-xl bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">Watch the working prototype on Hardware</Link>
+              </div>
+              <p className="text-xs text-[#A5AFBD]">
+                Switching live between Deep Work, Creative, Meeting, and Break modes.
+              </p>
+            </div>
+
+            <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+              <span className="text-[10px] font-mono text-[#35C98A] font-bold uppercase block">
+                APP RECORDING · IN PRESS
+              </span>
+              <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
+                <Link href="/press" className="block rounded-xl bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">See the real app recording in Press</Link>
+              </div>
+              <p className="text-xs text-[#A5AFBD]">
+                Docking into Deep Work blocks distracting websites, launches your work tools, and starts a Nexus Flow sprint.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. DEVELOPMENT STATUS */}
-      <section className="relative max-w-[800px] mx-auto px-6 md:px-12 mb-28">
-        <h2 className="text-3xl font-display font-bold text-white mb-2 text-center">
-          Where the project stands today.
-        </h2>
-        <p className="text-xs text-[#A5AFBD] text-center mb-8">
-          Verified status of ongoing engineering and software deliverables.
-        </p>
-        <div className="space-y-2 font-mono text-xs">
-          {[
-            { f: "Product concept & 4-mode layout", s: "VALIDATED", c: "bg-[#35C98A]/20 text-[#35C98A]" },
-            { f: "Industrial CAD modeling & exploded assembly", s: "VALIDATED", c: "bg-[#35C98A]/20 text-[#35C98A]" },
-            { f: "3D-printable chassis prototype (FDM)", s: "PROTOTYPE", c: "bg-[#F0B35A]/20 text-[#F0B35A]" },
-            { f: "Hall sensor magnetic testing", s: "TESTING", c: "bg-[#F0B35A]/20 text-[#F0B35A]" },
-            { f: "ESP32-C3 firmware state machine", s: "IN DEVELOPMENT", c: "bg-[#D83A50]/20 text-[#D83A50]" },
-            { f: "Custom PCB integration & routing", s: "IN DEVELOPMENT", c: "bg-[#D83A50]/20 text-[#D83A50]" },
-            { f: "Desktop companion software daemon", s: "IN DEVELOPMENT", c: "bg-[#D83A50]/20 text-[#D83A50]" },
-            { f: "Manufacturing tooling & pilot run", s: "PLANNED", c: "bg-[#303A48] text-[#A5AFBD]" },
-            { f: "Campaign production & fulfillment", s: "PLANNED", c: "bg-[#303A48] text-[#A5AFBD]" },
-          ].map((row) => (
-            <div key={row.f} className="flex justify-between items-center p-3.5 border-b border-[#303A48] bg-[#11151C] rounded-lg">
-              <span className="text-[#F5F6F8]">{row.f}</span>
-              <span className={`px-2.5 py-0.5 rounded text-[10px] font-bold ${row.c}`}>{row.s}</span>
+      {/* 4. DISTRACTION CONTROL, PHONE SYNC & NEXUS FLOW */}
+      <section className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-24 space-y-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div className="space-y-4">
+            <span className="eyebrow block">Purposeful Browsing &amp; Mobile Sync</span>
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">
+              Keep the tutorial. Lose the rabbit hole.
+            </h2>
+            <p className="text-sm text-[#A5AFBD] leading-relaxed">
+              YouTube can be useful without its recommendation feed. The{" "}
+              <strong className="text-white">Nexus browser extension</strong> hides{" "}
+              <strong className="text-white">supported recommendation and Shorts</strong> surfaces while keeping search and direct videos available. Supported{" "}
+              <strong className="text-white">Reddit and X feed filters</strong> offer the same purposeful approach.
+            </p>
+            <p className="text-sm text-[#A5AFBD] leading-relaxed">
+              The mobile companion (<strong className="text-white">Android & iOS</strong>) brings the session to your phone through{" "}
+              <strong className="text-white">local pairing</strong>, an{" "}
+              <strong className="text-white">approved-app launcher</strong>, and permission-based{" "}
+              <strong className="text-white">focus shielding and Do Not Disturb</strong>.
+            </p>
+          </div>
+          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+            <span className="text-[10px] font-mono text-[#35C98A] font-bold uppercase block">
+              CONNECTION DIAGRAM · OPTIONAL PHONE PAIRING
+            </span>
+            <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
+              <Image
+                src="/images/proof/desk-pairing.svg"
+                alt="Connection diagram: USB-C dock to desktop, with optional sync to a paired phone"
+                width={960}
+                height={540}
+                className="w-full h-auto block"
+              />
+            </div>
+            <p className="text-xs text-[#A5AFBD]">
+              On supported platforms, a paired phone can apply its configured focus controls. Permissions and features vary by platform.
+            </p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3 order-2 lg:order-1">
+            <span className="text-[10px] font-mono text-[#35C98A] font-bold uppercase block">
+              APP RECORDING · IN PRESS
+            </span>
+            <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
+              <Link href="/press" className="block rounded-xl bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">See the real app recording in Press</Link>
+            </div>
+            <p className="text-xs text-[#A5AFBD]">
+              Nexus Shield and Nexus Flow paired with a real 3D CAD workflow.
+            </p>
+          </div>
+          <div className="space-y-4 order-1 lg:order-2">
+            <span className="eyebrow block">Nexus Flow</span>
+            <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">
+              A clear next step.
+            </h2>
+            <p className="text-sm text-[#A5AFBD] leading-relaxed">
+              A blocker cannot choose your next step.{" "}
+              <strong className="text-white">Nexus Flow</strong> gives your focus a destination: break projects into tasks, choose one, and anchor it to a{" "}
+              <strong className="text-white">timed sprint</strong>. Capture stray thoughts in the scratchpad, keep notes close, and review where your time went.
+            </p>
+            <p className="text-sm text-[#A5AFBD] leading-relaxed">
+              Your core tasks and session records{" "}
+              <strong className="text-white">stay local</strong>. All rewards include ongoing access to the core Nexus apps{" "}
+              <strong className="text-white">without a mandatory Nexus subscription</strong>.{" "}
+              <strong className="text-white">Optional AI</strong> can help with task breakdowns and session summaries; external providers may charge separately.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. REWARD TIERS (EXACT 4 KICKSTARTER TIERS) */}
+      <section id="tiers" className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-28">
+        <div className="text-center mb-14 space-y-3">
+          <span className="eyebrow block">Planned Hardware Editions</span>
+          <h2 className="text-3xl md:text-5xl font-display font-black text-white">
+            Choose your Nexus Ring.
+          </h2>
+          <p className="text-sm text-[#A5AFBD] max-w-2xl mx-auto">
+            Every reward tier includes lifetime core access to the desktop (Windows, macOS, Linux) and Android & iOS companion apps with zero mandatory subscription fees. Estimated delivery: <strong className="text-white">July 2027</strong>.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {KICKSTARTER_TIERS.map((tier) => (
+            <div
+              key={tier.id}
+              className={`rounded-3xl border p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden ${
+                tier.featured
+                  ? "border-[#D83A50]/60 bg-[#1B222D] shadow-[0_0_35px_rgba(216,58,80,0.16)]"
+                  : "border-[#303A48] bg-[#11151C]"
+              }`}
+            >
+              <div className="space-y-5">
+                <div className="rounded-2xl overflow-hidden border border-[#303A48]/70 bg-black">
+                  <div className="flex min-h-24 flex-col justify-end bg-[#181d25] px-5 py-4" aria-hidden="true"><p className="text-[10px] font-semibold uppercase tracking-widest text-[#A5AFBD]">Nexus Ring · Campaign tier</p><p className="mt-1 text-lg font-semibold">{tier.name}</p></div>
+                </div>
+
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <span
+                      className={`inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded border mb-2 ${
+                        tier.featured
+                          ? "bg-[#D83A50]/15 text-[#D83A50] border-[#D83A50]/40"
+                          : "bg-[#080A0E] text-[#A5AFBD] border-[#303A48]"
+                      }`}
+                    >
+                      {tier.badge}
+                    </span>
+                    <h3 className="text-2xl font-display font-bold text-white">{tier.name}</h3>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <div className="text-3xl font-display font-black text-white">{tier.price}</div>
+                    {tier.regularPrice && (
+                      <div className="text-xs font-mono text-[#778292] line-through">
+                        Reg. {tier.regularPrice}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <p className="text-xs text-[#A5AFBD] leading-relaxed font-light">
+                  {tier.description}
+                </p>
+
+                <div className="space-y-2 border-t border-[#303A48] pt-4">
+                  <span className="text-[10px] font-mono text-[#778292] uppercase tracking-wider block">
+                    Included Items
+                  </span>
+                  <ul className="space-y-1.5 text-xs text-[#F5F6F8] font-mono">
+                    {tier.items.map((item) => (
+                      <li key={item.label} className="flex items-start gap-2">
+                        <CheckCircle2 size={14} className="text-[#35C98A] shrink-0 mt-0.5" />
+                        <span>
+                          {item.qty > 1 ? `${item.qty}× ` : ""}
+                          {item.label}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 text-[11px] font-mono text-[#A5AFBD] bg-[#080A0E] p-3 rounded-xl border border-[#303A48]">
+                  <div>
+                    <span className="text-[#778292] block text-[10px]">EST. DELIVERY</span>
+                    <span className="text-white font-semibold">{tier.delivery}</span>
+                  </div>
+                  <div>
+                    <span className="text-[#778292] block text-[10px]">AVAILABILITY</span>
+                    <span className="text-white font-semibold">{tier.limit}</span>
+                  </div>
+                  <div className="col-span-2 pt-1 border-t border-[#303A48]/60">
+                    <span className="text-[#778292] block text-[10px]">FULFILLMENT</span>
+                    <span>{tier.shipping}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-6">
+                <Link
+                  href="/reserve"
+                  className={`w-full py-3.5 px-5 rounded-xl text-xs font-mono font-bold text-center transition-colors flex items-center justify-center gap-2 cursor-pointer ${
+                    tier.featured
+                      ? "bg-[#D83A50] text-white hover:bg-[#EB5268] shadow-[0_0_15px_rgba(216,58,80,0.3)]"
+                      : "bg-[#1B222D] border border-[#303A48] text-white hover:border-[#D83A50]"
+                  }`}
+                >
+                  <span>Join Waitlist for {tier.shortName}</span>
+                  <ArrowUpRight size={14} />
+                </Link>
+              </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 4. PLANNED BACKER TIERS */}
-      <section id="tiers" className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-28">
-        <div className="text-center mb-14 space-y-2">
-          <span className="eyebrow block">Planned Editions</span>
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
-            Choose your planned tier.
+      {/* 6. NEXT: YOUR DESK (PRODUCTION RUN + HARDWARE PROOF) */}
+      <section id="roadmap" className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-28 space-y-10">
+        <div className="max-w-3xl space-y-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#303A48] bg-[#11151C] text-[11px] font-mono text-[#35C98A] uppercase">
+            <Wrench size={13} />
+            <span>Built &amp; Tested · First Production Run</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">
+            Next: your desk.
           </h2>
-          <p className="text-xs text-[#A5AFBD]">
-            Provisional pricing targets for crowdfunding campaign. Final numbers will be announced at launch.
+          <p className="text-sm text-[#A5AFBD] leading-relaxed">
+            Nexus Ring is <strong className="text-white">built and tested</strong>. We&apos;re launching our{" "}
+            <strong className="text-white">first production run</strong>. Choose your assembled device — the 3D-printed Maker Edition ($79, same brain, stays all campaign) or the CNC aluminium Founder Edition (10 VIP-only at $89; public tiers start at $109 for 100 units, then $199). The production run covers{" "}
+            <strong className="text-white">
+              component sourcing, enclosure manufacturing, assembly, unit checks, packaging, and delivery
+            </strong>
+            .
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Maker Tier */}
-          <div className="p-8 border border-[#303A48] bg-[#11151C] rounded-3xl relative flex flex-col justify-between">
-            <div>
-              <span className="absolute top-5 right-5 bg-[#1B222D] text-[#A5AFBD] border border-[#303A48] px-2.5 py-0.5 rounded text-[10px] font-mono tracking-widest uppercase">
-                Digital CAD
-              </span>
-              <h3 className="text-2xl font-display font-bold text-white mb-1">MAKER</h3>
-              <div className="text-3xl font-display font-black text-white mb-2">$15 <span className="text-xs text-[#A5AFBD] font-mono font-normal">(Target)</span></div>
-              <p className="text-xs text-[#D83A50] font-bold mb-4">Print your own Nexus Ring chassis.</p>
-              <p className="text-xs text-[#A5AFBD] mb-6 font-light">Target: 3D printing enthusiasts and DIY builders with their own printers.</p>
-              <ul className="space-y-2 text-xs text-[#A5AFBD] mb-8 font-mono">
-                <li>✓ Parametric STEP &amp; STL files</li>
-                <li>✓ 3D print slicer profiles (Bambu / Prusa)</li>
-                <li>✓ Bill of materials &amp; supplier links</li>
-                <li>✓ Wiring &amp; assembly documentation</li>
-                <li>✓ Open firmware source access</li>
-              </ul>
+          <div className="rounded-2xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+            <div className="rounded-xl overflow-hidden border border-[#303A48]/60 bg-black">
+              <Link href="/hardware#prototype-demo" className="block rounded-xl bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">Watch the working prototype on Hardware</Link>
             </div>
-            <div>
-              <button
-                type="button"
-                onClick={() => handleSelectTier("Maker Edition ($15 Target)")}
-                className="w-full py-3.5 rounded-xl border border-[#303A48] bg-[#1B222D] text-white text-xs font-mono font-bold hover:border-[#D83A50] transition-colors cursor-pointer"
-              >
-                Register Interest
-              </button>
-            </div>
+            <p className="text-xs text-[#A5AFBD]">
+              Dock the magnetic totem to clear digital noise and start your configured focus session.
+            </p>
           </div>
 
-          {/* Hacker Tier */}
-          <div className="p-8 border border-[#D83A50]/40 bg-[#1B222D] rounded-3xl relative flex flex-col justify-between shadow-[0_0_30px_rgba(255,64,90,0.12)]">
-            <div>
-              <span className="absolute top-5 right-5 bg-[#D83A50]/10 text-[#D83A50] border border-[#D83A50]/30 px-2.5 py-0.5 rounded text-[10px] font-mono tracking-widest uppercase">
-                Hardware Kit
-              </span>
-              <h3 className="text-2xl font-display font-bold text-white mb-1">HACKER</h3>
-              <div className="text-3xl font-display font-black text-white mb-2">$49 <span className="text-xs text-[#A5AFBD] font-mono font-normal">(Target)</span></div>
-              <p className="text-xs text-[#D83A50] font-bold mb-4">Official electronics kit. You print the body.</p>
-              <p className="text-xs text-[#A5AFBD] mb-6 font-light">Target: makers who want official electronics without having to source individual ICs.</p>
-              <ul className="space-y-2 text-xs text-[#A5AFBD] mb-8 font-mono">
-                <li>✓ Custom Nexus Ring PCB</li>
-                <li>✓ ESP32-C3 microcontroller module</li>
-                <li>✓ 4x Hall-effect sensor array</li>
-                <li>✓ Neodymium magnets &amp; LED ring</li>
-                <li>✓ Digital Maker enclosure files</li>
-              </ul>
+          <div className="rounded-2xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+            <div className="rounded-xl overflow-hidden border border-[#303A48]/60 bg-black">
+              <Image
+                src="/images/launch/nexus-night-desk-render.webp"
+                alt="${productAlt}, NIGHT matte black"
+                width={1536}
+                height={1024}
+                className="w-full h-auto block"
+              />
             </div>
-            <div>
-              <button
-                type="button"
-                onClick={() => handleSelectTier("Hacker Hardware Kit ($49 Target)")}
-                className="w-full py-3.5 rounded-xl bg-[#D83A50] text-white text-xs font-mono font-bold hover:bg-[#EB5268] transition-colors cursor-pointer"
-              >
-                Register Interest
-              </button>
-            </div>
+            <p className="text-xs text-[#A5AFBD]">
+              Intent Control — one physical motion anchors your intention before screens can hijack your attention.
+            </p>
           </div>
 
-          {/* Pro Tier */}
-          <div className="p-8 border border-[#303A48] bg-[#11151C] rounded-3xl relative flex flex-col justify-between">
-            <div>
-              <span className="absolute top-5 right-5 bg-[#1B222D] text-[#A5AFBD] border border-[#303A48] px-2.5 py-0.5 rounded text-[10px] font-mono tracking-widest uppercase">
-                Assembled
-              </span>
-              <h3 className="text-2xl font-display font-bold text-white mb-1">PRO DESK SET</h3>
-              <div className="text-3xl font-display font-black text-white mb-2">$129 <span className="text-xs text-[#A5AFBD] font-mono font-normal">(Target)</span></div>
-              <p className="text-xs text-white font-bold mb-4">Fully assembled hardware. Ready on your desk.</p>
-              <p className="text-xs text-[#A5AFBD] mb-6 font-light">Target: developers, designers, and focus enthusiasts who want a plug-and-play experience.</p>
-              <ul className="space-y-2 text-xs text-[#A5AFBD] mb-8 font-mono">
-                <li>✓ Fully assembled Nexus Ring controller</li>
-                <li>✓ Weighted magnetic totem</li>
-                <li>✓ Braided USB Type-C cable</li>
-                <li>✓ Companion software access</li>
-                <li>✓ Setup guide &amp; packaging</li>
-              </ul>
+          <div className="rounded-2xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+            <div className="rounded-xl overflow-hidden border border-[#303A48]/60 bg-black">
+              <Image
+                src="/images/proof/pcb-cad.webp"
+                alt="CAD view of the Nexus Ring PCB with headers, buzzer and USB-C connector"
+                width={1300}
+                height={975}
+                className="w-full h-auto block"
+              />
             </div>
-            <div>
-              <button
-                type="button"
-                onClick={() => handleSelectTier("Pro Desk Set ($129 Target)")}
-                className="w-full py-3.5 rounded-xl border border-[#303A48] bg-[#1B222D] text-white text-xs font-mono font-bold hover:border-[#D83A50] transition-colors cursor-pointer"
-              >
-                Register Interest
-              </button>
-            </div>
+            <p className="text-xs text-[#A5AFBD]">
+              Custom hardware architecture engineered for tactile, low-latency desktop focus control.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* 5. PRODUCTION ROADMAP */}
-      <section id="roadmap" className="relative max-w-[1000px] mx-auto px-6 md:px-12 mb-28">
-        <div className="text-center mb-12 space-y-2">
-          <span className="eyebrow block">Execution Strategy</span>
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-white">
-            Production Roadmap.
+      {/* 7. THE TOOLS BEHIND A MORE INTENTIONAL WORKDAY (12 GROUPS) */}
+      <section className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-28 space-y-10">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <span className="eyebrow block">Complete Feature Breakdown</span>
+          <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
+            The tools behind a more intentional workday.
           </h2>
-          <p className="text-xs text-[#A5AFBD]">
-            Our progressive path from validated prototypes through pilot runs to backer delivery.
+          <p className="text-xs sm:text-sm text-[#A5AFBD]">
+            Choose the features that fit your work; connected services and stronger restrictions require their relevant permissions.
           </p>
         </div>
 
-        <div className="space-y-4">
-          {[
-            {
-              phase: "Phase 01 — Prototype Validation",
-              desc: "3D chassis iteration, magnetic flux alignment, Hall-effect debouncing, and local firmware state-machine verification.",
-              status: "Current Stage",
-            },
-            {
-              phase: "Phase 02 — Design for Manufacturing (DFM)",
-              desc: "PCB revision for automated pick-and-place assembly, enclosure optimization for low-run tooling, supplier selection.",
-              status: "Upcoming",
-            },
-            {
-              phase: "Phase 03 — Pilot Batch & QA",
-              desc: "Small pre-production run to validate assembly tolerances, sensor consistency, and packaging integrity.",
-              status: "Planned",
-            },
-            {
-              phase: "Phase 04 — Backer Manufacturing",
-              desc: "PCB production, component sourcing, surface finishing, and quality control verification.",
-              status: "Planned",
-            },
-            {
-              phase: "Phase 05 — Fulfillment & Updates",
-              desc: "Direct shipping, onboarding documentation, open-source firmware distribution, and software updates.",
-              status: "Planned",
-            },
-          ].map((p, idx) => (
-            <div key={p.phase} className="p-5 rounded-2xl border border-[#303A48] bg-[#11151C] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="space-y-1">
-                <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-wider">Step 0{idx + 1}</span>
-                <h4 className="font-bold text-white text-sm">{p.phase}</h4>
-                <p className="text-xs text-[#A5AFBD] font-light max-w-xl">{p.desc}</p>
-              </div>
-              <span className="text-[10px] font-mono px-2.5 py-1 rounded bg-[#080A0E] border border-[#303A48] text-[#A5AFBD] shrink-0 self-start sm:self-auto">
-                {p.status}
-              </span>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {KICKSTARTER_TOOL_GROUPS.map((group) => (
+            <div
+              key={group.title}
+              className="p-6 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-3"
+            >
+              <h3 className="text-base font-display font-bold text-white">{group.title}</h3>
+              <ul className="space-y-2 text-xs text-[#A5AFBD] leading-relaxed">
+                {group.bullets.map((b) => (
+                  <li key={b} className="flex items-start gap-2">
+                    <span className="text-[#D83A50] mt-1">•</span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
+
+        {/* Ecosystem & Local Control Visuals */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+            <Image
+              src="/images/proof/desk-pairing.svg"
+              alt="Connection diagram: USB-C dock to desktop, with optional sync to a paired phone"
+              width={960}
+              height={540}
+              className="w-full h-auto block rounded-2xl"
+            />
+            <p className="text-xs text-[#A5AFBD]">
+              Unified desk ecosystem — Nexus Ring connects your physical workspace, desktop PC (Windows, macOS, Linux), and Android & iOS mobile companion.
+            </p>
+          </div>
+          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+            <Image
+              src="/images/proof/local-settings.svg"
+              alt="Diagram of mode settings, session tools, and optional software integrations"
+              width={960}
+              height={540}
+              className="w-full h-auto block rounded-2xl"
+            />
+            <p className="text-xs text-[#A5AFBD]">
+              100% local control — core focus rules and session data stay on your devices with zero mandatory subscriptions.
+            </p>
+          </div>
+        </div>
       </section>
 
-      {/* 6. RISKS & CHALLENGES */}
-      <section className="relative max-w-[1000px] mx-auto px-6 md:px-12 mb-28">
-        <h2 className="text-3xl font-display font-bold text-white mb-2 text-center">
-          Risks &amp; Open Engineering Challenges.
-        </h2>
-        <p className="text-xs text-[#A5AFBD] text-center mb-8">
-          Hardware development involves real challenges. Here is what we are actively solving.
-        </p>
+      {/* 8. COMPATIBILITY AT A GLANCE */}
+      <section className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-28 space-y-8">
+        <div className="text-center space-y-2">
+          <span className="eyebrow block">Supported Platforms</span>
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-white">
+            Compatibility at a glance.
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {KICKSTARTER_COMPATIBILITY.map((item) => (
+            <div
+              key={item.platform}
+              className="p-6 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-2"
+            >
+              <h3 className="text-sm font-display font-bold text-white">{item.platform}</h3>
+              <p className="text-xs text-[#A5AFBD] leading-relaxed">{item.details}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 max-w-2xl mx-auto space-y-3">
+          <Link href="/hardware#prototype-demo" className="block rounded-xl bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">See the working prototype on Hardware</Link>
+          <p className="text-xs text-[#A5AFBD] text-center">
+            Prototype footage and reference photographs are collected on the Hardware and Press pages.
+          </p>
+        </div>
+      </section>
+
+      {/* 9. RISKS, ENVIRONMENTAL & TRANSPARENCY */}
+      <section className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-28 space-y-8">
+        <div className="text-center space-y-2">
+          <span className="eyebrow block">Transparency</span>
+          <h2 className="text-3xl font-display font-bold text-white">
+            Risks, Challenges &amp; Environmental Commitment.
+          </h2>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {[
-            {
-              t: "Magnetic Flux Tolerance",
-              d: "Permanent magnets and Hall sensors need repeatable sensor triggering across thermal variations and assembly clearances.",
-            },
-            {
-              t: "PCB Revisions",
-              d: "Transitioning from prototype modules to a single integrated custom board requires testing for noise immunity and ESD protection.",
-            },
-            {
-              t: "Cross-Platform Companion",
-              d: "Operating systems (Windows, macOS, Linux) have different APIs for notification muting, site filtering, and app launching.",
-            },
-            {
-              t: "Enclosure Material Sourcing",
-              d: "Balancing the premium feel of billet CNC parts against the accessible cost of additive manufacturing.",
-            },
-          ].map((r) => (
-            <div key={r.t} className="p-5 border border-[#303A48] bg-[#11151C] rounded-2xl space-y-1">
-              <strong className="text-white text-sm block">{r.t}</strong>
-              <p className="text-xs text-[#A5AFBD] font-light leading-relaxed">{r.d}</p>
+          {KICKSTARTER_RISKS.map((r) => (
+            <div key={r.title} className="p-5 border border-[#303A48] bg-[#11151C] rounded-2xl space-y-1.5">
+              <strong className="text-white text-sm block">{r.title}</strong>
+              <p className="text-xs text-[#A5AFBD] font-light leading-relaxed">{r.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="p-6 rounded-2xl border border-[#35C98A]/30 bg-[#35C98A]/5 space-y-2">
+            <div className="flex items-center gap-2 text-[#35C98A] text-xs font-mono font-bold uppercase">
+              <Leaf size={14} />
+              <span>Environmental Commitment · Long-Lasting Design</span>
+            </div>
+            <p className="text-xs text-[#A5AFBD] leading-relaxed">{KICKSTARTER_ENVIRONMENTAL}</p>
+          </div>
+          <div className="p-6 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-2">
+            <div className="flex items-center gap-2 text-[#F5F6F8] text-xs font-mono font-bold uppercase">
+              <Sparkles size={14} className="text-[#D83A50]" />
+              <span>Visual &amp; AI Transparency</span>
+            </div>
+            <p className="text-xs text-[#A5AFBD] leading-relaxed">
+              Campaign visuals include three clearly labeled categories: actual prototype footage, real app screen recordings, and AI-assisted design concept banners. All hardware CAD, firmware, desktop/mobile software, and prototype recordings are original and owned by us.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 10. KICKSTARTER FAQs */}
+      <section className="relative max-w-[960px] mx-auto px-6 md:px-12 mb-28 space-y-6">
+        <div className="text-center space-y-2">
+          <span className="eyebrow block">Campaign FAQ</span>
+          <h2 className="text-3xl font-display font-bold text-white">
+            Frequently Asked Questions.
+          </h2>
+        </div>
+        <div className="space-y-3">
+          {KICKSTARTER_FAQS.map((faq) => (
+            <div
+              key={faq.q}
+              className="p-5 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-2"
+            >
+              <h3 className="text-sm sm:text-base font-display font-bold text-white">{faq.q}</h3>
+              <p className="text-xs sm:text-sm text-[#A5AFBD] leading-relaxed">{faq.a}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 7. CTA */}
-      <section className="relative max-w-[900px] mx-auto px-6 md:px-12 text-center bg-[#11151C] border border-[#303A48] p-12 md:p-20 rounded-3xl">
-        <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
-          Back the vision before public launch.
+      {/* 11. FINAL CTA */}
+      <section className="relative max-w-[900px] mx-auto px-6 md:px-12 text-center bg-[#11151C] border border-[#303A48] p-12 md:p-20 rounded-3xl space-y-6">
+        <div className="inline-flex items-center gap-2 text-xs font-mono text-[#35C98A]">
+          <ShieldCheck size={15} />
+          <span>ZERO MANDATORY SUBSCRIPTION · LIFETIME CORE APPS INCLUDED</span>
+        </div>
+        <h2 className="text-3xl md:text-4xl font-display font-bold text-white">
+          Join the Nexus Ring Waitlist.
         </h2>
-        <p className="text-sm md:text-base text-[#A5AFBD] mb-8 max-w-xl mx-auto font-light leading-relaxed">
-          Join our notification list to receive behind-the-scenes engineering logs and early backer access when our crowdfunding campaign opens.
+        <p className="text-sm md:text-base text-[#A5AFBD] max-w-xl mx-auto font-light leading-relaxed">
+          Be the first to get CAD models, firmware drops, and early production notice.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <button
-            type="button"
-            onClick={() => handleSelectTier("Priority Backer List")}
-            className="px-8 py-4 rounded-xl bg-[#D83A50] text-white font-bold tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_25px_rgba(255,64,90,0.35)] cursor-pointer"
+          <Link
+            href="/reserve"
+            className="px-8 py-4 rounded-xl bg-[#D83A50] text-white font-bold tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_25px_rgba(216,58,80,0.35)] inline-flex items-center gap-2 cursor-pointer"
           >
-            Join Priority List
-          </button>
+            <span>Join Early Access Waitlist</span>
+            <ArrowUpRight size={16} />
+          </Link>
+          <Link
+            href="/preorder"
+            className="px-8 py-4 rounded-xl border border-[#303A48] bg-[#11151C] hover:border-[#D83A50] text-white font-mono text-sm transition-colors inline-flex items-center gap-2"
+          >
+            <span>Configure Editions &amp; Kits</span>
+            <ChevronRight size={16} />
+          </Link>
         </div>
       </section>
-
-      <ComingSoonModal
-        isOpen={showComingSoon}
-        onClose={() => setShowComingSoon(false)}
-        tierName={selectedTier}
-      />
     </main>
   );
 }

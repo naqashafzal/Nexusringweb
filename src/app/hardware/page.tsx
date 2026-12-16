@@ -9,8 +9,10 @@ import {
   RefreshCw,
   Box,
   Cpu,
+  ArrowUpRight,
 } from "lucide-react";
-import ComingSoonModal from "@/components/ComingSoonModal";
+import { DockingDemo } from "@/components/LaunchPages";
+import { KICKSTARTER_URL } from "@/lib/kickstarter-data";
 
 const ExplodedRingCanvas = dynamic(() => import("@/components/ExplodedRingCanvas"), {
   ssr: false,
@@ -81,7 +83,6 @@ const HARDWARE_COMPONENTS = [
 ];
 
 export default function HardwarePage() {
-  const [showComingSoon, setShowComingSoon] = useState(false);
   const [selectedCompId, setSelectedCompId] = useState<string>("totem");
 
   const selectedComp = HARDWARE_COMPONENTS.find((c) => c.id === selectedCompId) || HARDWARE_COMPONENTS[0];
@@ -310,15 +311,15 @@ export default function HardwarePage() {
             <div className="mt-6 rounded-2xl border border-[#303A48] overflow-hidden bg-[#080A0E] p-2">
               <div className="relative w-full rounded-xl overflow-hidden bg-black">
                 <Image
-                  src="/images/prototype-desk-angle-lit.jpg"
-                  alt="Real Nexus Ring physical prototype on desk"
-                  width={4032}
-                  height={2268}
+                  src="/images/proof/desk-angle-lit.webp"
+                  alt="Photograph of the working Nexus Ring prototype, docked beside a keyboard"
+                  width={1600}
+                  height={900}
                   className="w-full h-auto block"
                 />
               </div>
               <div className="p-3 mt-1 bg-[#11151C] rounded-lg border border-[#303A48] flex justify-between text-[10px] font-mono text-[#A5AFBD]">
-                <span>BENCH PROTOTYPE REV 03</span>
+                <span>WORKING PROTOTYPE</span>
                 <span className="text-[#D83A50]">REAL HARDWARE ON DESK</span>
               </div>
             </div>
@@ -510,15 +511,15 @@ export default function HardwarePage() {
             <div className="mt-6 rounded-2xl border border-[#303A48] overflow-hidden bg-[#080A0E] p-2">
               <div className="relative w-full rounded-xl overflow-hidden bg-black">
                 <Image
-                  src="/images/hardware-custom-silicon.jpg"
-                  alt="Bespoke Architecture - Custom silicon engineered purely for human peace"
-                  width={1200}
-                  height={896}
+                  src="/images/proof/pcb-cad.webp"
+                  alt="CAD view of the Nexus Ring PCB with headers, buzzer and USB-C connector"
+                  width={1300}
+                  height={975}
                   className="w-full h-auto block"
                 />
               </div>
               <div className="p-3 mt-1 bg-[#11151C] rounded-lg border border-[#303A48] flex justify-between text-[10px] font-mono text-[#A5AFBD]">
-                <span>BESPOKE ARCHITECTURE</span>
+                <span>PCB ASSEMBLY · CAD VIEW</span>
                 <span className="text-[#35C98A]">RISC-V SILICON LOGIC</span>
               </div>
             </div>
@@ -597,10 +598,10 @@ export default function HardwarePage() {
             <div className="rounded-2xl border border-[#303A48] overflow-hidden bg-[#080A0E] p-2">
               <div className="relative w-full rounded-xl overflow-hidden bg-black">
                 <Image
-                  src="/images/prototype-glow-deep-mode-macro.jpg"
-                  alt="Nexus Ring prototype red LED macro diffuse glow"
-                  width={4032}
-                  height={2268}
+                  src="/images/proof/glow-deep-mode-macro.webp"
+                  alt="Real working prototype with the middle light ring glowing red"
+                  width={1600}
+                  height={900}
                   className="w-full h-auto block"
                 />
               </div>
@@ -700,26 +701,21 @@ export default function HardwarePage() {
           {[
             { f: "Product concept & 4-mode layout", s: "VALIDATED" },
             { f: "Industrial CAD modeling (GLB/STEP)", s: "VALIDATED" },
-            { f: "3D-printed chassis test units", s: "PROTOTYPE" },
-            { f: "Magnetic totem tactile positioning", s: "PROTOTYPE" },
-            { f: "Hall sensor quadrant detection", s: "TESTING" },
-            { f: "ESP32-C3 firmware state machine", s: "IN DEVELOPMENT" },
-            { f: "Custom PCB layout & integration", s: "IN DEVELOPMENT" },
-            { f: "Nexus Companion desktop daemon", s: "IN DEVELOPMENT" },
-            { f: "Production tooling & CNC fixtures", s: "PLANNED" },
-            { f: "Mass manufacturing & assembly", s: "PLANNED" },
+            { f: "Working physical desk dock & magnetic totem", s: "BUILT & TESTED" },
+            { f: "Hall sensor quadrant detection & LED ring", s: "BUILT & TESTED" },
+            { f: "Embedded firmware state machine", s: "BUILT & TESTED" },
+            { f: "Desktop (Windows, macOS, Linux) & Android & iOS mobile apps", s: "BUILT & TESTED" },
+            { f: "Browser Intent Gateway extension (YouTube, Reddit, X)", s: "BUILT & TESTED" },
+            { f: "First production run (component sourcing & metal enclosure)", s: "KICKSTARTER" },
+            { f: "Assembly, unit checks, packaging & worldwide delivery (Jul 2027)", s: "KICKSTARTER" },
           ].map((row) => (
-            <div key={row.f} className="flex justify-between items-center p-3.5 border-b border-[#303A48] bg-[#11151C] rounded-lg">
+            <div key={row.f} className="flex justify-between items-center p-3.5 border-b border-[#303A48] bg-[#11151C] rounded-lg gap-3">
               <span className="text-[#F5F6F8]">{row.f}</span>
               <span
-                className={`px-2.5 py-0.5 rounded text-[10px] font-bold ${
-                  row.s === "VALIDATED"
+                className={`px-2.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${
+                  row.s === "VALIDATED" || row.s === "BUILT & TESTED"
                     ? "bg-[#35C98A]/20 text-[#35C98A]"
-                    : row.s === "PROTOTYPE" || row.s === "TESTING"
-                    ? "bg-[#F0B35A]/20 text-[#F0B35A]"
-                    : row.s === "IN DEVELOPMENT"
-                    ? "bg-[#D83A50]/20 text-[#D83A50]"
-                    : "bg-[#303A48] text-[#A5AFBD]"
+                    : "bg-[#D83A50]/20 text-[#D83A50]"
                 }`}
               >
                 {row.s}
@@ -729,58 +725,63 @@ export default function HardwarePage() {
         </div>
       </section>
 
-      {/* ════════════════ SECTION 7: MAKER ECOSYSTEM ════════════════ */}
+      {/* ════════════════ SECTION 7: MAKER & KICKSTARTER REWARDS ════════════════ */}
       <section className="relative max-w-[1000px] mx-auto px-6 md:px-12 mb-32">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="p-8 border border-[#303A48] bg-[#11151C] rounded-3xl space-y-4">
-            <span className="eyebrow block mb-1">Maker Philosophy</span>
-            <h3 className="text-2xl font-bold text-white">Open to inspect, build, and modify.</h3>
+            <span className="eyebrow block mb-1">Maker &amp; Longevity Philosophy</span>
+            <h3 className="text-2xl font-bold text-white">Built to last. Open for makers.</h3>
             <p className="text-sm text-[#A5AFBD] leading-relaxed font-light">
-              Nexus Ring began on 3D printers and breadboards. We want the hardware to be understandable rather than a black-box sealed gadget.
+              Nexus Ring is built around a durable desk enclosure — CNC aluminium on the Founder Edition, 3D-printed on the Maker Edition — and magnetic physical switching with a wired USB-C connection, eliminating internal lithium-ion batteries that degrade over time.
             </p>
             <p className="text-xs text-[#A5AFBD] leading-relaxed">
-              We plan to release digital CAD files, assembly guides, and bill of materials so 3D printing enthusiasts and DIY builders can construct their own chassis.
+              Want the same brain for less? The <strong className="text-white">$79 Maker Edition</strong> is a complete, assembled Nexus Ring in a 3D-printed body — identical electronics, software, and features, with lifetime core desktop, Android &amp; iOS app access.
             </p>
           </div>
 
           <div className="p-8 border border-[#303A48] bg-[#11151C] rounded-3xl space-y-4">
-            <span className="eyebrow block mb-1">Planned Editions</span>
-            <h3 className="text-2xl font-bold text-white">Three planned ways to get it.</h3>
-            <div className="space-y-3 text-xs">
+            <span className="eyebrow block mb-1">Official Kickstarter Rewards</span>
+            <h3 className="text-2xl font-bold text-white">Ways to back Nexus Ring.</h3>
+            <div className="space-y-2.5 text-xs">
               <div className="p-3 rounded-xl bg-[#080A0E] border border-[#303A48]">
-                <strong className="text-white block">Maker Edition:</strong>
-                <span className="text-[#A5AFBD]">Digital 3D CAD files (STEP/STL), BOM, and build guide for 3D printer owners.</span>
+                <strong className="text-white block">$79 · Maker Edition (Unlimited):</strong>
+                <span className="text-[#A5AFBD]">Assembled 3D-printed Nexus Ring — same brain, software &amp; features — totem, USB-C cable &amp; lifetime core apps. Stays all campaign.</span>
               </div>
               <div className="p-3 rounded-xl bg-[#080A0E] border border-[#303A48]">
-                <strong className="text-white block">Hacker Hardware Kit:</strong>
-                <span className="text-[#A5AFBD]">Official custom PCB, ESP32-C3 module, sensors, magnets, and LEDs. You print the body.</span>
+                <strong className="text-white block">$89 · Early Bird — Founder Edition (First 10 Backers):</strong>
+                <span className="text-[#A5AFBD]">Assembled CNC aluminium Nexus Ring, numbered (Day Silver or Night Black), totem, USB-C cable &amp; lifetime core apps.</span>
+              </div>
+              <div className="p-3 rounded-xl bg-[#080A0E] border border-[#D83A50]/40">
+                <strong className="text-white block">$109 · Kickstarter Special — Founder Edition (Next 100 Backers · Featured):</strong>
+                <span className="text-[#A5AFBD]">Assembled CNC aluminium Nexus Ring, numbered (Day Silver or Night Black), totem, USB-C cable &amp; lifetime core apps.</span>
               </div>
               <div className="p-3 rounded-xl bg-[#080A0E] border border-[#303A48]">
-                <strong className="text-white block">Pro Desk Set:</strong>
-                <span className="text-[#A5AFBD]">Fully assembled, tested hardware controller with weighted totem and USB-C cable.</span>
+                <strong className="text-white block">$199 · Founder Edition (After the First 110):</strong>
+                <span className="text-[#A5AFBD]">The standing Founder price once the $89 and $109 waves are gone. Assembled CNC aluminium Nexus Ring, numbered (Day Silver or Night Black), totem, USB-C cable &amp; lifetime core apps.</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Product Showcase Poster (100% Uncropped 1200x896) */}
+        {/* Day & Night Showcase */}
         <div className="mt-12 rounded-3xl border border-[#303A48] bg-[#11151C] p-3 sm:p-4 overflow-hidden shadow-2xl">
           <div className="relative w-full rounded-2xl overflow-hidden bg-black border border-[#303A48]/50">
             <Image
-              src="/images/product-showcase-poster.jpg"
-              alt="Nexus Ring - Made to Take Your Mind Back"
-              width={1200}
-              height={896}
+              src="/images/proof/unlit-totem-docked.webp"
+              alt="Top-down photograph of the unlit Nexus Ring prototype with the magnetic totem docked"
+              width={1600}
+              height={900}
               className="w-full h-auto block rounded-xl"
             />
           </div>
           <div className="p-4 mt-2 bg-[#080A0E] rounded-xl border border-[#303A48] flex flex-wrap items-center justify-between text-xs font-mono text-[#A5AFBD] gap-3">
-            <span className="text-white font-bold">NEXUS RING ARCHITECTURE</span>
-            <span className="text-[#D83A50]">PHYSICAL ANCHOR · SILENT ORBIT · TACTILE AUTHORITY</span>
+            <span className="text-white font-bold">WORKING PROTOTYPE · SEE PRODUCT FOR DAY AND NIGHT</span>
+            <span className="text-[#35C98A]">BUILT &amp; TESTED · EST. DELIVERY JUL 2027</span>
           </div>
         </div>
       </section>
 
+      <div className="relative mx-auto mb-20 max-w-[1100px] px-6 md:px-12"><DockingDemo /></div>
       {/* ════════════════ SECTION 8: BOTTOM CTA ════════════════ */}
       <section className="relative max-w-[1000px] mx-auto px-6 md:px-12 text-center bg-[#11151C] border border-[#303A48] p-12 md:p-20 rounded-3xl">
         <div className="flex justify-center mb-6">
@@ -797,26 +798,26 @@ export default function HardwarePage() {
           <span className="text-[#A5AFBD]">Software makes it useful.</span>
         </h2>
         <p className="text-[#A5AFBD] text-base md:text-lg mb-8 max-w-2xl mx-auto font-light leading-relaxed">
-          See how Nexus Companion connects each physical mode to your applications, website filters, notifications, and desktop workflows.
+          Back Nexus Ring on Kickstarter or explore how the companion apps connect each physical mode across Windows, macOS, Linux, Android, and iOS.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
+          <a
+            href={KICKSTARTER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-8 py-4 rounded-xl bg-[#D83A50] text-white font-bold tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_20px_rgba(255,64,90,0.35)] inline-flex items-center gap-2"
+          >
+            <span>Back on Kickstarter</span>
+            <ArrowUpRight size={16} />
+          </a>
           <Link
             href="/software"
-            className="px-8 py-4 rounded-xl bg-[#D83A50] text-white font-bold tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_20px_rgba(255,64,90,0.35)]"
+            className="px-8 py-4 rounded-xl border border-[#303A48] text-white hover:border-[#D83A50] transition-all font-mono text-sm"
           >
             Explore Companion Software
           </Link>
-          <button
-            type="button"
-            onClick={() => setShowComingSoon(true)}
-            className="px-8 py-4 rounded-xl border border-[#303A48] text-white hover:border-[#D83A50] transition-all font-mono text-sm cursor-pointer"
-          >
-            Join Early Access
-          </button>
         </div>
       </section>
-
-      <ComingSoonModal isOpen={showComingSoon} onClose={() => setShowComingSoon(false)} />
     </main>
   );
 }
