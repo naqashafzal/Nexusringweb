@@ -18,18 +18,21 @@ const faqs=[
 ["Is there a subscription?","No. Zero subscriptions. It runs locally."],
 ["When does it launch?","Kickstarter prelaunch opens 1 January 2027."]];
 export default function Home(){return <main id="main" className="w-full overflow-x-clip bg-[#F4F1EA] text-black">
-{/* HERO paper editorial */}
-<section className="relative px-5 pb-0 pt-28 sm:px-10 lg:pt-36">
-<div className="flex flex-wrap justify-between gap-3 border-y-2 border-black py-3 text-xs font-bold uppercase tracking-widest"><span>Kickstarter prelaunch</span><span>1 January 2027</span><span>Reserve free · No card</span></div>
-<h1 className="bold-rise mt-8 text-7xl font-bold uppercase leading-none tracking-tight sm:text-8xl lg:text-9xl">Less<br/>scroll.<span className="text-[#B4233D]">*</span><br/><span className="lg:ml-40">More life.</span></h1>
-<div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
-<p className="text-xl font-medium leading-8 lg:col-span-4">Nexus is a desk gadget that helps you stay focused. Dock the magnetic totem and your computer and phone switch together.</p>
-<div className="lg:col-span-3"><Link href="/reserve" className="block bg-black px-6 py-5 text-center text-lg font-bold text-white hover:bg-[#B4233D]">Reserve my spot free →</Link><p className="mt-3 text-sm font-semibold">Founder $109 next 100 · Maker $79</p></div>
-<figure className="relative lg:col-span-5 lg:-mb-16 lg:rotate-2"><Image src="/images/launch/nexus-day-desk-render.webp" alt="Nexus metal desk dock with magnetic totem" width={1536} height={1024} preload className="h-auto w-full border-2 border-black object-cover shadow-[16px_16px_0_#000]"/><figcaption className="mt-4 text-xs font-bold uppercase tracking-widest">Metal USB-C desk dock · Not a wearable</figcaption></figure>
+{/* HERO paper editorial, cleaner hierarchy */}
+<section className="relative px-5 pb-16 pt-28 sm:px-10 lg:pt-36">
+<p className="text-xs font-bold uppercase tracking-widest">Kickstarter prelaunch · 1 January 2027 · Reserve free, no card</p>
+<div className="mt-8 grid items-center gap-12 lg:grid-cols-12">
+<div className="lg:col-span-6">
+<h1 className="bold-rise text-7xl font-bold uppercase leading-none tracking-tight sm:text-8xl xl:text-9xl">Less<br/>scroll.<span className="text-[#B4233D]">*</span><br/>More life.</h1>
+<p className="mt-8 max-w-md text-xl font-medium leading-8">Nexus is a desk gadget that helps you stay focused. Dock the magnetic totem and your computer and phone switch together.</p>
+<Link href="/reserve" className="mt-8 inline-block bg-black px-8 py-5 text-lg font-bold text-white hover:bg-[#B4233D]">Reserve my spot free →</Link>
+<p className="mt-4 text-sm font-semibold">Founder $109 next 100 · Maker $79 · Zero subscriptions</p>
+</div>
+<figure className="lg:col-span-6 lg:rotate-1"><Image src="/images/launch/nexus-day-desk-render.webp" alt="Nexus metal desk dock with magnetic totem" width={1536} height={1024} preload className="h-auto w-full border-2 border-black object-cover shadow-[16px_16px_0_#B4233D]"/><figcaption className="mt-4 text-xs font-bold uppercase tracking-widest">Metal USB-C desk dock · Not a wearable</figcaption></figure>
 </div>
 </section>
 {/* mode ticker */}
-<div aria-hidden className="mt-24 grid grid-cols-2 text-center text-sm font-bold uppercase tracking-widest lg:grid-cols-4">{modes.map(([n,name,c,fg])=><div key={n} className="px-3 py-4" style={{background:c,color:fg}}>{name}</div>)}</div>
+<div aria-hidden className="grid grid-cols-2 text-center text-sm font-bold uppercase tracking-widest lg:grid-cols-4">{modes.map(([n,name,c,fg])=><div key={n} className="px-3 py-4" style={{background:c,color:fg}}>{name}</div>)}</div>
 {/* tagline black */}
 <section className="bg-black px-5 py-24 text-white sm:px-10 lg:py-32"><p className="mb-8 text-xs font-bold uppercase tracking-widest text-[#F59E0B]">The rule</p><TaglineReveal text="Keep the tutorial. Kill the trap. Your desk decides with you."/></section>
 {/* mode bands */}

@@ -18,7 +18,7 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [theme, setTheme] = useState<"day" | "night">("night");
+  const [theme, setTheme] = useState<"day" | "night">("day");
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
