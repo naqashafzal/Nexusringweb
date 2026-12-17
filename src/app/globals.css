@@ -318,13 +318,6 @@ html[data-theme="day"] .text-\[\#F5F6F8\] {
   color: #0F141C !important;
 }
 
-/* Keep white text inside crimson primary CTA buttons & dark media badges */
-html[data-theme="day"] .bg-\[\#D83A50\],
-html[data-theme="day"] .bg-\[\#D83A50\] *,
-html[data-theme="day"] .bg-black,
-html[data-theme="day"] .bg-black * {
-  color: #FFFFFF !important;
-}
 
 html[data-theme="day"] .text-\[\#A5AFBD\] {
   color: #475569 !important;
@@ -378,3 +371,28 @@ a:active,button:active{transform:scale(.98)}
 @keyframes bold-rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
 .bold-rise{animation:bold-rise .8s cubic-bezier(.22,1,.36,1) both}
 main{background:#F4F1EA}
+
+/* Dark mode fix Dec17: bold paper design must actually invert at night */
+html[data-theme="day"]{color-scheme:light}
+html[data-theme="day"] body{background:#F4F1EA;color:#000}
+html[data-theme="day"] main{background:#F4F1EA}
+html[data-theme="night"]{color-scheme:dark;--background:#000;--foreground:#fff}
+html[data-theme="night"] body{background:#000!important;color:#fff!important}
+html[data-theme="night"] main{background:#000!important;color:#fff}
+html[data-theme="night"] .bg-\[\#F4F1EA\]{background-color:#000!important}
+html[data-theme="night"] header,html[data-theme="night"] footer{background-color:#000!important;color:#fff!important;border-color:#F4F1EA!important}
+html[data-theme="night"] .text-black{color:#fff!important}
+html[data-theme="night"] .text-black\/70{color:rgba(255,255,255,.7)!important}
+html[data-theme="night"] .text-black\/60{color:rgba(255,255,255,.6)!important}
+html[data-theme="night"] .border-black{border-color:#F4F1EA!important}
+html[data-theme="night"] .border-black\/30{border-color:rgba(244,241,234,.3)!important}
+html[data-theme="night"] .bg-black{background-color:#181818!important}
+html[data-theme="night"] .bg-white{background-color:#F4F1EA!important}
+html[data-theme="night"] .hover\:bg-black:hover{background-color:#F4F1EA!important;color:#000!important}
+html[data-theme="night"] .hover\:text-black:hover{color:#fff!important}
+html[data-theme="night"] img.border-black{border-color:#F4F1EA!important}
+/* keep black text on amber/cyan bands and white CTA */
+html[data-theme="night"] .bg-\[\#F59E0B\],html[data-theme="night"] .bg-\[\#F59E0B\] *{color:#000!important}
+html[data-theme="day"] body,html[data-theme="day"] main,html[data-theme="day"] header,html[data-theme="day"] footer{color:#000!important}
+html[data-theme="day"] .text-black{color:#000!important}
+html[data-theme="day"] .bg-black,html[data-theme="day"] .bg-\[\#B4233D\]{color:#fff!important}
