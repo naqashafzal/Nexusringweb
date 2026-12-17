@@ -67,7 +67,7 @@ export default function Footer() {
             Reserve Your Place in Line →
           </Link>
           <Link href="/reserve" className="text-xs hover:text-[#F5F6F8] transition-colors">
-            Join Early Access Waitlist
+            Reserve free
           </Link>
           <Link href="/campaign" className="text-xs hover:text-[#F5F6F8] transition-colors">
             Development Roadmap
@@ -119,13 +119,13 @@ export default function Footer() {
             First Production Run
           </h4>
           <p className="text-xs leading-relaxed text-[#A5AFBD]">
-            Hardware and companion apps are built and tested. Join the early access waitlist to receive production updates and priority reservation slots.
+            Hardware and companion apps are built and tested. Reserve free for launch access. Founder $109 for the next 100, then $199. Maker $79.
           </p>
           <Link
             href="/reserve"
             className="text-xs text-[#D83A50] font-mono hover:underline"
           >
-            Join Early Access Waitlist →
+            Reserve free →
           </Link>
         </div>
       </div>
@@ -137,7 +137,7 @@ export default function Footer() {
         <div className="flex items-center gap-3">
           <span className="w-2 h-2 rounded-full bg-[#35C98A] shadow-[0_0_10px_rgba(53,201,138,0.6)]" />
           <span className="text-xs font-mono tracking-widest text-[#35C98A]">
-            BUILT, TESTED &amp; ON KICKSTARTER
+            KICKSTARTER PRELAUNCH · 1 JAN 2027
           </span>
         </div>
       </div>

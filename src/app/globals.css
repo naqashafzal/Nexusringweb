@@ -358,3 +358,18 @@ html[data-theme="day"] footer {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Dec17 recreate design system (landing-page-design skill) */
+:root{--background:#000;--foreground:#fff}
+body{background:#000;color:#fff;font-family:var(--font-audiowide),Manrope,system-ui,sans-serif}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-audiowide),Manrope,system-ui,sans-serif;text-wrap:balance;font-weight:600}
+p{text-wrap:pretty} em,i{font-style:normal}
+main{background:#000}
+.bg-\[\#080A0E\]{background-color:#000!important}
+.bg-\[\#11151C\],.bg-\[\#0C1016\]{background-color:#181818!important}
+.bg-\[\#1B222D\]{background-color:#1F1F1F!important}
+.border-\[\#303A48\]{border-color:#313131!important}
+a,button{transition:color .3s cubic-bezier(.22,1,.36,1),background-color .3s cubic-bezier(.22,1,.36,1),border-color .3s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),opacity .3s cubic-bezier(.22,1,.36,1)}
+a:active,button:active{transform:scale(.98)}
+.hero-heading{background:linear-gradient(90deg,#fff,#9B9B9B);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:640px){body{overflow-x:hidden}}
