@@ -42,8 +42,8 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-[100] border-b border-[#303A48] bg-[#080A0E]/85 backdrop-blur-xl transition-colors">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between gap-4">
+      <header className="fixed inset-x-3 top-3 z-[100] mx-auto max-w-6xl rounded-2xl border border-[#313131] bg-black/80 backdrop-blur-xl transition-colors">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 md:px-12 h-16 flex items-center justify-between gap-4">
         <Link
           href="/"
           onClick={() => setOpen(false)}
@@ -95,12 +95,12 @@ export default function Navbar() {
             {theme === "day" ? (
               <>
                 <Sun size={13} className="text-[#F0B35A]" />
-                <span>Day</span>
+                <span className="hidden sm:inline">Day</span>
               </>
             ) : (
               <>
                 <Moon size={13} className="text-[#A5AFBD]" />
-                <span>Night</span>
+                <span className="hidden sm:inline">Night</span>
               </>
             )}
           </button>
@@ -111,7 +111,7 @@ export default function Navbar() {
             onClick={() => setOpen(false)}
             className="rounded-full bg-[#D83A50] hover:bg-[#EB5268] text-[#F5F6F8] px-4 sm:px-5 py-2.5 text-xs font-semibold tracking-wide transition-all duration-150 cursor-pointer flex items-center gap-1.5 shadow-[0_0_20px_rgba(216,58,80,0.25)] shrink-0"
           >
-            <span>Join Waitlist</span>
+            <span>Reserve free</span>
             <ArrowUpRight size={14} className="hidden sm:inline" />
           </Link>
 
