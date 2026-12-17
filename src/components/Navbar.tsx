@@ -42,12 +42,12 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-3 top-3 z-[100] mx-auto max-w-6xl rounded-2xl border border-[#313131] bg-black/80 backdrop-blur-xl transition-colors">
+      <header className="fixed inset-x-0 top-0 z-[100] border-b-2 border-black bg-[#F4F1EA] text-black">
       <div className="max-w-[1440px] mx-auto px-3 sm:px-6 md:px-12 h-16 flex items-center justify-between gap-4">
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="flex items-center gap-3 text-[#F5F6F8] font-display font-bold tracking-tight text-base group shrink-0"
+          className="flex items-center gap-3 text-black font-display font-bold tracking-tight text-base group shrink-0"
         >
           <div className="relative w-6 h-6 flex items-center justify-center group-hover:scale-105 transition-transform">
             <Image
@@ -64,15 +64,15 @@ export default function Navbar() {
 
         <nav
           aria-label="Main navigation"
-          className="hidden lg:flex items-center gap-6 text-xs font-mono tracking-wider uppercase text-[#A5AFBD]"
+          className="hidden lg:flex items-center gap-6 text-xs font-mono tracking-wider uppercase text-black"
         >
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               className={`transition-colors py-1 ${link.href === "/download"
-                  ? "text-[#F5F6F8] font-semibold hover:text-[#EB5268] flex items-center gap-1.5"
-                  : "hover:text-[#F5F6F8]"
+                  ? "text-black font-bold hover:text-[#B4233D] flex items-center gap-1.5"
+                  : "hover:text-[#B4233D]"
                 }`}
             >
               {link.href === "/download" && (
@@ -90,7 +90,7 @@ export default function Navbar() {
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === "night" ? "Day" : "Night"} mode`}
             title={`Switch to ${theme === "night" ? "Day (Light)" : "Night (Dark)"} mode`}
-            className="rounded-full border border-[#303A48] bg-[#11151C] hover:border-[#D83A50] text-[#F5F6F8] px-3 py-2 text-[11px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5"
+            className="border-2 border-black bg-transparent hover:bg-black hover:text-white text-black px-3 py-2 text-[11px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5"
           >
             {theme === "day" ? (
               <>
@@ -109,14 +109,14 @@ export default function Navbar() {
           <Link
             href="/reserve"
             onClick={() => setOpen(false)}
-            className="rounded-full bg-[#D83A50] hover:bg-[#EB5268] text-[#F5F6F8] px-4 sm:px-5 py-2.5 text-xs font-semibold tracking-wide transition-all duration-150 cursor-pointer flex items-center gap-1.5 shadow-[0_0_20px_rgba(216,58,80,0.25)] shrink-0"
+            className="bg-[#B4233D] hover:bg-black text-white px-4 sm:px-5 py-2.5 text-xs font-semibold tracking-wide transition-all duration-150 cursor-pointer flex items-center gap-1.5 shadow-[0_0_20px_rgba(216,58,80,0.25)] shrink-0"
           >
             <span>Reserve free</span>
             <ArrowUpRight size={14} className="hidden sm:inline" />
           </Link>
 
           <button
-            className="lg:hidden text-[#F5F6F8] p-2 rounded-lg hover:bg-[#11151C] transition-colors border border-[#303A48]"
+            className="lg:hidden text-black p-2 hover:bg-black hover:text-white border-2 border-black"
             aria-label={open ? "Close navigation" : "Open navigation"}
             aria-expanded={open}
             aria-controls="mobile-navigation"
@@ -131,14 +131,14 @@ export default function Navbar() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="lg:hidden px-6 pb-6 pt-3 flex flex-col gap-4 text-xs font-mono uppercase tracking-wider text-[#A5AFBD] border-t border-[#303A48] bg-[#080A0E]"
+          className="lg:hidden px-6 pb-6 pt-3 flex flex-col gap-4 text-xs font-mono uppercase tracking-wider text-black border-t-2 border-black bg-[#F4F1EA]"
         >
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="hover:text-[#F5F6F8] transition-colors py-2 border-b border-[#303A48]/40 flex items-center justify-between"
+              className="hover:text-[#B4233D] transition-colors py-2 border-b border-black/30 flex items-center justify-between"
             >
               <span>{link.label}</span>
               {link.href === "/download" && (
