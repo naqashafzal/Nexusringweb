@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Audiowide } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import SiteAnalytics from "@/components/Analytics";
 import SiteChrome from "@/components/SiteChrome";
 import { SITE_CONFIG, getStructuredData } from "@/lib/seo-data";
 import "./globals.css";
 
-const audiowide = Audiowide({
-  weight: "400",
+const audiowide = Manrope({
+  weight: ["400","500","600","700"],
   subsets: ["latin"],
   variable: "--font-audiowide",
   display: "swap",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Nexus Ring — Less Scroll. More Life.",
     description:
-      "It's not just a device. It's a system built to fight for your freedom. Zero subscriptions. Live on Kickstarter.",
+      "It's not just a device. It's a system built to fight for your freedom. Zero subscriptions. Kickstarter prelaunch 1 Jan 2027.",
     creator: "@Nexusringtech",
     site: "@Nexusringtech",
     images: ["/images/launch/nexus-night-desk-render.webp"],
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080A0E",
+  themeColor: "#000000",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -99,7 +99,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#080A0E] text-[#F5F6F8] selection:bg-[#D83A50]/25 selection:text-white">
+      <body className="min-h-full flex flex-col bg-black text-[#F5F6F8] selection:bg-[#D83A50]/25 selection:text-white">
         <SiteChrome>{children}</SiteChrome>
         <Analytics />
         <SiteAnalytics />
