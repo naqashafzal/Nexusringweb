@@ -373,3 +373,8 @@ a,button{transition:color .3s cubic-bezier(.22,1,.36,1),background-color .3s cub
 a:active,button:active{transform:scale(.98)}
 .hero-heading{background:linear-gradient(90deg,#fff,#9B9B9B);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(max-width:640px){body{overflow-x:hidden}}
+
+/* Bold editorial Dec17 */
+@keyframes bold-rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+.bold-rise{animation:bold-rise .8s cubic-bezier(.22,1,.36,1) both}
+main{background:#F4F1EA}
