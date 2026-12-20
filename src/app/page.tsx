@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import FilmEmbed from "@/components/FilmEmbed";
 import TaglineReveal from "@/components/TaglineReveal";
+import Journey3D from "@/components/Journey3DClient";
 export const metadata: Metadata = { title:{absolute:"Nexus Ring | Less Scroll. More Life."}, description:"Nexus is a metal USB-C desk dock with a magnetic totem. Dock it and PC and phone switch into Deep Work, Creative, Meeting or Break. Reserve free for 1 Jan 2027 prelaunch.", alternates:{canonical:"/"} };
 const modes=[
 ["01","Deep Work","#B4233D","#fff","Feeds and Shorts stripped. Search and direct tutorials kept."],
@@ -18,19 +19,7 @@ const faqs=[
 ["Is there a subscription?","No. Zero subscriptions. It runs locally."],
 ["When does it launch?","Kickstarter prelaunch opens 1 January 2027."]];
 export default function Home(){return <main id="main" className="mx-auto w-full max-w-[1440px] overflow-x-clip bg-[#F4F1EA] text-black">
-{/* HERO paper editorial, cleaner hierarchy */}
-<section className="relative px-5 pb-16 pt-28 sm:px-10 lg:pt-36">
-<p className="text-sm font-semibold">Kickstarter prelaunch opens 1 January 2027. Reserve free, no card.</p>
-<div className="mt-8 grid items-center gap-12 lg:grid-cols-12">
-<div className="lg:col-span-6">
-<h1 className="bold-rise text-7xl font-bold uppercase leading-none tracking-tight sm:text-8xl xl:text-9xl">Less<br/>scroll.<span className="text-[#B4233D]">*</span><br/>More life.</h1>
-<p className="mt-8 max-w-md text-xl font-medium leading-8">Nexus is a desk gadget that helps you stay focused. Dock the magnetic totem and your computer and phone switch together.</p>
-<Link href="/reserve" className="mt-8 inline-block bg-black px-8 py-5 text-lg font-bold text-white hover:bg-[#B4233D]">Reserve my spot free</Link>
-<p className="mt-4 text-sm font-semibold">Founder $109 for the next 100. Maker $79. Zero subscriptions.</p>
-</div>
-<figure className="lg:col-span-6 lg:rotate-1"><Image src="/images/launch/nexus-day-desk-render.webp" alt="Nexus metal desk dock with magnetic totem" width={1536} height={1024} preload className="h-auto w-full border-2 border-black object-cover shadow-[16px_16px_0_#B4233D]"/><figcaption className="mt-4 text-sm font-semibold">Metal USB-C desk dock. Not a wearable.</figcaption></figure>
-</div>
-</section>
+<Journey3D/>
 {/* mode ticker */}
 <div aria-hidden className="grid grid-cols-2 text-center text-sm font-bold uppercase tracking-widest lg:grid-cols-4">{modes.map(([n,name,c,fg])=><div key={n} className="px-3 py-4" style={{background:c,color:fg}}>{name}</div>)}</div>
 {/* tagline black */}
