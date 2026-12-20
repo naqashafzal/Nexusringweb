@@ -90,7 +90,7 @@ export default function Navbar() {
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === "night" ? "Day" : "Night"} mode`}
             title={`Switch to ${theme === "night" ? "Day (Light)" : "Night (Dark)"} mode`}
-            className="border-2 border-black bg-transparent hover:bg-black hover:text-white text-black px-3 py-2 text-[11px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5"
+            className="border-2 border-black bg-transparent hover:bg-black hover:text-white text-black px-3 py-2 text-[11px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1.5"
           >
             {theme === "day" ? (
               <>
@@ -109,7 +109,7 @@ export default function Navbar() {
           <Link
             href="/reserve"
             onClick={() => setOpen(false)}
-            className="bg-[#B4233D] hover:bg-black text-white px-4 sm:px-5 py-2.5 text-xs font-semibold tracking-wide transition-all duration-150 cursor-pointer flex items-center gap-1.5 shadow-[0_0_20px_rgba(216,58,80,0.25)] shrink-0"
+            className="bg-[#B4233D] hover:bg-black text-white px-4 sm:px-5 py-2.5 text-xs font-semibold tracking-wide transition-colors duration-150 cursor-pointer flex items-center gap-1.5 shrink-0"
           >
             <span>Reserve free</span>
             <ArrowUpRight size={14} className="hidden sm:inline" />

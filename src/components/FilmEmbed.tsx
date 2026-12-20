@@ -10,7 +10,7 @@ import Image from "next/image";
 export default function FilmEmbed() {
   const [playing, setPlaying] = useState(false);
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-3xl border border-[#303A48] bg-[#11151C]">
+    <div className="relative aspect-video w-full overflow-hidden border-2 border-black border-[#303A48] bg-[#11151C]">
       {playing ? (
         <iframe
           src="https://www.youtube-nocookie.com/embed/URiF09A1WXI?rel=0&modestbranding=1&autoplay=1"
@@ -34,7 +34,7 @@ export default function FilmEmbed() {
             className="object-cover opacity-50"
           />
           <span className="absolute inset-0 flex flex-col items-center justify-center gap-5 px-6 text-center">
-            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[#D83A50] shadow-[0_0_45px_rgba(255,64,90,0.5)] transition-transform group-hover:scale-105">
+            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[#D83A50] transition-transform group-hover:scale-105">
               <svg width="34" height="34" viewBox="0 0 24 24" fill="white" aria-hidden="true" className="translate-x-0.5">
                 <path d="M8 5v14l11-7z" />
               </svg>
