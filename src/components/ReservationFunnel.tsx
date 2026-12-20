@@ -44,25 +44,25 @@ export default function ReservationFunnel({ checkout }: { checkout: string | nul
   if (state === "reserved" || state === "done") {
     return (
       <div role="status" className="space-y-5">
-        <div className="rounded-3xl border border-emerald-400/40 bg-emerald-400/10 p-6 sm:p-8">
+        <div className="border border-emerald-400/40 bg-emerald-400/10 p-6 sm:p-8">
           <p className="text-xs font-bold uppercase tracking-[.2em] text-emerald-300">✓ You’re in — free</p>
           <h3 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Your spot is reserved.</h3>
           <p className="mt-3 leading-relaxed text-[#C6CDD8]">{edition} · {finish}. {edition === "Founder Edition" ? "Your free reservation holds launch access at the $109 public Founder price — it does not lock $89." : "Maker Edition is $79."} Nothing charged. We’ll email <strong className="text-white">{email.trim()}</strong> before the Kickstarter prelaunch on <strong className="text-white">1 January 2027</strong>. Pay only on Kickstarter, only if you still want one.</p>
         </div>
         {state === "reserved" ? (
-          <div className="rounded-3xl border border-[#D83A50]/60 bg-[#161B24] p-6 sm:p-8">
-            <p className="text-xs font-bold uppercase tracking-[.2em] text-[#EB5268]">Optional · only 10 spots</p>
+          <div className="border border-[#D83A50]/60 bg-[#161B24] p-6 sm:p-8">
+            <p className="text-sm font-semibold text-[#EB5268]">Optional, only 10 spots</p>
             <h3 className="mt-3 text-2xl font-semibold">Want $89 instead of $109?</h3>
             <p className="mt-3 text-sm leading-relaxed text-[#A5AFBD]">Only <strong className="text-white">10 VIPs</strong> get Founder at <strong className="text-white">$89</strong>. The optional <strong className="text-white">$1 refundable VIP reservation</strong> guarantees your private launch-day link to that $89 reward. Everyone else pays $109. Refundable anytime.</p>
             {checkout ? (
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-                <a href={checkout} className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-[#b4233d] px-6 py-3 text-sm font-bold text-white hover:bg-[#941d32]">Upgrade for $1 →</a>
-                <button type="button" onClick={() => setState("done")} className="min-h-12 flex-1 rounded-full border border-[#303A48] px-6 py-3 text-sm font-semibold hover:border-[#A5AFBD]">No thanks, keep free</button>
+                <a href={checkout} className="inline-flex min-h-12 flex-1 items-center justify-center bg-[#b4233d] px-6 py-3 text-sm font-bold text-white hover:bg-[#941d32]">Upgrade for $1</a>
+                <button type="button" onClick={() => setState("done")} className="min-h-12 flex-1 border border-[#303A48] px-6 py-3 text-sm font-semibold hover:border-[#A5AFBD]">No thanks, keep free</button>
               </div>
             ) : (
               <div className="mt-5 space-y-4">
                 <p className="text-sm text-[#A5AFBD]">VIP upgrade isn’t open yet — your free reservation is saved. We’ll email you if it opens.</p>
-                <button type="button" onClick={() => setState("done")} className="min-h-12 w-full rounded-full border border-[#303A48] px-6 py-3 text-sm font-semibold hover:border-[#A5AFBD]">Done — keep my free reservation</button>
+                <button type="button" onClick={() => setState("done")} className="min-h-12 w-full border border-[#303A48] px-6 py-3 text-sm font-semibold hover:border-[#A5AFBD]">Done — keep my free reservation</button>
               </div>
             )}
           </div>
@@ -111,10 +111,10 @@ export default function ReservationFunnel({ checkout }: { checkout: string | nul
 
       {error && <p role="alert" className="text-sm text-[#EB5268]">{error}</p>}
 
-      <button type="submit" disabled={state === "working"} className="min-h-14 w-full rounded-full bg-[#b4233d] px-6 py-4 text-base font-bold text-white shadow-[0_12px_40px_rgba(180,35,61,.45)] transition hover:bg-[#941d32] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D83A50] disabled:opacity-70">
-        {state === "working" ? "Reserving your spot…" : `Reserve my ${edition === "Founder Edition" ? "$109 Founder" : "$79 Maker"} spot — free →`}
+      <button type="submit" disabled={state === "working"} className="min-h-14 w-full bg-[#b4233d] px-6 py-4 text-base font-bold text-white transition-colors hover:bg-[#941d32] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D83A50] disabled:opacity-70">
+        {state === "working" ? "Reserving your spot…" : `Reserve my ${edition === "Founder Edition" ? "$109 Founder" : "$79 Maker"} spot, free`}
       </button>
-      <p className="text-center text-xs leading-relaxed text-[#A5AFBD]">🔒 No card. No charge today. No spam. Pay only on Kickstarter at launch — if you choose to back.</p>
+      <p className="text-center text-xs leading-relaxed text-[#A5AFBD]">No card. No charge today. No spam. Pay only on Kickstarter at launch — if you choose to back.</p>
     </form>
   );
 }
