@@ -143,7 +143,7 @@ export default function Journey3D() {
   }
 
   return (
-    <section ref={section} aria-label="Nexus journey" className="relative" style={{ height: "650vh" }}>
+    <section ref={section} aria-label="Nexus journey" className="journey-3d relative w-full" style={{ height: "650vh" }}>
       <div className="sticky top-0 h-screen overflow-hidden bg-[#08080D] text-white">
         <div aria-hidden className="absolute inset-0 transition-opacity duration-700" style={{ background: `radial-gradient(ellipse 70% 55% at 50% 62%, ${c.color}38 0%, transparent 70%)` }} />
         <div className="absolute inset-0">
@@ -161,7 +161,7 @@ export default function Journey3D() {
           ) : (
             <h2 className="mt-4 whitespace-pre-line text-6xl font-bold uppercase leading-none tracking-tight sm:text-8xl">{c.title}</h2>
           )}
-          <p className="mt-5 max-w-md text-lg leading-7 text-white/75">{c.body}</p>
+          <p className="journey-body mt-5 max-w-md text-lg leading-7 text-white/75">{c.body}</p>
           {c.cta && (
             <Link href="/reserve" className="pointer-events-auto mt-7 inline-block bg-white px-8 py-4 text-lg font-bold text-black transition-colors hover:bg-[#B4233D] hover:text-white">
               Reserve my spot free
