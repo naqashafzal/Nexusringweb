@@ -396,3 +396,10 @@ html[data-theme="night"] .bg-\[\#F59E0B\],html[data-theme="night"] .bg-\[\#F59E0
 html[data-theme="day"] body,html[data-theme="day"] main,html[data-theme="day"] header,html[data-theme="day"] footer{color:#000!important}
 html[data-theme="day"] .text-black{color:#000!important}
 html[data-theme="day"] .bg-black,html[data-theme="day"] .bg-\[\#B4233D\]{color:#fff!important}
+
+/* 3D journey stays dark full-bleed in both themes */
+html[data-theme="day"] .journey-3d,
+html[data-theme="day"] .journey-3d h1,
+html[data-theme="day"] .journey-3d h2,
+html[data-theme="day"] .journey-3d p { color: #FFFFFF !important; }
+html[data-theme="day"] .journey-3d .journey-body { color: rgba(255,255,255,.78) !important; }
