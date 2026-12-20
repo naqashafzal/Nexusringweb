@@ -18,7 +18,7 @@ const faqs=[
 ["What is Maker Edition?","Maker Edition is $79."],
 ["Is there a subscription?","No. Zero subscriptions. It runs locally."],
 ["When does it launch?","Kickstarter prelaunch opens 1 January 2027."]];
-export default function Home(){return <main id="main" className="mx-auto w-full max-w-[1440px] overflow-x-clip bg-[#F4F1EA] text-black">
+export default function Home(){return <main id="main" className="w-full overflow-x-clip bg-[#F4F1EA] text-black">
 <Journey3D/>
 {/* mode ticker */}
 <div aria-hidden className="grid grid-cols-2 text-center text-sm font-bold uppercase tracking-widest lg:grid-cols-4">{modes.map(([n,name,c,fg])=><div key={n} className="px-3 py-4" style={{background:c,color:fg}}>{name}</div>)}</div>
