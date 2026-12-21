@@ -28,6 +28,20 @@ export default function Footer() {
           <p className="text-[11px] font-light text-black/70 leading-relaxed max-w-[260px]">
             Drop the magnetic totem to launch your work apps and silence distractions across PC, Mac, Linux, Android &amp; iOS. No subscription.
           </p>
+          <a
+            href="https://www.nvidia.com/en-us/startups/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-block w-[180px] max-w-full"
+          >
+            <Image
+              src="/badges/nvidia-inception-program-badge.svg"
+              alt="NVIDIA Inception Program member"
+              width={500}
+              height={216}
+              className="h-auto w-full object-contain"
+            />
+          </a>
         </div>
 
         {/* Product Column */}
