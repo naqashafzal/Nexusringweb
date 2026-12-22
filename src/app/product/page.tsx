@@ -26,7 +26,7 @@ export default function ProductPage() {
         { id: "day", title: "DAY", description: "Satin silver aluminium lid and matching center plate, with white plastic bases." },
         { id: "night", title: "NIGHT", description: "Matte black finish and black plastic bases." },
       ].map(({ id, title, description }) => <figure key={id} className="overflow-hidden rounded-[4px] border border-[#303A48] bg-[#11151C]">
-        <Image src={"/images/launch/nexus-" + id + "-cad.webp"} width={1350} height={1012} sizes="(min-width: 800px) 450px, 95vw" alt={title + " exact 110 mm Fusion reference with the totem docked"} className="h-auto w-full" />
+        <Image src={id === "night" ? "/images/campaign/02-deep-work-night.svg" : "/images/campaign/01-deep-work-day.svg"} width={1350} height={1012} sizes="(min-width: 800px) 450px, 95vw" alt={title + " exact 110 mm Fusion reference with the totem docked"} className="h-auto w-full" />
         <figcaption className="px-5 py-4 text-sm text-black/70"><strong className="text-white">{title}</strong> · {description} Exact CAD view.</figcaption>
       </figure>)}
       </div>

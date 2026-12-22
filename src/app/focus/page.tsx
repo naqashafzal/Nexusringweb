@@ -179,7 +179,7 @@ export default function FocusHubPage() {
           <div className="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#080A0E] border border-[#303A48] rounded-[4px] p-6 sm:p-8">
             <div className="lg:col-span-7 rounded-[4px] overflow-hidden border border-[#303A48] relative bg-black p-1">
               <Image
-                src="/images/proof/top-down-dock.webp"
+                src="/images/campaign/06-without-totem-day.svg"
                 alt="Photograph of the Nexus Ring prototype with the totem removed and all four docking wells visible"
                 width={1600}
                 height={900}

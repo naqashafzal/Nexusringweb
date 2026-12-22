@@ -7,8 +7,8 @@ type Finish = "DAY Silver" | "NIGHT Obsidian Black";
 type Edition = "Founder Edition" | "Maker Edition";
 
 const finishes: { value: Finish; title: string; detail: string; img: string }[] = [
-  { value: "DAY Silver", title: "Day Silver", detail: "Satin silver. Bright desk, clear head.", img: "/images/launch/nexus-day-desk-render.webp" },
-  { value: "NIGHT Obsidian Black", title: "Night Obsidian", detail: "Matte black. Low light, deep focus.", img: "/images/launch/nexus-night-desk-render.webp" },
+  { value: "DAY Silver", title: "Day Silver", detail: "Satin silver. Bright desk, clear head.", img: "/images/campaign/01-deep-work-day.svg" },
+  { value: "NIGHT Obsidian Black", title: "Night Obsidian", detail: "Matte black. Low light, deep focus.", img: "/images/campaign/02-deep-work-night.svg" },
 ];
 
 const editions: { value: Edition; price: string; was: string; detail: string; badge?: string }[] = [

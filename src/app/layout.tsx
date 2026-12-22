@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     locale: "en_US",
     type: "website",
-    images: [{ url: "/images/launch/nexus-night-desk-render.webp", width: 1536, height: 1024, alt: "NIGHT Nexus Ring design render" }],
+    images: [{ url: "/images/campaign/02-deep-work-night.svg", width: 1600, height: 900, alt: "NIGHT Nexus Ring design render" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
       "It's not just a device. It's a system built to fight for your freedom. Zero subscriptions. Kickstarter prelaunch 1 Jan 2027.",
     creator: "@Nexusringtech",
     site: "@Nexusringtech",
-    images: ["/images/launch/nexus-night-desk-render.webp"],
+    images: ["/images/campaign/02-deep-work-night.svg"],
   },
   robots: {
     index: true,
