@@ -7,6 +7,7 @@ import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import * as THREE from "three";
 import { MotionValue } from "framer-motion";
 import { Layers } from "lucide-react";
+import { applyRealisticMaterials, StudioEnv } from "./modelMaterials";
 
 interface ModelProps {
   scrollProgress?: MotionValue<number>;
@@ -29,6 +30,7 @@ function Model({ scrollProgress, explodeFactor, disableExplode, scale = 1, selec
   const { clonedScene, autoScale, centerOffset } = useMemo(() => {
     if (!scene) return { clonedScene: null, autoScale: 1, centerOffset: new THREE.Vector3() };
     const cloned = scene.clone(true);
+    applyRealisticMaterials(cloned);
 
     // Compute bounding box to automatically calculate proper scale factor regardless of meters/mm units
     const bbox = new THREE.Box3().setFromObject(cloned);
@@ -323,12 +325,17 @@ export default function ExplodedRingCanvas({
       )}
 
       <Canvas
+        shadows
+        dpr={[1, 1.5]}
+        gl={{ antialias: true, powerPreference: "high-performance" }}
+        onCreated={({ gl }) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.08; gl.outputColorSpace = THREE.SRGBColorSpace; }}
         camera={{ position: [0, 10, 22], fov: 36 }}
         className="pointer-events-auto cursor-grab active:cursor-grabbing"
       >
         <Suspense fallback={null}>
-          <ambientLight intensity={1.4} color="#e2e8f0" />
-          <directionalLight position={[10, 18, 14]} intensity={2.6} color="#ffffff" />
+          <ambientLight intensity={0.35} color="#e2e8f0" />
+          <StudioEnv />
+          <directionalLight position={[10, 18, 14]} intensity={2.4} color="#ffffff" castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-14} shadow-camera-right={14} shadow-camera-top={14} shadow-camera-bottom={-14} shadow-bias={-0.0002} />
           <directionalLight position={[-12, 12, -8]} intensity={1.2} color="#D83A50" />
           <directionalLight position={[0, -6, 10]} intensity={0.6} color="#94a3b8" />
           <pointLight position={[0, 6, 0]} intensity={1.8} color="#D83A50" distance={14} />
