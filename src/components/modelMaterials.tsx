@@ -171,11 +171,6 @@ function centerDecalTexture() {
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   // Exact original SVG (viewBox 508.48x450.42: symbol + nexus wordmark),
   // fitted inside the centre disc.
-  loadOriginalLogo((img) => {
-    const w = 0.030 * px, h = w * (450.42 / 508.48);
-    ctx.drawImage(img, m - w / 2, m - h / 2, w, h);
-    tex.needsUpdate = true;
-  });
   return tex;
 }
 function totemDecalTexture() {
@@ -186,13 +181,6 @@ function totemDecalTexture() {
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   // Symbol portion of the exact original SVG (x 100..412, y 0..310 of
   // viewBox), wordmark omitted on the small totem top as in reference.
-  loadOriginalLogo((img) => {
-    const scale = (S * 0.72) / 312, dw = 312 * scale, dh = 310 * scale;
-    const sx = 100 * (img.naturalWidth / 508.48), sw = 312 * (img.naturalWidth / 508.48);
-    const sh = 310 * (img.naturalHeight / 450.42);
-    ctx.drawImage(img, sx, 0, sw, sh, m - dw / 2, m - dh / 2, dw, dh);
-    tex.needsUpdate = true;
-  });
   return tex;
 }
 function decalMesh(size: number, tex: THREE.Texture, name: string) {
@@ -203,16 +191,27 @@ function decalMesh(size: number, tex: THREE.Texture, name: string) {
   mesh.name = name; mesh.rotation.x = -Math.PI / 2; mesh.renderOrder = 10;
   return mesh;
 }
+function originalLogoMesh(w:number,h:number,crop=false){
+  const tex=new THREE.TextureLoader().load(ORIGINAL_LOGO_URL);
+  tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8;
+  if(crop){tex.repeat.set(312/508.48,310/450.42);tex.offset.set(100/508.48,1-310/450.42);}
+  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaTest:0.01,depthWrite:false,toneMapped:false,polygonOffset:true,polygonOffsetFactor:-4}));
+  mesh.rotation.x=-Math.PI/2; mesh.renderOrder=20; return mesh;
+}
 export function addCenterDecal(root: THREE.Object3D) {
   const mesh = decalMesh(0.08, centerDecalTexture(), "Decal_Center_Logo");
   mesh.position.set(0, 0.0274, 0);
   root.add(mesh);
+  const logo=originalLogoMesh(0.030,0.030*(450.42/508.48));
+  logo.position.set(0,0.0277,0); logo.name="Decal_Center_Original_Logo"; root.add(logo);
   return mesh;
 }
 export function addTotemDecal(parent: THREE.Object3D) {
   const mesh = decalMesh(0.019, totemDecalTexture(), "Decal_Totem_Logo");
   mesh.position.set(TOTEM_CENTER.x, 0.0499, 0);
   parent.add(mesh);
+  const logo=originalLogoMesh(0.013,0.013,true);
+  logo.position.set(TOTEM_CENTER.x,0.0502,0); logo.name="Decal_Totem_Original_Logo"; parent.add(logo);
   return mesh;
 }
 
