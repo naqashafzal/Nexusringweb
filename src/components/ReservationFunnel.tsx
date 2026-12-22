@@ -45,7 +45,7 @@ export default function ReservationFunnel({ checkout }: { checkout: string | nul
     return (
       <div role="status" className="space-y-5">
         <div className="border border-emerald-400/40 bg-emerald-400/10 p-6 sm:p-8">
-          <p className="text-xs font-bold uppercase tracking-[.2em] text-emerald-300">✓ You’re in — free</p>
+          <p className="text-xs font-bold font-semibold tracking-normal text-emerald-300">✓ You’re in — free</p>
           <h3 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Your spot is reserved.</h3>
           <p className="mt-3 leading-relaxed text-[#C6CDD8]">{edition} · {finish}. {edition === "Founder Edition" ? "Your free reservation holds launch access at the $109 public Founder price — it does not lock $89." : "Maker Edition is $79."} Nothing charged. We’ll email <strong className="text-white">{email.trim()}</strong> before the Kickstarter prelaunch on <strong className="text-white">1 January 2027</strong>. Pay only on Kickstarter, only if you still want one.</p>
         </div>
@@ -71,7 +71,7 @@ export default function ReservationFunnel({ checkout }: { checkout: string | nul
     );
   }
 
-  const card = (selected: boolean) => `group relative w-full overflow-hidden rounded-2xl border text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D83A50] ${selected ? "border-[#D83A50] ring-2 ring-[#D83A50]/40" : "border-[#303A48] hover:border-[#A5AFBD]"}`;
+  const card = (selected: boolean) => `group relative w-full overflow-hidden rounded-[4px] border text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D83A50] ${selected ? "border-[#D83A50] ring-2 ring-[#D83A50]/40" : "border-[#303A48] hover:border-[#A5AFBD]"}`;
 
   return (
     <form onSubmit={submit} className="space-y-6" aria-busy={state === "working"}>
@@ -106,7 +106,7 @@ export default function ReservationFunnel({ checkout }: { checkout: string | nul
 
       <div>
         <label htmlFor="reserve-email" className="block text-sm font-bold"><span className="text-[#EB5268]">3</span> · Where do we send your launch link?</label>
-        <input id="reserve-email" type="email" autoComplete="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" disabled={state === "working"} className="mt-3 min-h-14 w-full rounded-2xl border border-[#303A48] bg-[#080A0E] px-4 text-base text-[#F5F6F8] placeholder:text-[#687386] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D83A50]" />
+        <input id="reserve-email" type="email" autoComplete="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" disabled={state === "working"} className="mt-3 min-h-14 w-full rounded-[4px] border border-[#303A48] bg-[#080A0E] px-4 text-base text-[#F5F6F8] placeholder:text-[#687386] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D83A50]" />
       </div>
 
       {error && <p role="alert" className="text-sm text-[#EB5268]">{error}</p>}

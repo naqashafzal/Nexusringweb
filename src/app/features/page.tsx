@@ -20,7 +20,7 @@ import { KICKSTARTER_URL } from "@/lib/kickstarter-data";
 const ExplodedRingCanvas = dynamic(() => import("@/components/ExplodedRingCanvas"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-full flex flex-col items-center justify-center font-mono text-xs text-[#A5AFBD] gap-2">
+    <div className="w-full h-full flex flex-col items-center justify-center font-sans text-xs text-[#A5AFBD] gap-2">
       <RefreshCw size={20} className="animate-spin text-[#D83A50]" />
       <span>INITIALIZING 3D CAD MODEL...</span>
     </div>
@@ -107,12 +107,12 @@ export default function FeaturesPage() {
           transition={{ duration: 0.7 }}
           className="max-w-3xl mx-auto space-y-6 relative z-10"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-mono tracking-widest uppercase">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-sans tracking-normal uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-[#D83A50]" />
             Feature Architecture
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tighter leading-[0.95] text-white">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-semibold tracking-tighter leading-[0.95] text-white">
             ONE PHYSICAL MOVE.<br />
             <span className="text-[#A5AFBD]">DELIBERATE DIGITAL CLARITY.</span>
           </h1>
@@ -124,13 +124,13 @@ export default function FeaturesPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <a
               href="#interactive-modes"
-              className="px-8 py-4 rounded-xl bg-[#D83A50] text-white font-bold text-sm tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_25px_rgba(255,64,90,0.35)] flex items-center gap-2"
+              className="px-8 py-4 rounded-[4px] bg-[#D83A50] text-white font-bold text-sm tracking-wide hover:bg-[#EB5268] transition-colors shadow-none flex items-center gap-2"
             >
               Explore the Modes <ChevronRight size={16} />
             </a>
             <Link
               href="/reserve"
-              className="px-8 py-4 rounded-xl border border-[#303A48] bg-[#11151C] text-white hover:border-[#D83A50] font-mono text-xs tracking-wider transition-all cursor-pointer"
+              className="px-8 py-4 rounded-[4px] border border-[#303A48] bg-[#11151C] text-white hover:border-[#D83A50] font-sans text-xs tracking-wider transition-colors cursor-pointer"
             >
               Join Early Access
             </Link>
@@ -145,7 +145,7 @@ export default function FeaturesPage() {
             { t: "Configurable Profiles", d: "Define which tools, filters, and timers each mode controls." },
             { t: "Screen-Free Feedback", d: "Glanceable ambient glow without another demanding display." },
           ].map((item) => (
-            <div key={item.t} className="p-5 border border-[#303A48] bg-[#11151C] rounded-2xl">
+            <div key={item.t} className="p-5 border border-[#303A48] bg-[#11151C] rounded-[4px]">
               <h4 className="text-white font-bold text-sm mb-1">{item.t}</h4>
               <p className="text-xs text-[#A5AFBD] leading-relaxed font-light">{item.d}</p>
             </div>
@@ -157,8 +157,8 @@ export default function FeaturesPage() {
       <section id="interactive-modes" className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-28">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           {/* 3D Canvas with overlay */}
-          <div className="h-[520px] rounded-3xl border border-[#303A48] bg-[#11151C] relative overflow-hidden flex flex-col justify-end p-6">
-            <div className="absolute top-6 left-6 z-20 text-[10px] font-mono text-[#A5AFBD] tracking-widest uppercase bg-[#080A0E]/80 px-3 py-1.5 rounded-full border border-[#303A48]">
+          <div className="h-[520px] rounded-[4px] border border-[#303A48] bg-[#11151C] relative overflow-hidden flex flex-col justify-end p-6">
+            <div className="absolute top-6 left-6 z-20 text-[10px] font-sans text-[#A5AFBD] tracking-normal uppercase bg-[#080A0E]/80 px-3 py-1.5 rounded-full border border-[#303A48]">
               Interactive 3D Hardware Model
             </div>
             <div className="absolute inset-0 z-10">
@@ -166,14 +166,14 @@ export default function FeaturesPage() {
             </div>
 
             {/* Mode selection buttons overlay */}
-            <div className="relative z-20 flex gap-2 justify-center w-full bg-[#080A0E]/90 backdrop-blur-md p-2 rounded-2xl border border-[#303A48]">
+            <div className="relative z-20 flex gap-2 justify-center w-full bg-[#080A0E]/90  p-2 rounded-[4px] border border-[#303A48]">
               {MODES_DATA.map((mode, idx) => (
                 <button
                   key={mode.id}
                   type="button"
                   onClick={() => setActiveModeIdx(idx)}
-                  className={`flex-1 py-2.5 px-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${activeModeIdx === idx
-                      ? "bg-[#D83A50] text-[#F5F6F8] shadow-[0_0_15px_rgba(216,58,80,0.35)]"
+                  className={`flex-1 py-2.5 px-2 rounded-[4px] text-xs font-sans font-bold transition-colors cursor-pointer ${activeModeIdx === idx
+                      ? "bg-[#D83A50] text-[#F5F6F8] shadow-none"
                       : "text-[#A5AFBD] hover:text-white"
                     }`}
                 >
@@ -192,14 +192,14 @@ export default function FeaturesPage() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -15 }}
                 transition={{ duration: 0.25 }}
-                className="p-8 rounded-3xl border border-[#303A48] bg-[#11151C] relative overflow-hidden"
+                className="p-8 rounded-[4px] border border-[#303A48] bg-[#11151C] relative overflow-hidden"
               >
                 <div className="flex items-center gap-2 mb-4">
                   <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: currentMode.color }} />
-                  <span className="font-mono text-xs tracking-widest uppercase text-white font-bold">
+                  <span className="font-sans text-xs tracking-normal uppercase text-white font-bold">
                     {currentMode.name} Active
                   </span>
-                  <span className="text-[10px] font-mono text-[#A5AFBD] ml-auto">
+                  <span className="text-[10px] font-sans text-[#A5AFBD] ml-auto">
                     {currentMode.status}
                   </span>
                 </div>
@@ -207,11 +207,11 @@ export default function FeaturesPage() {
                 <h3 className="text-2xl font-display font-bold text-white mb-2">{currentMode.name}</h3>
                 <p className="text-sm text-[#A5AFBD] mb-6 font-light">{currentMode.tagline}</p>
 
-                <div className="space-y-2.5 font-mono text-xs">
+                <div className="space-y-2.5 font-sans text-xs">
                   {currentMode.actions.map((action, i) => (
                     <div
                       key={i}
-                      className="flex items-center gap-3 p-3 rounded-xl border border-[#303A48] bg-[#080A0E] text-[#F5F6F8]"
+                      className="flex items-center gap-3 p-3 rounded-[4px] border border-[#303A48] bg-[#080A0E] text-[#F5F6F8]"
                     >
                       <CheckCircle2 size={15} style={{ color: currentMode.color }} />
                       <span>{action.text}</span>
@@ -232,7 +232,7 @@ export default function FeaturesPage() {
       {/* 3. PLATFORM ECOSYSTEM */}
       <section className="relative max-w-[1000px] mx-auto px-6 md:px-12 mb-28">
         <div className="text-center mb-12 space-y-2">
-          <span className="eyebrow block">Target Environments</span>
+          <span className="nx-label block">Target Environments</span>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-white">
             Ecosystem Vision.
           </h2>
@@ -242,10 +242,10 @@ export default function FeaturesPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-8 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-2">
+          <div className="p-8 rounded-[4px] border border-[#303A48] bg-[#11151C] space-y-2">
             <Monitor className="text-[#D83A50] mb-3" size={28} />
             <h4 className="text-lg font-bold text-white">Desktop (Windows, macOS &amp; Linux)</h4>
-            <span className="text-[10px] font-mono bg-[#35C98A]/10 text-[#35C98A] px-2 py-0.5 rounded border border-[#35C98A]/30 inline-block">
+            <span className="text-[10px] font-sans bg-[#35C98A]/10 text-[#35C98A] px-2 py-0.5 rounded border border-[#35C98A]/30 inline-block">
               Lifetime Core Included
             </span>
             <p className="text-xs text-[#A5AFBD] leading-relaxed pt-2">
@@ -253,10 +253,10 @@ export default function FeaturesPage() {
             </p>
           </div>
 
-          <div className="p-8 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-2">
+          <div className="p-8 rounded-[4px] border border-[#303A48] bg-[#11151C] space-y-2">
             <Smartphone className="text-[#35C98A] mb-3" size={28} />
             <h4 className="text-lg font-bold text-white">Mobile Companion (Android & iOS)</h4>
-            <span className="text-[10px] font-mono bg-[#35C98A]/10 text-[#35C98A] px-2 py-0.5 rounded border border-[#35C98A]/30 inline-block">
+            <span className="text-[10px] font-sans bg-[#35C98A]/10 text-[#35C98A] px-2 py-0.5 rounded border border-[#35C98A]/30 inline-block">
               Local Pairing Included
             </span>
             <p className="text-xs text-[#A5AFBD] leading-relaxed pt-2">
@@ -264,10 +264,10 @@ export default function FeaturesPage() {
             </p>
           </div>
 
-          <div className="p-8 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-2">
+          <div className="p-8 rounded-[4px] border border-[#303A48] bg-[#11151C] space-y-2">
             <HomeIcon className="text-[#38BDF8] mb-3" size={28} />
             <h4 className="text-lg font-bold text-white">Browser &amp; Tool Connections</h4>
-            <span className="text-[10px] font-mono bg-[#38BDF8]/10 text-[#38BDF8] px-2 py-0.5 rounded border border-[#38BDF8]/30 inline-block">
+            <span className="text-[10px] font-sans bg-[#38BDF8]/10 text-[#38BDF8] px-2 py-0.5 rounded border border-[#38BDF8]/30 inline-block">
               Optional Integrations
             </span>
             <p className="text-xs text-[#A5AFBD] leading-relaxed pt-2">
@@ -281,18 +281,18 @@ export default function FeaturesPage() {
       <section className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-28">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch mb-12">
           {/* Card 1: Unhackable Shield */}
-          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-3 sm:p-4 overflow-hidden flex flex-col justify-between shadow-2xl">
-            <div className="relative w-full rounded-2xl overflow-hidden bg-black border border-[#303A48]/50">
+          <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-3 sm:p-4 overflow-hidden flex flex-col justify-between shadow-2xl">
+            <div className="relative w-full rounded-[4px] overflow-hidden bg-black border border-[#303A48]/50">
               <Image
                 src="/images/proof/windows-modes.webp"
                 alt="Still from the prototype recording showing a physical dock and the Creative mode transition on Windows"
                 width={960}
                 height={540}
-                className="w-full h-auto block rounded-xl"
+                className="w-full h-auto block rounded-[4px]"
               />
             </div>
             <div className="p-4 sm:p-6 bg-[#11151C] mt-2 space-y-2">
-              <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-widest block font-bold">
+              <span className="text-[10px] font-sans text-[#D83A50] font-semibold block font-bold">
                 Friction Enforcement
               </span>
               <h3 className="text-xl font-display font-bold text-white">Unhackable Shield</h3>
@@ -303,18 +303,18 @@ export default function FeaturesPage() {
           </div>
 
           {/* Card 2: Mindful Rescue */}
-          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-3 sm:p-4 overflow-hidden flex flex-col justify-between shadow-2xl">
-            <div className="relative w-full rounded-2xl overflow-hidden bg-black border border-[#303A48]/50">
+          <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-3 sm:p-4 overflow-hidden flex flex-col justify-between shadow-2xl">
+            <div className="relative w-full rounded-[4px] overflow-hidden bg-black border border-[#303A48]/50">
               <Image
                 src="/images/proof/top-down-dock.webp"
                 alt="Photograph of the Nexus Ring prototype with the totem removed and all four docking wells visible"
                 width={1600}
                 height={900}
-                className="w-full h-auto block rounded-xl"
+                className="w-full h-auto block rounded-[4px]"
               />
             </div>
             <div className="p-4 sm:p-6 bg-[#11151C] mt-2 space-y-2">
-              <span className="text-[10px] font-mono text-[#35C98A] uppercase tracking-widest block font-bold">
+              <span className="text-[10px] font-sans text-[#35C98A] font-semibold block font-bold">
                 Cognitive Recovery
               </span>
               <h3 className="text-xl font-display font-bold text-white">Mindful Rescue</h3>
@@ -326,17 +326,17 @@ export default function FeaturesPage() {
         </div>
 
         {/* Full-width Product Showcase Poster (Typo-free version) */}
-        <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-3 sm:p-4 overflow-hidden shadow-2xl">
-          <div className="relative w-full max-w-3xl mx-auto rounded-2xl overflow-hidden bg-black border border-[#303A48]/50">
+        <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-3 sm:p-4 overflow-hidden shadow-2xl">
+          <div className="relative w-full max-w-3xl mx-auto rounded-[4px] overflow-hidden bg-black border border-[#303A48]/50">
             <Image
               src="/images/proof/unlit-totem-docked.webp"
               alt="Top-down photograph of the unlit Nexus Ring prototype with the magnetic totem docked"
               width={1600}
               height={900}
-              className="w-full h-auto block rounded-xl"
+              className="w-full h-auto block rounded-[4px]"
             />
           </div>
-          <div className="p-4 mt-2 bg-[#080A0E] rounded-xl border border-[#303A48] flex flex-wrap items-center justify-between text-xs font-mono text-[#A5AFBD] gap-3">
+          <div className="p-4 mt-2 bg-[#080A0E] rounded-[4px] border border-[#303A48] flex flex-wrap items-center justify-between text-xs font-sans text-[#A5AFBD] gap-3">
             <span className="text-white font-bold">WORKING PROTOTYPE</span>
             <span className="text-[#D83A50]">TACTILE AUTHORITY · BESPOKE ARCHITECTURE · FOUR STATES OF MIND</span>
           </div>
@@ -344,8 +344,8 @@ export default function FeaturesPage() {
       </section>
 
       {/* 4. CLOSING CTA */}
-      <section className="relative max-w-[900px] mx-auto px-6 md:px-12 text-center bg-[#11151C] border border-[#303A48] p-12 md:p-20 rounded-3xl">
-        <h2 className="text-3xl md:text-4xl font-display font-black text-white mb-4 uppercase tracking-tight">
+      <section className="relative max-w-[900px] mx-auto px-6 md:px-12 text-center bg-[#11151C] border border-[#303A48] p-12 md:p-20 rounded-[4px]">
+        <h2 className="text-3xl md:text-4xl font-display font-semibold text-white mb-4 uppercase tracking-tight">
           Your attention deserves an off-switch.
         </h2>
         <p className="text-[#A5AFBD] text-sm md:text-base mb-8 max-w-xl mx-auto font-light leading-relaxed">
@@ -357,14 +357,14 @@ export default function FeaturesPage() {
             href={KICKSTARTER_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-8 py-4 rounded-xl bg-[#D83A50] text-white font-bold tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_25px_rgba(255,64,90,0.35)] inline-flex items-center gap-2"
+            className="px-8 py-4 rounded-[4px] bg-[#D83A50] text-white font-bold tracking-wide hover:bg-[#EB5268] transition-colors shadow-none inline-flex items-center gap-2"
           >
             <span>Back on Kickstarter</span>
             <ArrowUpRight size={16} />
           </a>
           <Link
             href="/campaign#tiers"
-            className="px-8 py-4 rounded-xl border border-[#303A48] text-white hover:border-[#D83A50] transition-all font-mono text-sm"
+            className="px-8 py-4 rounded-[4px] border border-[#303A48] text-white hover:border-[#D83A50] transition-colors font-sans text-sm"
           >
             See All Reward Tiers
           </Link>

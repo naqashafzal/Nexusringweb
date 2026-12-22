@@ -74,7 +74,7 @@ export default function ExplodedView() {
   return (
     <section ref={sectionRef} aria-label="Inside Nexus Ring" className="relative" style={{ height: "230vh" }}>
       <div className="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[.20em] text-[#A5AFBD]">Inside the switch</p>
+        <p className="mb-2 text-xs font-semibold font-semibold tracking-normal text-[#A5AFBD]">Inside the switch</p>
         <h2 className="mb-8 text-center text-3xl font-semibold tracking-tight sm:text-4xl">Built like hardware,<br />because it is.</h2>
         <div className="relative h-[46vh] w-full max-w-3xl sm:h-[52vh]">
           <div
@@ -86,7 +86,7 @@ export default function ExplodedView() {
               alt="Nexus Ring dock, exact CAD view"
               width={680}
               height={680}
-              className="h-auto w-full rounded-3xl border border-[#303A48]"
+              className="h-auto w-full rounded-[4px] border border-[#303A48]"
             />
             <p className="mt-3 text-center text-sm font-semibold">CNC aluminium dock · 110 mm</p>
           </div>
@@ -104,7 +104,7 @@ export default function ExplodedView() {
                 alt={part.label}
                 width={420}
                 height={420}
-                className="h-auto w-full rounded-2xl border border-[#303A48] bg-[#11151C] object-cover"
+                className="h-auto w-full rounded-[4px] border border-[#303A48] bg-[#11151C] object-cover"
               />
               <figcaption className="mt-2 text-center">
                 <span className="block text-sm font-semibold">{part.label}</span>

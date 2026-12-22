@@ -37,12 +37,12 @@ export default function CampaignPage() {
           transition={{ duration: 0.6 }}
           className="space-y-6 relative z-10"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#35C98A]/40 bg-[#35C98A]/10 text-[#35C98A] text-[11px] font-mono tracking-widest uppercase">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#35C98A] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#35C98A]/40 bg-[#35C98A]/10 text-[#35C98A] text-[11px] font-sans tracking-normal uppercase">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#35C98A]" />
             Open Development &amp; Community Roadmap · Maker Community
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tighter leading-[0.95] text-white uppercase">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-semibold tracking-tighter leading-[0.95] text-white uppercase">
             IT&apos;S NOT JUST A DEVICE.<br />
             <span className="text-[#D83A50]">IT&apos;S A SYSTEM BUILT TO FIGHT FOR YOUR FREEDOM.</span>
           </h1>
@@ -51,20 +51,20 @@ export default function CampaignPage() {
             {KICKSTARTER_CAMPAIGN.blurb}
           </p>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto pt-2 text-left font-mono">
-            <div className="p-3.5 rounded-2xl border border-[#303A48] bg-[#11151C]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto pt-2 text-left font-sans">
+            <div className="p-3.5 rounded-[4px] border border-[#303A48] bg-[#11151C]">
               <span className="text-[10px] text-[#778292] uppercase block">Hardware Status</span>
               <span className="text-sm font-bold text-[#35C98A]">Tested Prototypes</span>
             </div>
-            <div className="p-3.5 rounded-2xl border border-[#303A48] bg-[#11151C]">
+            <div className="p-3.5 rounded-[4px] border border-[#303A48] bg-[#11151C]">
               <span className="text-[10px] text-[#778292] uppercase block">Community</span>
               <span className="text-sm font-bold text-white">Discord Active</span>
             </div>
-            <div className="p-3.5 rounded-2xl border border-[#303A48] bg-[#11151C]">
+            <div className="p-3.5 rounded-[4px] border border-[#303A48] bg-[#11151C]">
               <span className="text-[10px] text-[#778292] uppercase block">Registration</span>
               <span className="text-sm font-bold text-white">Free Waitlist</span>
             </div>
-            <div className="p-3.5 rounded-2xl border border-[#303A48] bg-[#11151C]">
+            <div className="p-3.5 rounded-[4px] border border-[#303A48] bg-[#11151C]">
               <span className="text-[10px] text-[#778292] uppercase block">Subscriptions</span>
               <span className="text-sm font-bold text-[#D83A50]">$0 Forever</span>
             </div>
@@ -73,14 +73,14 @@ export default function CampaignPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <Link
               href="/reserve"
-              className="px-8 py-4 rounded-xl bg-[#D83A50] text-white font-bold text-sm tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_25px_rgba(216,58,80,0.35)] flex items-center gap-2 cursor-pointer"
+              className="px-8 py-4 rounded-[4px] bg-[#D83A50] text-white font-bold text-sm tracking-wide hover:bg-[#EB5268] transition-colors shadow-none flex items-center gap-2 cursor-pointer"
             >
               <span>Join Early Access Waitlist</span>
               <ArrowUpRight size={16} />
             </Link>
             <a
               href="#tiers"
-              className="px-8 py-4 rounded-xl border border-[#303A48] bg-[#11151C] text-white hover:border-[#D83A50] transition-all font-mono text-sm flex items-center gap-2"
+              className="px-8 py-4 rounded-[4px] border border-[#303A48] bg-[#11151C] text-white hover:border-[#D83A50] transition-colors font-sans text-sm flex items-center gap-2"
             >
               <span>See Planned Editions</span>
               <ChevronRight size={15} />
@@ -89,18 +89,18 @@ export default function CampaignPage() {
         </motion.div>
 
         {/* Official Kickstarter Hero Visual */}
-        <div className="mt-12 rounded-3xl border border-[#303A48] bg-[#11151C] p-3 sm:p-4 shadow-2xl">
-          <div className="relative w-full rounded-2xl overflow-hidden bg-black border border-[#303A48]/60">
+        <div className="mt-12 rounded-[4px] border border-[#303A48] bg-[#11151C] p-3 sm:p-4 shadow-2xl">
+          <div className="relative w-full rounded-[4px] overflow-hidden bg-black border border-[#303A48]/60">
             <Image
               src="/images/launch/nexus-night-desk-render.webp"
               alt="${productAlt}, NIGHT matte black"
               width={1536}
               height={1024}
               priority
-              className="w-full h-auto block rounded-xl"
+              className="w-full h-auto block rounded-[4px]"
             />
           </div>
-          <div className="px-3 pt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#A5AFBD]">
+          <div className="px-3 pt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-sans text-[#A5AFBD]">
             <span className="text-white font-bold">LESS SCROLL. MORE LIFE. · DAY (SILVER) &amp; NIGHT (OBSIDIAN BLACK)</span>
             <span>PC · MAC · LINUX · ANDROID · IOS · ZERO SUBSCRIPTIONS</span>
           </div>
@@ -110,8 +110,8 @@ export default function CampaignPage() {
       {/* 2. YOU'RE NOT LAZY — BREAK OUT OF THE DISTRACTION MATRIX */}
       <section className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-24 space-y-10">
         <div className="max-w-3xl space-y-4">
-          <span className="eyebrow block">Time to Break Out of the Distraction Matrix</span>
-          <h2 className="text-3xl sm:text-5xl font-display font-black text-white">
+          <span className="nx-label block">Time to Break Out of the Distraction Matrix</span>
+          <h2 className="text-3xl sm:text-5xl font-display font-semibold text-white">
             You&apos;re not lazy. The system is designed to steal your focus.
           </h2>
           <p className="text-base text-[#A5AFBD] leading-relaxed">
@@ -125,8 +125,8 @@ export default function CampaignPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
-            <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
+          <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+            <div className="rounded-[4px] overflow-hidden border border-[#303A48]/60 bg-black">
               <Image
                 src="/images/launch/nexus-day-desk-render.webp"
                 alt="${productAlt}, DAY silver and white"
@@ -135,13 +135,13 @@ export default function CampaignPage() {
                 className="w-full h-auto block"
               />
             </div>
-            <p className="text-xs text-[#A5AFBD] font-mono">
+            <p className="text-xs text-[#A5AFBD] font-sans">
               Day (Silver) &amp; Night (Obsidian Black) — Less Scroll. More Life.
             </p>
           </div>
 
-          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
-            <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
+          <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+            <div className="rounded-[4px] overflow-hidden border border-[#303A48]/60 bg-black">
               <Image
                 src="/images/proof/cue-flow.svg"
                 alt="Design diagram: choose a mode, dock the totem, and apply your saved workspace settings"
@@ -150,7 +150,7 @@ export default function CampaignPage() {
                 className="w-full h-auto block"
               />
             </div>
-            <p className="text-xs text-[#A5AFBD] font-mono">
+            <p className="text-xs text-[#A5AFBD] font-sans">
               You can&apos;t fight trillion-dollar algorithms with willpower alone — give your focus a physical switch.
             </p>
           </div>
@@ -161,18 +161,18 @@ export default function CampaignPage() {
       <section id="demo" className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-24 space-y-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5 space-y-5">
-            <span className="eyebrow block">How It Works</span>
+            <span className="nx-label block">How It Works</span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">
               Choose. Dock. Work.
             </h2>
             <ul className="space-y-4 text-sm text-[#A5AFBD] leading-relaxed">
-              <li className="p-4 rounded-2xl border border-[#303A48] bg-[#11151C]">
+              <li className="p-4 rounded-[4px] border border-[#303A48] bg-[#11151C]">
                 <strong className="text-white">Choose your workspace.</strong> Set the apps, websites, and notification settings for each mode.
               </li>
-              <li className="p-4 rounded-2xl border border-[#303A48] bg-[#11151C]">
+              <li className="p-4 rounded-[4px] border border-[#303A48] bg-[#11151C]">
                 <strong className="text-white">Place the totem.</strong> Nexus opens your selected tools and applies your focus rules. The light shows your active mode.
               </li>
-              <li className="p-4 rounded-2xl border border-[#303A48] bg-[#11151C]">
+              <li className="p-4 rounded-[4px] border border-[#303A48] bg-[#11151C]">
                 <strong className="text-white">Lift it when you finish.</strong> Undocked mode ends the focus configuration.
               </li>
             </ul>
@@ -183,13 +183,13 @@ export default function CampaignPage() {
           </div>
 
           <div className="lg:col-span-7 space-y-4">
-            <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 shadow-2xl space-y-3">
-              <div className="flex items-center justify-between text-[11px] font-mono text-[#A5AFBD]">
+            <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-4 shadow-2xl space-y-3">
+              <div className="flex items-center justify-between text-[11px] font-sans text-[#A5AFBD]">
                 <span className="text-[#35C98A] font-bold">PROTOTYPE DEMO · ON THE HARDWARE PAGE</span>
                 <span>DOCK TO CLEAR DIGITAL NOISE</span>
               </div>
-              <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
-                <Link href="/hardware#prototype-demo" className="block rounded-xl bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">Watch the working prototype on Hardware</Link>
+              <div className="rounded-[4px] overflow-hidden border border-[#303A48]/60 bg-black">
+                <Link href="/hardware#prototype-demo" className="block rounded-[4px] bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">Watch the working prototype on Hardware</Link>
               </div>
               <p className="text-xs text-[#A5AFBD]">
                 Dock the magnetic totem to clear digital noise and start your configured focus session.
@@ -201,7 +201,7 @@ export default function CampaignPage() {
         {/* One Desk. Four Ways to Take Control. */}
         <div className="pt-8 space-y-8">
           <div className="max-w-3xl space-y-3">
-            <span className="eyebrow block">Four Modes</span>
+            <span className="nx-label block">Four Modes</span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">
               One desk. Four ways to take control.
             </h2>
@@ -213,7 +213,7 @@ export default function CampaignPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {KICKSTARTER_MODES.map((m) => (
-              <div key={m.name} className="p-5 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-2">
+              <div key={m.name} className="p-5 rounded-[4px] border border-[#303A48] bg-[#11151C] space-y-2">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: m.color }} />
                   <strong className="text-white font-display text-base">{m.name}</strong>
@@ -223,35 +223,35 @@ export default function CampaignPage() {
             ))}
           </div>
 
-          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 shadow-2xl">
+          <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-4 shadow-2xl">
             <Image
               src="/images/proof/four-modes.svg"
               alt="Four configurable modes: Deep Work, Creative, Meeting and Break"
               width={960}
               height={540}
-              className="w-full h-auto block rounded-2xl"
+              className="w-full h-auto block rounded-[4px]"
             />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
-              <span className="text-[10px] font-mono text-[#35C98A] font-bold uppercase block">
+            <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+              <span className="text-[10px] font-sans text-[#35C98A] font-bold uppercase block">
                 PROTOTYPE DEMO · ON THE HARDWARE PAGE
               </span>
-              <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
-                <Link href="/hardware#prototype-demo" className="block rounded-xl bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">Watch the working prototype on Hardware</Link>
+              <div className="rounded-[4px] overflow-hidden border border-[#303A48]/60 bg-black">
+                <Link href="/hardware#prototype-demo" className="block rounded-[4px] bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">Watch the working prototype on Hardware</Link>
               </div>
               <p className="text-xs text-[#A5AFBD]">
                 Switching live between Deep Work, Creative, Meeting, and Break modes.
               </p>
             </div>
 
-            <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
-              <span className="text-[10px] font-mono text-[#35C98A] font-bold uppercase block">
+            <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+              <span className="text-[10px] font-sans text-[#35C98A] font-bold uppercase block">
                 APP RECORDING · IN PRESS
               </span>
-              <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
-                <Link href="/press" className="block rounded-xl bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">See the real app recording in Press</Link>
+              <div className="rounded-[4px] overflow-hidden border border-[#303A48]/60 bg-black">
+                <Link href="/press" className="block rounded-[4px] bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">See the real app recording in Press</Link>
               </div>
               <p className="text-xs text-[#A5AFBD]">
                 Docking into Deep Work blocks distracting websites, launches your work tools, and starts a Nexus Flow sprint.
@@ -265,7 +265,7 @@ export default function CampaignPage() {
       <section className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-24 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div className="space-y-4">
-            <span className="eyebrow block">Purposeful Browsing &amp; Mobile Sync</span>
+            <span className="nx-label block">Purposeful Browsing &amp; Mobile Sync</span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">
               Keep the tutorial. Lose the rabbit hole.
             </h2>
@@ -282,11 +282,11 @@ export default function CampaignPage() {
               <strong className="text-white">focus shielding and Do Not Disturb</strong>.
             </p>
           </div>
-          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
-            <span className="text-[10px] font-mono text-[#35C98A] font-bold uppercase block">
+          <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+            <span className="text-[10px] font-sans text-[#35C98A] font-bold uppercase block">
               CONNECTION DIAGRAM · OPTIONAL PHONE PAIRING
             </span>
-            <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
+            <div className="rounded-[4px] overflow-hidden border border-[#303A48]/60 bg-black">
               <Image
                 src="/images/proof/desk-pairing.svg"
                 alt="Connection diagram: USB-C dock to desktop, with optional sync to a paired phone"
@@ -302,19 +302,19 @@ export default function CampaignPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3 order-2 lg:order-1">
-            <span className="text-[10px] font-mono text-[#35C98A] font-bold uppercase block">
+          <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-4 space-y-3 order-2 lg:order-1">
+            <span className="text-[10px] font-sans text-[#35C98A] font-bold uppercase block">
               APP RECORDING · IN PRESS
             </span>
-            <div className="rounded-2xl overflow-hidden border border-[#303A48]/60 bg-black">
-              <Link href="/press" className="block rounded-xl bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">See the real app recording in Press</Link>
+            <div className="rounded-[4px] overflow-hidden border border-[#303A48]/60 bg-black">
+              <Link href="/press" className="block rounded-[4px] bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">See the real app recording in Press</Link>
             </div>
             <p className="text-xs text-[#A5AFBD]">
               Nexus Shield and Nexus Flow paired with a real 3D CAD workflow.
             </p>
           </div>
           <div className="space-y-4 order-1 lg:order-2">
-            <span className="eyebrow block">Nexus Flow</span>
+            <span className="nx-label block">Nexus Flow</span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-white">
               A clear next step.
             </h2>
@@ -336,8 +336,8 @@ export default function CampaignPage() {
       {/* 5. REWARD TIERS (EXACT 4 KICKSTARTER TIERS) */}
       <section id="tiers" className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-28">
         <div className="text-center mb-14 space-y-3">
-          <span className="eyebrow block">Planned Hardware Editions</span>
-          <h2 className="text-3xl md:text-5xl font-display font-black text-white">
+          <span className="nx-label block">Planned Hardware Editions</span>
+          <h2 className="text-3xl md:text-5xl font-display font-semibold text-white">
             Choose your Nexus Ring.
           </h2>
           <p className="text-sm text-[#A5AFBD] max-w-2xl mx-auto">
@@ -349,21 +349,21 @@ export default function CampaignPage() {
           {KICKSTARTER_TIERS.map((tier) => (
             <div
               key={tier.id}
-              className={`rounded-3xl border p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden ${
+              className={`rounded-[4px] border p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden ${
                 tier.featured
-                  ? "border-[#D83A50]/60 bg-[#1B222D] shadow-[0_0_35px_rgba(216,58,80,0.16)]"
+                  ? "border-[#D83A50]/60 bg-[#1B222D] shadow-none"
                   : "border-[#303A48] bg-[#11151C]"
               }`}
             >
               <div className="space-y-5">
-                <div className="rounded-2xl overflow-hidden border border-[#303A48]/70 bg-black">
-                  <div className="flex min-h-24 flex-col justify-end bg-[#181d25] px-5 py-4" aria-hidden="true"><p className="text-[10px] font-semibold uppercase tracking-widest text-[#A5AFBD]">Nexus Ring · Campaign tier</p><p className="mt-1 text-lg font-semibold">{tier.name}</p></div>
+                <div className="rounded-[4px] overflow-hidden border border-[#303A48]/70 bg-black">
+                  <div className="flex min-h-24 flex-col justify-end bg-[#181d25] px-5 py-4" aria-hidden="true"><p className="text-[10px] font-semibold font-semibold text-[#A5AFBD]">Nexus Ring · Campaign tier</p><p className="mt-1 text-lg font-semibold">{tier.name}</p></div>
                 </div>
 
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <span
-                      className={`inline-block text-[10px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded border mb-2 ${
+                      className={`inline-block text-[10px] font-sans font-semibold px-2.5 py-0.5 rounded border mb-2 ${
                         tier.featured
                           ? "bg-[#D83A50]/15 text-[#D83A50] border-[#D83A50]/40"
                           : "bg-[#080A0E] text-[#A5AFBD] border-[#303A48]"
@@ -374,9 +374,9 @@ export default function CampaignPage() {
                     <h3 className="text-2xl font-display font-bold text-white">{tier.name}</h3>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="text-3xl font-display font-black text-white">{tier.price}</div>
+                    <div className="text-3xl font-display font-semibold text-white">{tier.price}</div>
                     {tier.regularPrice && (
-                      <div className="text-xs font-mono text-[#778292] line-through">
+                      <div className="text-xs font-sans text-[#778292] line-through">
                         Reg. {tier.regularPrice}
                       </div>
                     )}
@@ -388,10 +388,10 @@ export default function CampaignPage() {
                 </p>
 
                 <div className="space-y-2 border-t border-[#303A48] pt-4">
-                  <span className="text-[10px] font-mono text-[#778292] uppercase tracking-wider block">
+                  <span className="text-[10px] font-sans text-[#778292] font-semibold block">
                     Included Items
                   </span>
-                  <ul className="space-y-1.5 text-xs text-[#F5F6F8] font-mono">
+                  <ul className="space-y-1.5 text-xs text-[#F5F6F8] font-sans">
                     {tier.items.map((item) => (
                       <li key={item.label} className="flex items-start gap-2">
                         <CheckCircle2 size={14} className="text-[#35C98A] shrink-0 mt-0.5" />
@@ -404,7 +404,7 @@ export default function CampaignPage() {
                   </ul>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-[11px] font-mono text-[#A5AFBD] bg-[#080A0E] p-3 rounded-xl border border-[#303A48]">
+                <div className="grid grid-cols-2 gap-2 text-[11px] font-sans text-[#A5AFBD] bg-[#080A0E] p-3 rounded-[4px] border border-[#303A48]">
                   <div>
                     <span className="text-[#778292] block text-[10px]">EST. DELIVERY</span>
                     <span className="text-white font-semibold">{tier.delivery}</span>
@@ -423,9 +423,9 @@ export default function CampaignPage() {
               <div className="pt-6">
                 <Link
                   href="/reserve"
-                  className={`w-full py-3.5 px-5 rounded-xl text-xs font-mono font-bold text-center transition-colors flex items-center justify-center gap-2 cursor-pointer ${
+                  className={`w-full py-3.5 px-5 rounded-[4px] text-xs font-sans font-bold text-center transition-colors flex items-center justify-center gap-2 cursor-pointer ${
                     tier.featured
-                      ? "bg-[#D83A50] text-white hover:bg-[#EB5268] shadow-[0_0_15px_rgba(216,58,80,0.3)]"
+                      ? "bg-[#D83A50] text-white hover:bg-[#EB5268] shadow-none"
                       : "bg-[#1B222D] border border-[#303A48] text-white hover:border-[#D83A50]"
                   }`}
                 >
@@ -441,7 +441,7 @@ export default function CampaignPage() {
       {/* 6. NEXT: YOUR DESK (PRODUCTION RUN + HARDWARE PROOF) */}
       <section id="roadmap" className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-28 space-y-10">
         <div className="max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#303A48] bg-[#11151C] text-[11px] font-mono text-[#35C98A] uppercase">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#303A48] bg-[#11151C] text-[11px] font-sans text-[#35C98A] uppercase">
             <Wrench size={13} />
             <span>Built &amp; Tested · First Production Run</span>
           </div>
@@ -459,17 +459,17 @@ export default function CampaignPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="rounded-2xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
-            <div className="rounded-xl overflow-hidden border border-[#303A48]/60 bg-black">
-              <Link href="/hardware#prototype-demo" className="block rounded-xl bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">Watch the working prototype on Hardware</Link>
+          <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+            <div className="rounded-[4px] overflow-hidden border border-[#303A48]/60 bg-black">
+              <Link href="/hardware#prototype-demo" className="block rounded-[4px] bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">Watch the working prototype on Hardware</Link>
             </div>
             <p className="text-xs text-[#A5AFBD]">
               Dock the magnetic totem to clear digital noise and start your configured focus session.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
-            <div className="rounded-xl overflow-hidden border border-[#303A48]/60 bg-black">
+          <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+            <div className="rounded-[4px] overflow-hidden border border-[#303A48]/60 bg-black">
               <Image
                 src="/images/launch/nexus-night-desk-render.webp"
                 alt="${productAlt}, NIGHT matte black"
@@ -483,8 +483,8 @@ export default function CampaignPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
-            <div className="rounded-xl overflow-hidden border border-[#303A48]/60 bg-black">
+          <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+            <div className="rounded-[4px] overflow-hidden border border-[#303A48]/60 bg-black">
               <Image
                 src="/images/proof/pcb-cad.webp"
                 alt="CAD view of the Nexus Ring PCB with headers, buzzer and USB-C connector"
@@ -503,7 +503,7 @@ export default function CampaignPage() {
       {/* 7. THE TOOLS BEHIND A MORE INTENTIONAL WORKDAY (12 GROUPS) */}
       <section className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-28 space-y-10">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="eyebrow block">Complete Feature Breakdown</span>
+          <span className="nx-label block">Complete Feature Breakdown</span>
           <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
             The tools behind a more intentional workday.
           </h2>
@@ -516,7 +516,7 @@ export default function CampaignPage() {
           {KICKSTARTER_TOOL_GROUPS.map((group) => (
             <div
               key={group.title}
-              className="p-6 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-3"
+              className="p-6 rounded-[4px] border border-[#303A48] bg-[#11151C] space-y-3"
             >
               <h3 className="text-base font-display font-bold text-white">{group.title}</h3>
               <ul className="space-y-2 text-xs text-[#A5AFBD] leading-relaxed">
@@ -533,25 +533,25 @@ export default function CampaignPage() {
 
         {/* Ecosystem & Local Control Visuals */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+          <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-4 space-y-3">
             <Image
               src="/images/proof/desk-pairing.svg"
               alt="Connection diagram: USB-C dock to desktop, with optional sync to a paired phone"
               width={960}
               height={540}
-              className="w-full h-auto block rounded-2xl"
+              className="w-full h-auto block rounded-[4px]"
             />
             <p className="text-xs text-[#A5AFBD]">
               Unified desk ecosystem — Nexus Ring connects your physical workspace, desktop PC (Windows, macOS, Linux), and Android & iOS mobile companion.
             </p>
           </div>
-          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 space-y-3">
+          <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-4 space-y-3">
             <Image
               src="/images/proof/local-settings.svg"
               alt="Diagram of mode settings, session tools, and optional software integrations"
               width={960}
               height={540}
-              className="w-full h-auto block rounded-2xl"
+              className="w-full h-auto block rounded-[4px]"
             />
             <p className="text-xs text-[#A5AFBD]">
               100% local control — core focus rules and session data stay on your devices with zero mandatory subscriptions.
@@ -563,7 +563,7 @@ export default function CampaignPage() {
       {/* 8. COMPATIBILITY AT A GLANCE */}
       <section className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-28 space-y-8">
         <div className="text-center space-y-2">
-          <span className="eyebrow block">Supported Platforms</span>
+          <span className="nx-label block">Supported Platforms</span>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-white">
             Compatibility at a glance.
           </h2>
@@ -573,7 +573,7 @@ export default function CampaignPage() {
           {KICKSTARTER_COMPATIBILITY.map((item) => (
             <div
               key={item.platform}
-              className="p-6 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-2"
+              className="p-6 rounded-[4px] border border-[#303A48] bg-[#11151C] space-y-2"
             >
               <h3 className="text-sm font-display font-bold text-white">{item.platform}</h3>
               <p className="text-xs text-[#A5AFBD] leading-relaxed">{item.details}</p>
@@ -581,8 +581,8 @@ export default function CampaignPage() {
           ))}
         </div>
 
-        <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-4 max-w-2xl mx-auto space-y-3">
-          <Link href="/hardware#prototype-demo" className="block rounded-xl bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">See the working prototype on Hardware</Link>
+        <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-4 max-w-2xl mx-auto space-y-3">
+          <Link href="/hardware#prototype-demo" className="block rounded-[4px] bg-[#151a24] px-5 py-8 text-sm font-semibold text-[#F5F6F8] underline underline-offset-4">See the working prototype on Hardware</Link>
           <p className="text-xs text-[#A5AFBD] text-center">
             Prototype footage and reference photographs are collected on the Hardware and Press pages.
           </p>
@@ -592,7 +592,7 @@ export default function CampaignPage() {
       {/* 9. RISKS, ENVIRONMENTAL & TRANSPARENCY */}
       <section className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-28 space-y-8">
         <div className="text-center space-y-2">
-          <span className="eyebrow block">Transparency</span>
+          <span className="nx-label block">Transparency</span>
           <h2 className="text-3xl font-display font-bold text-white">
             Risks, Challenges &amp; Environmental Commitment.
           </h2>
@@ -600,7 +600,7 @@ export default function CampaignPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {KICKSTARTER_RISKS.map((r) => (
-            <div key={r.title} className="p-5 border border-[#303A48] bg-[#11151C] rounded-2xl space-y-1.5">
+            <div key={r.title} className="p-5 border border-[#303A48] bg-[#11151C] rounded-[4px] space-y-1.5">
               <strong className="text-white text-sm block">{r.title}</strong>
               <p className="text-xs text-[#A5AFBD] font-light leading-relaxed">{r.desc}</p>
             </div>
@@ -608,15 +608,15 @@ export default function CampaignPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-6 rounded-2xl border border-[#35C98A]/30 bg-[#35C98A]/5 space-y-2">
-            <div className="flex items-center gap-2 text-[#35C98A] text-xs font-mono font-bold uppercase">
+          <div className="p-6 rounded-[4px] border border-[#35C98A]/30 bg-[#35C98A]/5 space-y-2">
+            <div className="flex items-center gap-2 text-[#35C98A] text-xs font-sans font-bold uppercase">
               <Leaf size={14} />
               <span>Environmental Commitment · Long-Lasting Design</span>
             </div>
             <p className="text-xs text-[#A5AFBD] leading-relaxed">{KICKSTARTER_ENVIRONMENTAL}</p>
           </div>
-          <div className="p-6 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-2">
-            <div className="flex items-center gap-2 text-[#F5F6F8] text-xs font-mono font-bold uppercase">
+          <div className="p-6 rounded-[4px] border border-[#303A48] bg-[#11151C] space-y-2">
+            <div className="flex items-center gap-2 text-[#F5F6F8] text-xs font-sans font-bold uppercase">
               <Sparkles size={14} className="text-[#D83A50]" />
               <span>Visual &amp; AI Transparency</span>
             </div>
@@ -630,7 +630,7 @@ export default function CampaignPage() {
       {/* 10. KICKSTARTER FAQs */}
       <section className="relative max-w-[960px] mx-auto px-6 md:px-12 mb-28 space-y-6">
         <div className="text-center space-y-2">
-          <span className="eyebrow block">Campaign FAQ</span>
+          <span className="nx-label block">Campaign FAQ</span>
           <h2 className="text-3xl font-display font-bold text-white">
             Frequently Asked Questions.
           </h2>
@@ -639,7 +639,7 @@ export default function CampaignPage() {
           {KICKSTARTER_FAQS.map((faq) => (
             <div
               key={faq.q}
-              className="p-5 rounded-2xl border border-[#303A48] bg-[#11151C] space-y-2"
+              className="p-5 rounded-[4px] border border-[#303A48] bg-[#11151C] space-y-2"
             >
               <h3 className="text-sm sm:text-base font-display font-bold text-white">{faq.q}</h3>
               <p className="text-xs sm:text-sm text-[#A5AFBD] leading-relaxed">{faq.a}</p>
@@ -649,8 +649,8 @@ export default function CampaignPage() {
       </section>
 
       {/* 11. FINAL CTA */}
-      <section className="relative max-w-[900px] mx-auto px-6 md:px-12 text-center bg-[#11151C] border border-[#303A48] p-12 md:p-20 rounded-3xl space-y-6">
-        <div className="inline-flex items-center gap-2 text-xs font-mono text-[#35C98A]">
+      <section className="relative max-w-[900px] mx-auto px-6 md:px-12 text-center bg-[#11151C] border border-[#303A48] p-12 md:p-20 rounded-[4px] space-y-6">
+        <div className="inline-flex items-center gap-2 text-xs font-sans text-[#35C98A]">
           <ShieldCheck size={15} />
           <span>ZERO MANDATORY SUBSCRIPTION · LIFETIME CORE APPS INCLUDED</span>
         </div>
@@ -663,14 +663,14 @@ export default function CampaignPage() {
         <div className="flex flex-wrap justify-center gap-4">
           <Link
             href="/reserve"
-            className="px-8 py-4 rounded-xl bg-[#D83A50] text-white font-bold tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_25px_rgba(216,58,80,0.35)] inline-flex items-center gap-2 cursor-pointer"
+            className="px-8 py-4 rounded-[4px] bg-[#D83A50] text-white font-bold tracking-wide hover:bg-[#EB5268] transition-colors shadow-none inline-flex items-center gap-2 cursor-pointer"
           >
             <span>Join Early Access Waitlist</span>
             <ArrowUpRight size={16} />
           </Link>
           <Link
             href="/preorder"
-            className="px-8 py-4 rounded-xl border border-[#303A48] bg-[#11151C] hover:border-[#D83A50] text-white font-mono text-sm transition-colors inline-flex items-center gap-2"
+            className="px-8 py-4 rounded-[4px] border border-[#303A48] bg-[#11151C] hover:border-[#D83A50] text-white font-sans text-sm transition-colors inline-flex items-center gap-2"
           >
             <span>Configure Editions &amp; Kits</span>
             <ChevronRight size={16} />

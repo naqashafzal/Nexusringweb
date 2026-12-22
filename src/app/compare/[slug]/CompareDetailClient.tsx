@@ -26,7 +26,7 @@ export default function CompareDetailClient({
 
       {/* ════════════════ BREADCRUMBS ═════════════════════════════ */}
       <div className="max-w-[1200px] mx-auto px-6 md:px-12 mb-8">
-        <div className="flex items-center gap-2 text-xs font-mono text-[#A5AFBD]">
+        <div className="flex items-center gap-2 text-xs font-sans text-[#A5AFBD]">
           <Link href="/" className="hover:text-white transition-colors">
             Home
           </Link>
@@ -42,12 +42,12 @@ export default function CompareDetailClient({
       {/* ════════════════ HERO SECTION ═════════════════════════════ */}
       <section className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-16">
         <div className="space-y-6 max-w-4xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-mono tracking-widest uppercase">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-sans tracking-normal uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-[#D83A50]" />
             Technical &amp; Workflow Comparison
           </div>
 
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-black tracking-tight text-white leading-[1.05]">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-semibold tracking-tight text-white leading-[1.05]">
             {comparison.heroTitle}
           </h1>
 
@@ -59,17 +59,17 @@ export default function CompareDetailClient({
 
       {/* ════════════════ COMPARISON TABLE (MATRIX) ════════════════ */}
       <section className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-20">
-        <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-6 md:p-10 shadow-2xl relative overflow-hidden">
+        <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-6 md:p-10 shadow-2xl relative overflow-hidden">
           <div className="flex items-center justify-between pb-6 border-b border-[#303A48]">
             <div>
-              <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-widest block">
+              <span className="text-[10px] font-sans text-[#D83A50] font-semibold block">
                 Direct Feature Matrix
               </span>
               <h2 className="text-2xl font-display font-bold text-white">
                 Nexus Ring vs. {comparison.competitorName}
               </h2>
             </div>
-            <span className="hidden sm:inline-block text-xs font-mono text-[#A5AFBD]">
+            <span className="hidden sm:inline-block text-xs font-sans text-[#A5AFBD]">
               Hardware &amp; Software Architecture
             </span>
           </div>
@@ -77,7 +77,7 @@ export default function CompareDetailClient({
           <div className="overflow-x-auto mt-6">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#303A48] text-xs font-mono text-[#A5AFBD]">
+                <tr className="border-b border-[#303A48] text-xs font-sans text-[#A5AFBD]">
                   <th className="py-4 pr-6 font-medium">CRITERIA</th>
                   <th className="py-4 px-6 text-[#D83A50] font-bold">NEXUS RING</th>
                   <th className="py-4 pl-6 text-[#A5AFBD] font-medium">{comparison.competitorName.toUpperCase()}</th>
@@ -86,7 +86,7 @@ export default function CompareDetailClient({
               <tbody className="divide-y divide-[#303A48] text-sm">
                 {comparison.comparisonMatrix.map((row, idx) => (
                   <tr key={idx} className="hover:bg-[#1B222D] transition-colors">
-                    <td className="py-4 pr-6 font-mono text-xs text-white whitespace-nowrap">
+                    <td className="py-4 pr-6 font-sans text-xs text-white whitespace-nowrap">
                       {row.feature}
                     </td>
                     <td className="py-4 px-6 font-medium text-white">
@@ -111,8 +111,8 @@ export default function CompareDetailClient({
 
       {/* ════════════════ COGNITIVE SCIENCE ANALYSIS ═══════════════ */}
       <section className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-20">
-        <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-8 md:p-12 relative overflow-hidden shadow-xl">
-          <div className="flex items-center gap-2 text-xs font-mono text-[#D83A50] mb-4">
+        <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-8 md:p-12 relative overflow-hidden shadow-xl">
+          <div className="flex items-center gap-2 text-xs font-sans text-[#D83A50] mb-4">
             <Brain size={16} />
             <span>BEHAVIORAL PSYCHOLOGY &amp; INTERFACE DESIGN</span>
           </div>
@@ -125,7 +125,7 @@ export default function CompareDetailClient({
             <p>{comparison.cognitiveAnalysis}</p>
           </div>
 
-          <div className="mt-8 p-4 rounded-2xl border border-[#303A48] bg-[#080A0E] flex items-center justify-between text-xs font-mono text-[#A5AFBD]">
+          <div className="mt-8 p-4 rounded-[4px] border border-[#303A48] bg-[#080A0E] flex items-center justify-between text-xs font-sans text-[#A5AFBD]">
             <span>DESIGNED FOR:</span>
             <span className="text-white font-bold">{comparison.targetPersona}</span>
           </div>
@@ -136,8 +136,8 @@ export default function CompareDetailClient({
       <section className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Nexus Ring Advantages */}
-          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-8 space-y-6">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#35C98A]">
+          <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-8 space-y-6">
+            <div className="flex items-center gap-2 text-xs font-sans text-[#35C98A]">
               <Sparkles size={16} />
               <span>THE NEXUS RING ADVANTAGE</span>
             </div>
@@ -155,8 +155,8 @@ export default function CompareDetailClient({
           </div>
 
           {/* Competitor Pitfalls */}
-          <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-8 space-y-6">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#D83A50]">
+          <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-8 space-y-6">
+            <div className="flex items-center gap-2 text-xs font-sans text-[#D83A50]">
               <XCircle size={16} />
               <span>LIMITATIONS OF {comparison.competitorName.toUpperCase()}</span>
             </div>
@@ -179,7 +179,7 @@ export default function CompareDetailClient({
       {comparison.faqs.length > 0 && (
         <section className="relative max-w-[900px] mx-auto px-6 md:px-12 mb-20">
           <div className="text-center mb-10 space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#A5AFBD]">
+            <div className="inline-flex items-center gap-1.5 text-xs font-sans text-[#A5AFBD]">
               <HelpCircle size={14} className="text-[#D83A50]" />
               <span>FREQUENTLY ASKED QUESTIONS</span>
             </div>
@@ -194,7 +194,7 @@ export default function CompareDetailClient({
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-[#303A48] bg-[#11151C] p-6 transition-colors"
+                  className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-6 transition-colors"
                 >
                   <button
                     type="button"
@@ -202,7 +202,7 @@ export default function CompareDetailClient({
                     className="w-full text-left flex items-center justify-between gap-4 font-display font-bold text-base text-white hover:text-[#A5AFBD] transition-colors cursor-pointer"
                   >
                     <span>{faq.question}</span>
-                    <span className="font-mono text-xs text-[#D83A50]">{isOpen ? "−" : "+"}</span>
+                    <span className="font-sans text-xs text-[#D83A50]">{isOpen ? "−" : "+"}</span>
                   </button>
                   {isOpen && (
                     <p className="mt-4 text-sm text-[#A5AFBD] font-light leading-relaxed border-t border-[#303A48] pt-4">
@@ -218,12 +218,12 @@ export default function CompareDetailClient({
 
       {/* ════════════════ FINAL VERDICT & CTA ══════════════════════ */}
       <section className="relative max-w-[1000px] mx-auto px-6 md:px-12">
-        <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-8 md:p-12 text-center space-y-6 shadow-2xl">
-          <span className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full border border-[#D83A50]/30 bg-[#D83A50]/10 text-[#D83A50]">
+        <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-8 md:p-12 text-center space-y-6 shadow-2xl">
+          <span className="text-[10px] font-sans font-semibold px-3 py-1 rounded-full border border-[#D83A50]/30 bg-[#D83A50]/10 text-[#D83A50]">
             The Engineering Verdict
           </span>
 
-          <h3 className="text-3xl md:text-4xl font-display font-black text-white tracking-tight">
+          <h3 className="text-3xl md:text-4xl font-display font-semibold text-white tracking-tight">
             Physical Intent. Digital Workspace Automation.
           </h3>
 
@@ -234,13 +234,13 @@ export default function CompareDetailClient({
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/reserve"
-              className="px-8 py-4 rounded-xl bg-[#D83A50] hover:bg-[#EB5268] text-white font-bold text-sm tracking-wide transition-all shadow-[0_0_25px_rgba(255,64,90,0.35)] flex items-center gap-2 cursor-pointer"
+              className="px-8 py-4 rounded-[4px] bg-[#D83A50] hover:bg-[#EB5268] text-white font-bold text-sm tracking-wide transition-colors shadow-none flex items-center gap-2 cursor-pointer"
             >
               <span>Join Early Access Waitlist</span> <ChevronRight size={16} />
             </Link>
             <Link
               href="/compare"
-              className="px-6 py-4 rounded-xl border border-[#303A48] bg-[#080A0E] hover:border-[#D83A50] text-xs font-mono text-[#A5AFBD] hover:text-white transition-colors"
+              className="px-6 py-4 rounded-[4px] border border-[#303A48] bg-[#080A0E] hover:border-[#D83A50] text-xs font-sans text-[#A5AFBD] hover:text-white transition-colors"
             >
               Explore All Comparisons
             </Link>

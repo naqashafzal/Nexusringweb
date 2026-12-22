@@ -235,9 +235,9 @@ export default function ExplodedRingCanvas({
     <div className="w-full h-full bg-transparent relative pointer-events-auto">
       {/* Interactive HUD Controls Overlay */}
       {!disableExplode && (
-        <div className="absolute bottom-6 right-6 z-[120] flex flex-col sm:flex-row items-center gap-3 pointer-events-auto bg-[#080A0E]/90 backdrop-blur-md border border-[#303A48] p-3 rounded-2xl shadow-xl">
+        <div className="absolute bottom-6 right-6 z-[120] flex flex-col sm:flex-row items-center gap-3 pointer-events-auto bg-[#080A0E]/90  border border-[#303A48] p-3 rounded-[4px] shadow-xl">
           {/* Explode Amount Slider */}
-          <div className="flex items-center gap-2 font-mono text-xs text-[#A5AFBD] px-2">
+          <div className="flex items-center gap-2 font-sans text-xs text-[#A5AFBD] px-2">
             <Layers size={14} className="text-[#D83A50]" />
             <span className="text-[11px] font-medium tracking-wide">DISASSEMBLY:</span>
             <input
@@ -255,11 +255,11 @@ export default function ExplodedRingCanvas({
           </div>
 
           {/* Preset Buttons */}
-          <div className="flex items-center gap-1.5 border-t sm:border-t-0 sm:border-l border-[#303A48] pt-2 sm:pt-0 sm:pl-3 font-mono text-[10px]">
+          <div className="flex items-center gap-1.5 border-t sm:border-t-0 sm:border-l border-[#303A48] pt-2 sm:pt-0 sm:pl-3 font-sans text-[10px]">
             <button
               type="button"
               onClick={() => setExplodeFactor(0)}
-              className={`px-2.5 py-1 rounded-lg border transition-all cursor-pointer font-medium ${
+              className={`px-2.5 py-1 rounded-lg border transition-colors cursor-pointer font-medium ${
                 explodeFactor === 0
                   ? "border-[#D83A50] bg-[#D83A50]/20 text-[#D83A50]"
                   : "border-[#303A48] bg-[#11151C] text-[#A5AFBD] hover:text-[#F5F6F8] hover:bg-[#1B222D]"
@@ -270,7 +270,7 @@ export default function ExplodedRingCanvas({
             <button
               type="button"
               onClick={() => setExplodeFactor(0.85)}
-              className={`px-2.5 py-1 rounded-lg border transition-all cursor-pointer font-medium ${
+              className={`px-2.5 py-1 rounded-lg border transition-colors cursor-pointer font-medium ${
                 explodeFactor === 0.85
                   ? "border-[#D83A50] bg-[#D83A50]/20 text-[#D83A50]"
                   : "border-[#303A48] bg-[#11151C] text-[#A5AFBD] hover:text-[#F5F6F8] hover:bg-[#1B222D]"
@@ -281,11 +281,11 @@ export default function ExplodedRingCanvas({
           </div>
 
           {/* Zoom Buttons */}
-          <div className="flex items-center gap-1.5 border-t sm:border-t-0 sm:border-l border-[#303A48] pt-2 sm:pt-0 sm:pl-3 font-mono text-xs">
+          <div className="flex items-center gap-1.5 border-t sm:border-t-0 sm:border-l border-[#303A48] pt-2 sm:pt-0 sm:pl-3 font-sans text-xs">
             <button
               type="button"
               onClick={() => setZoom((z) => Math.max(0.5, z - 0.2))}
-              className="w-7 h-7 rounded-lg bg-[#11151C] hover:bg-[#1B222D] hover:text-white border border-[#303A48] text-[#A5AFBD] flex items-center justify-center transition-all cursor-pointer font-bold"
+              className="w-7 h-7 rounded-lg bg-[#11151C] hover:bg-[#1B222D] hover:text-white border border-[#303A48] text-[#A5AFBD] flex items-center justify-center transition-colors cursor-pointer font-bold"
               title="Zoom Out (-)"
             >
               -
@@ -293,7 +293,7 @@ export default function ExplodedRingCanvas({
             <button
               type="button"
               onClick={() => setZoom((z) => Math.min(2.5, z + 0.2))}
-              className="w-7 h-7 rounded-lg bg-[#11151C] hover:bg-[#1B222D] hover:text-white border border-[#303A48] text-[#A5AFBD] flex items-center justify-center transition-all cursor-pointer font-bold"
+              className="w-7 h-7 rounded-lg bg-[#11151C] hover:bg-[#1B222D] hover:text-white border border-[#303A48] text-[#A5AFBD] flex items-center justify-center transition-colors cursor-pointer font-bold"
               title="Zoom In (+)"
             >
               +
@@ -304,11 +304,11 @@ export default function ExplodedRingCanvas({
 
       {/* Simplified Zoom for Homepage */}
       {disableExplode && (
-        <div className="absolute bottom-6 right-6 z-[120] flex items-center gap-2 pointer-events-auto bg-[#080A0E]/90 backdrop-blur-md border border-[#303A48] p-2 rounded-2xl shadow-xl font-mono text-xs">
+        <div className="absolute bottom-6 right-6 z-[120] flex items-center gap-2 pointer-events-auto bg-[#080A0E]/90  border border-[#303A48] p-2 rounded-[4px] shadow-xl font-sans text-xs">
           <button
             type="button"
             onClick={() => setZoom((z) => Math.max(0.5, z - 0.2))}
-            className="w-7 h-7 rounded-lg bg-[#11151C] hover:bg-[#1B222D] hover:text-white border border-[#303A48] text-[#A5AFBD] flex items-center justify-center transition-all cursor-pointer font-bold"
+            className="w-7 h-7 rounded-lg bg-[#11151C] hover:bg-[#1B222D] hover:text-white border border-[#303A48] text-[#A5AFBD] flex items-center justify-center transition-colors cursor-pointer font-bold"
             title="Zoom Out (-)"
           >
             -
@@ -316,7 +316,7 @@ export default function ExplodedRingCanvas({
           <button
             type="button"
             onClick={() => setZoom((z) => Math.min(2.5, z + 0.2))}
-            className="w-7 h-7 rounded-lg bg-[#11151C] hover:bg-[#1B222D] hover:text-white border border-[#303A48] text-[#A5AFBD] flex items-center justify-center transition-all cursor-pointer font-bold"
+            className="w-7 h-7 rounded-lg bg-[#11151C] hover:bg-[#1B222D] hover:text-white border border-[#303A48] text-[#A5AFBD] flex items-center justify-center transition-colors cursor-pointer font-bold"
             title="Zoom In (+)"
           >
             +
