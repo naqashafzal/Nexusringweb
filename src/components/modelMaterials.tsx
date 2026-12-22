@@ -147,43 +147,35 @@ export function extractTotem(root: THREE.Object3D) {
 }
 
 
-/** Crisp printed centre logo. The CAD export has no textures and its
- *  enamel logo geometry sits flush/invisible on the black top face, so
- *  draw the reference artwork (symbol + nexus + mode labels + LED ring)
- *  as a transparent canvas decal laid just above the top face.
- *  Model units: dock radius 0.055, centre disc radius 0.02285, top y=0.027.
- *  Slot mapping (totem scroll): +X Deep Work, +Z Creative, -X Meeting, -Z Break.
- *  Plane rotated -90deg about X: canvas right = +X, canvas down = +Z. */
-function drawSymbol(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number) {
-  ctx.lineWidth = r * 0.16; ctx.lineCap = "round";
-  ctx.strokeStyle = "#e5484d"; ctx.beginPath(); ctx.arc(cx, cy, r, Math.PI * 0.55, Math.PI * 1.45); ctx.stroke();
-  ctx.strokeStyle = "#f5f5f2"; ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI * 0.45, Math.PI * 0.45); ctx.stroke();
-  ctx.strokeStyle = "#e5484d"; ctx.beginPath(); ctx.moveTo(cx - r * 0.12, cy - r * 1.05); ctx.lineTo(cx + r * 0.18, cy + r * 1.05); ctx.stroke();
+/** Printed centre logo: ORIGINAL user artwork (public/models/NEXPRINT.svg,
+ *  exact Corel paths, red #F10102 / white) drawn onto the decal canvas.
+ *  No generated symbol/text, and NO mode labels here — the model's own
+ *  geometry labels are visible, decal labels duplicated them offset.
+ *  LED ring kept. Model units: dock radius 0.055, centre disc r 0.02285,
+ *  top y=0.027. Plane rotated -90deg about X: canvas right=+X, down=+Z. */
+const ORIGINAL_LOGO_URL = "/models/NEXPRINT.svg";
+function loadOriginalLogo(onReady: (img: HTMLImageElement) => void) {
+  const img = new Image();
+  img.onload = () => onReady(img);
+  img.src = ORIGINAL_LOGO_URL;
 }
 function centerDecalTexture() {
   const S = 1024, c = document.createElement("canvas"); c.width = c.height = S;
-  const ctx = c.getContext("2d")!; const m = S / 2, px = S / 0.08; // plane is 0.08 model units
-  // black centre disc + LED ring (matches reference purple/blue ring)
+  const ctx = c.getContext("2d")!; const m = S / 2, px = S / 0.08;
   ctx.fillStyle = "#101114"; ctx.beginPath(); ctx.arc(m, m, 0.0218 * px, 0, Math.PI * 2); ctx.fill();
   const grad = ctx.createLinearGradient(m - 0.023 * px, m, m + 0.023 * px, m);
   grad.addColorStop(0, "#7c6cf0"); grad.addColorStop(0.5, "#a78bfa"); grad.addColorStop(1, "#38bdf8");
   ctx.strokeStyle = grad; ctx.lineWidth = 0.0016 * px;
   ctx.beginPath(); ctx.arc(m, m, 0.0226 * px, 0, Math.PI * 2); ctx.stroke();
-  drawSymbol(ctx, m, m - 0.0062 * px, 0.0058 * px);
-  ctx.fillStyle = "#f5f5f2"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  ctx.font = `600 ${0.0072 * px}px system-ui, sans-serif`;
-  ctx.fillText("nexus", m, m + 0.0078 * px);
-  // mode labels just outside the ring, aligned to their slots
-  ctx.font = `600 ${0.0021 * px}px system-ui, sans-serif`; ctx.fillStyle = "#e8e8e4";
-  const label = (text: string, angle: number) => {
-    const r = 0.0258 * px;
-    ctx.save(); ctx.translate(m + Math.cos(angle) * r, m + Math.sin(angle) * r);
-    ctx.rotate(angle + Math.PI / 2); ctx.fillText(text, 0, 0); ctx.restore();
-  };
-  label("DEEP WORK", 0); label("CREATIVE", Math.PI / 2);
-  label("MEETING", Math.PI); label("BREAK", -Math.PI / 2);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  // Exact original SVG (viewBox 508.48x450.42: symbol + nexus wordmark),
+  // fitted inside the centre disc.
+  loadOriginalLogo((img) => {
+    const w = 0.030 * px, h = w * (450.42 / 508.48);
+    ctx.drawImage(img, m - w / 2, m - h / 2, w, h);
+    tex.needsUpdate = true;
+  });
   return tex;
 }
 function totemDecalTexture() {
@@ -192,9 +184,17 @@ function totemDecalTexture() {
   ctx.fillStyle = "#101114"; ctx.beginPath(); ctx.arc(m, m, m * 0.96, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = "#f5f5f2"; ctx.lineWidth = S * 0.035;
   ctx.beginPath(); ctx.arc(m, m, m * 0.9, 0, Math.PI * 2); ctx.stroke();
-  drawSymbol(ctx, m, m, S * 0.24);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  // Symbol portion of the exact original SVG (x 100..412, y 0..310 of
+  // viewBox), wordmark omitted on the small totem top as in reference.
+  loadOriginalLogo((img) => {
+    const scale = (S * 0.72) / 312, dw = 312 * scale, dh = 310 * scale;
+    const sx = 100 * (img.naturalWidth / 508.48), sw = 312 * (img.naturalWidth / 508.48);
+    const sh = 310 * (img.naturalHeight / 450.42);
+    ctx.drawImage(img, sx, 0, sw, sh, m - dw / 2, m - dh / 2, dw, dh);
+    tex.needsUpdate = true;
+  });
   return tex;
 }
 function decalMesh(size: number, tex: THREE.Texture, name: string) {
