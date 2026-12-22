@@ -18,10 +18,10 @@ interface ModelProps {
 
 function Model({ scrollProgress, explodeFactor, disableExplode, scale = 1, selectedComponent }: ModelProps) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const gltf = useGLTF("/models/nexus_ring.glb") as any;
+  const gltf = useGLTF("/models/nexus_ring.gltf") as any;
   const mainGroupRef = useRef<THREE.Group>(null);
   const partsRef = useRef<{
-    [key: string]: { mesh: THREE.Mesh; origPos: THREE.Vector3 };
+    [key: string]: { mesh: THREE.Mesh; origPos: THREE.Vector3; lift: number };
   }>({});
 
   // Clone scene so we can mutate positions cleanly per instance
@@ -52,7 +52,7 @@ function Model({ scrollProgress, explodeFactor, disableExplode, scale = 1, selec
   // Setup parts mapping and highlight materials
   useEffect(() => {
     if (!clonedScene) return;
-    const parts: { [key: string]: { mesh: THREE.Mesh; origPos: THREE.Vector3 } } = {};
+    const parts: { [key: string]: { mesh: THREE.Mesh; origPos: THREE.Vector3; lift: number } } = {};
 
     const highlightMat = new THREE.MeshStandardMaterial({
       color: new THREE.Color("#D83A50"),
@@ -67,18 +67,31 @@ function Model({ scrollProgress, explodeFactor, disableExplode, scale = 1, selec
       if (child.isMesh) {
         child.castShadow = true;
         child.receiveShadow = true;
+        // New CAD export uses material node names, not part names.
+        // Explode by height: full-diameter base shells stay anchored,
+        // higher layers lift further.
+        const partBox = new THREE.Box3().setFromObject(child);
+        const partSize = new THREE.Vector3();
+        const partCenter = new THREE.Vector3();
+        partBox.getSize(partSize);
+        partBox.getCenter(partCenter);
+        const isBaseShell = partSize.x > 0.09 && partSize.z > 0.09;
+        const lift = isBaseShell
+          ? 0
+          : Math.min(0.08, Math.max(0.004, (partCenter.y - 0.008) * 2.5));
         parts[child.name] = {
           mesh: child,
           origPos: child.position.clone(),
+          lift,
         };
 
         // Component selection highlight support for both old and new GLB node naming
         const isSelected =
-          (selectedComponent === "enclosure" && (child.name === "base" || child.name === "lid")) ||
+          (selectedComponent === "enclosure" && (child.name === "base" || child.name === "lid" || child.name.startsWith("Plastic_-_Matte") || child.name.startsWith("Stainless_Steel"))) ||
           (selectedComponent === "totem" && (child.name === "totem" || child.name.startsWith("totem_"))) ||
           (selectedComponent === "controller" && (child.name.includes("Esp32") || child.name.includes("controller"))) ||
           (selectedComponent === "sensors" && child.name.includes("Hall_Sensor")) ||
-          (selectedComponent === "led" && (child.name.includes("LED_Ring") || child.name === "Body8(7)" || child.name === "led_cover" || child.name === "totem_light_ring"));
+          (selectedComponent === "led" && (child.name.startsWith("LED_") || child.name.includes("LED_Ring") || child.name === "Body8(7)" || child.name === "led_cover" || child.name === "totem_light_ring"));
 
         if (isSelected) {
           child.material = highlightMat;
@@ -114,6 +127,14 @@ function Model({ scrollProgress, explodeFactor, disableExplode, scale = 1, selec
 
     const parts = partsRef.current;
     if (!parts || Object.keys(parts).length === 0) return;
+
+    // Material-named CAD model: height-based exploded lift.
+    if (!parts["totem"] && !parts["lid"] && !parts["base"]) {
+      Object.values(parts).forEach((part) => {
+        part.mesh.position.y = part.origPos.y + p * part.lift;
+      });
+      return;
+    }
 
     // Relative lift scalar in native model coordinates (normalized to 10% model height per unit)
     const liftUnit = 0.012;
@@ -178,7 +199,7 @@ function Model({ scrollProgress, explodeFactor, disableExplode, scale = 1, selec
   );
 }
 
-useGLTF.preload("/models/nexus_ring.glb");
+useGLTF.preload("/models/nexus_ring.gltf");
 
 export default function ExplodedRingCanvas({
   scrollProgress,

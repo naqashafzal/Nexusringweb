@@ -23,7 +23,7 @@ function lerpColor(progress: number, target: THREE.Color) {
 }
 
 function Dock({ progress }: { progress: React.RefObject<number> }) {
-  const gltf = useGLTF("/models/nexus_ring.glb") as unknown as { scene: THREE.Group };
+  const gltf = useGLTF("/models/nexus_ring.gltf") as unknown as { scene: THREE.Group };
   const group = useRef<THREE.Group>(null);
   const light = useRef<THREE.PointLight>(null);
   const ring = useRef<THREE.Mesh>(null);
