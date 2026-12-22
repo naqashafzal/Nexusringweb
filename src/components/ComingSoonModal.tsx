@@ -137,7 +137,7 @@ export default function ComingSoonModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={handleClose}
-            className="fixed inset-0 bg-[#080A0E]/85 backdrop-blur-2xl"
+            className="fixed inset-0 bg-[#080A0E]/85 "
           />
 
           {/* Modal Card with subtle halo glow */}
@@ -149,7 +149,7 @@ export default function ComingSoonModal({
             role="dialog"
             aria-modal="true"
             aria-labelledby="waitlist-title"
-            className="relative w-full max-w-lg rounded-3xl border border-[#303A48] bg-[#11151C] shadow-[0_25px_80px_rgba(0,0,0,0.9)] text-left overflow-hidden z-10 my-auto"
+            className="relative w-full max-w-lg rounded-[4px] border border-[#303A48] bg-[#11151C] shadow-none text-left overflow-hidden z-10 my-auto"
           >
             {/* Ambient Background Glows */}
             <div className="absolute -top-24 -left-24 w-60 h-60 rounded-full bg-[#D83A50]/15 blur-[70px] pointer-events-none" />
@@ -158,7 +158,7 @@ export default function ComingSoonModal({
             {/* Top Close Button */}
             <button
               onClick={handleClose}
-              className="absolute top-4 right-4 z-30 w-9 h-9 rounded-full bg-[#080A0E]/80 backdrop-blur-md border border-[#303A48] text-[#A5AFBD] hover:text-white hover:border-[#D83A50] flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-4 right-4 z-30 w-9 h-9 rounded-full bg-[#080A0E]/80  border border-[#303A48] text-[#A5AFBD] hover:text-white hover:border-[#D83A50] flex items-center justify-center transition-colors cursor-pointer"
               aria-label="Close modal"
             >
               <X size={17} />
@@ -179,11 +179,11 @@ export default function ComingSoonModal({
 
                   {/* Header Pill */}
                   <div className="absolute bottom-4 left-6 right-6 flex items-center justify-between gap-2 flex-wrap">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#D83A50]/40 bg-[#D83A50]/15 text-[#D83A50] text-[10px] font-mono tracking-widest uppercase backdrop-blur-md">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#D83A50] animate-pulse" />
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#D83A50]/40 bg-[#D83A50]/15 text-[#D83A50] text-[10px] font-sans tracking-normal uppercase ">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#D83A50]" />
                       Early Access Waitlist
                     </div>
-                    <span className="text-[10px] font-mono text-[#35C98A] tracking-wider uppercase">
+                    <span className="text-[10px] font-sans text-[#35C98A] tracking-wider uppercase">
                       Est. Delivery Jul 2027
                     </span>
                   </div>
@@ -195,7 +195,7 @@ export default function ComingSoonModal({
                   <div className="space-y-2">
                     <h3
                       id="waitlist-title"
-                      className="text-2xl sm:text-3xl font-display font-black tracking-tight text-white leading-tight uppercase"
+                      className="text-2xl sm:text-3xl font-display font-semibold tracking-tight text-white leading-tight uppercase"
                     >
                       CLAIM YOUR PHYSICAL <span className="text-[#D83A50]">OFF-SWITCH.</span>
                     </h3>
@@ -206,29 +206,29 @@ export default function ComingSoonModal({
 
                   {/* Tier Highlight (if specified) */}
                   {tierName && (
-                    <div className="p-3 rounded-2xl border border-[#303A48] bg-[#080A0E] flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-2 text-xs font-mono">
+                    <div className="p-3 rounded-[4px] border border-[#303A48] bg-[#080A0E] flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2 text-xs font-sans">
                         <Sparkles size={14} className="text-[#D83A50] shrink-0" />
                         <span className="text-[#778292]">INTEREST:</span>
                         <span className="text-white font-bold">{tierName}</span>
                       </div>
-                      <span className="text-[10px] font-mono text-[#35C98A] uppercase">Priority Queue</span>
+                      <span className="text-[10px] font-sans text-[#35C98A] uppercase">Priority Queue</span>
                     </div>
                   )}
 
                   {/* 3 Core Value Pillars */}
                   <div className="grid grid-cols-3 gap-2 text-left">
-                    <div className="p-3 rounded-xl border border-[#303A48]/80 bg-[#080A0E]/60 space-y-1">
+                    <div className="p-3 rounded-[4px] border border-[#303A48]/80 bg-[#080A0E]/60 space-y-1">
                       <Zap size={14} className="text-[#D83A50]" />
                       <p className="text-[11px] font-display font-bold text-white leading-snug">Priority Slot</p>
                       <p className="text-[10px] text-[#778292] leading-tight">First batch allocation</p>
                     </div>
-                    <div className="p-3 rounded-xl border border-[#303A48]/80 bg-[#080A0E]/60 space-y-1">
+                    <div className="p-3 rounded-[4px] border border-[#303A48]/80 bg-[#080A0E]/60 space-y-1">
                       <Lock size={14} className="text-[#35C98A]" />
                       <p className="text-[11px] font-display font-bold text-white leading-snug">Zero Sub</p>
                       <p className="text-[10px] text-[#778292] leading-tight">Lifetime core apps</p>
                     </div>
-                    <div className="p-3 rounded-xl border border-[#303A48]/80 bg-[#080A0E]/60 space-y-1">
+                    <div className="p-3 rounded-[4px] border border-[#303A48]/80 bg-[#080A0E]/60 space-y-1">
                       <Cpu size={14} className="text-[#A5AFBD]" />
                       <p className="text-[11px] font-display font-bold text-white leading-snug">Build Logs</p>
                       <p className="text-[10px] text-[#778292] leading-tight">Direct updates &amp; CAD</p>
@@ -238,7 +238,7 @@ export default function ComingSoonModal({
                   {/* Form */}
                   <form onSubmit={handleSubmit} className="space-y-3 pt-1">
                     {error && (
-                      <div className="p-3 rounded-xl border border-red-500/40 bg-red-500/10 text-red-200 text-xs flex items-center gap-2">
+                      <div className="p-3 rounded-[4px] border border-red-500/40 bg-red-500/10 text-red-200 text-xs flex items-center gap-2">
                         <AlertCircle size={14} className="shrink-0 text-red-400" />
                         <span>{error}</span>
                       </div>
@@ -257,14 +257,14 @@ export default function ComingSoonModal({
                           setEmail(e.target.value);
                           if (error) setError("");
                         }}
-                        className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-[#080A0E] border border-[#303A48] text-white placeholder:text-[#778292] text-xs sm:text-sm font-mono focus:outline-none focus:border-[#D83A50] focus:ring-1 focus:ring-[#D83A50] transition-all"
+                        className="w-full pl-11 pr-4 py-3.5 rounded-[4px] bg-[#080A0E] border border-[#303A48] text-white placeholder:text-[#778292] text-xs sm:text-sm font-sans focus:outline-none focus:border-[#D83A50] focus:ring-1 focus:ring-[#D83A50] transition-colors"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-4 rounded-xl bg-[#D83A50] hover:bg-[#EB5268] disabled:opacity-60 text-white font-bold text-xs sm:text-sm tracking-wide transition-all shadow-[0_0_25px_rgba(216,58,80,0.35)] hover:shadow-[0_0_35px_rgba(216,58,80,0.5)] flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:cursor-not-allowed hover:scale-[1.01]"
+                      className="w-full py-4 rounded-[4px] bg-[#D83A50] hover:bg-[#EB5268] disabled:opacity-60 text-white font-bold text-xs sm:text-sm tracking-wide transition-colors shadow-none hover:shadow-none flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:cursor-not-allowed hover:scale-[1.01]"
                     >
                       {isSubmitting ? (
                         <>
@@ -279,7 +279,7 @@ export default function ComingSoonModal({
                       )}
                     </button>
 
-                    <div className="flex items-center justify-center gap-2 text-[11px] font-mono text-[#778292] pt-1">
+                    <div className="flex items-center justify-center gap-2 text-[11px] font-sans text-[#778292] pt-1">
                       <ShieldCheck size={13} className="text-[#35C98A]" />
                       <span>100% Free · No Payment Required · Zero Spam</span>
                     </div>
@@ -290,24 +290,24 @@ export default function ComingSoonModal({
               <div className="p-8 sm:p-12 text-center space-y-6 relative z-10">
                 {/* Celebratory Icon */}
                 <div className="relative w-20 h-20 mx-auto">
-                  <div className="w-20 h-20 rounded-3xl bg-[#35C98A]/15 border border-[#35C98A]/40 flex items-center justify-center shadow-[0_0_30px_rgba(53,201,138,0.25)]">
+                  <div className="w-20 h-20 rounded-[4px] bg-[#35C98A]/15 border border-[#35C98A]/40 flex items-center justify-center shadow-none">
                     <CheckCircle2 size={38} className="text-[#35C98A]" />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#35C98A] font-bold">
+                  <span className="text-[10px] font-sans font-semibold text-[#35C98A] font-bold">
                     Reservation Confirmed
                   </span>
-                  <h4 id="waitlist-title" className="text-2xl sm:text-3xl font-display font-black text-white">
+                  <h4 id="waitlist-title" className="text-2xl sm:text-3xl font-display font-semibold text-white">
                     YOU&apos;RE ON THE PRIORITY LIST!
                   </h4>
                   <p className="text-xs sm:text-sm text-[#A5AFBD] max-w-sm mx-auto font-light leading-relaxed">
-                    We added <span className="font-mono text-white font-semibold">{email}</span> to our early production queue.
+                    We added <span className="font-sans text-white font-semibold">{email}</span> to our early production queue.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl border border-[#303A48] bg-[#080A0E] text-left space-y-2 text-xs font-mono">
+                <div className="p-4 rounded-[4px] border border-[#303A48] bg-[#080A0E] text-left space-y-2 text-xs font-sans">
                   <div className="flex justify-between text-[#778292]">
                     <span>STATUS</span>
                     <span className="text-[#35C98A] font-bold">Reserved</span>
@@ -329,7 +329,7 @@ export default function ComingSoonModal({
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="w-full py-3.5 rounded-xl border border-[#303A48] bg-[#1B222D] text-xs font-mono font-bold text-white hover:border-[#D83A50] hover:bg-[#D83A50]/10 transition-all cursor-pointer"
+                  className="w-full py-3.5 rounded-[4px] border border-[#303A48] bg-[#1B222D] text-xs font-sans font-bold text-white hover:border-[#D83A50] hover:bg-[#D83A50]/10 transition-colors cursor-pointer"
                 >
                   Done
                 </button>

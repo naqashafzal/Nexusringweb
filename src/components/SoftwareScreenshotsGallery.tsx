@@ -196,9 +196,9 @@ export default function SoftwareScreenshotsGallery({
               key={item.id}
               type="button"
               onClick={() => setActiveIdx(idx)}
-              className={`px-4 py-2 rounded-full text-xs font-mono tracking-wide transition-all whitespace-nowrap flex items-center gap-2 cursor-pointer border shrink-0 ${
+              className={`px-4 py-2 rounded-full text-xs font-sans tracking-wide transition-colors whitespace-nowrap flex items-center gap-2 cursor-pointer border shrink-0 ${
                 isActive
-                  ? "bg-[#D83A50] text-[#F5F6F8] border-[#D83A50] shadow-[0_0_15px_rgba(216,58,80,0.35)]"
+                  ? "bg-[#D83A50] text-[#F5F6F8] border-[#D83A50] shadow-none"
                   : "bg-[#11151C] text-[#A5AFBD] border-[#303A48] hover:text-[#F5F6F8] hover:bg-[#1B222D]"
               }`}
             >
@@ -210,7 +210,7 @@ export default function SoftwareScreenshotsGallery({
       </div>
 
       {/* ── Desktop Window Frame Showcase ── */}
-      <div className="rounded-3xl border border-[#303A48] bg-[#11151C] shadow-[0_12px_50px_rgba(0,0,0,0.6)] overflow-hidden">
+      <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] shadow-none overflow-hidden">
         {/* Window Chrome Titlebar */}
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#303A48] bg-[#080A0E]">
           {/* Traffic Light Dots */}
@@ -218,21 +218,21 @@ export default function SoftwareScreenshotsGallery({
             <span className="w-3 h-3 rounded-full bg-[#D83A50] border border-[#EB5268]/40" />
             <span className="w-3 h-3 rounded-full bg-[#F0B35A] border border-[#F0B35A]/40" />
             <span className="w-3 h-3 rounded-full bg-[#35C98A] border border-[#35C98A]/40" />
-            <span className="ml-3 font-mono text-[11px] text-[#778292] hidden sm:inline">
+            <span className="ml-3 font-sans text-[11px] text-[#778292] hidden sm:inline">
               Nexus Companion v0.4.2 — {activeItem.title}
             </span>
           </div>
 
           {/* Right Status Badge & Fullscreen Trigger */}
           <div className="flex items-center gap-3">
-            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#35C98A]/10 text-[#35C98A] text-[10px] font-mono font-semibold border border-[#35C98A]/25">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#35C98A] animate-pulse" />
+            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#35C98A]/10 text-[#35C98A] text-[10px] font-sans font-semibold border border-[#35C98A]/25">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#35C98A]" />
               LOCAL ENGINE ACTIVE
             </span>
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#303A48] bg-[#1B222D] hover:bg-[#303A48] text-[#F5F6F8] text-xs font-mono transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[#303A48] bg-[#1B222D] hover:bg-[#303A48] text-[#F5F6F8] text-xs font-sans transition-colors cursor-pointer"
               title="View in full resolution (4K)"
             >
               <Maximize2 size={13} className="text-[#A5AFBD]" />
@@ -257,7 +257,7 @@ export default function SoftwareScreenshotsGallery({
 
           {/* Hover Overlay Hint */}
           <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-            <span className="px-4 py-2 rounded-full bg-[#11151C]/90 text-white font-medium text-xs backdrop-blur-md flex items-center gap-2 shadow-lg border border-[#303A48]">
+            <span className="px-4 py-2 rounded-full bg-[#11151C]/90 text-white font-medium text-xs  flex items-center gap-2 shadow-lg border border-[#303A48]">
               <Maximize2 size={14} className="text-[#D83A50]" />
               <span>Click to view full 4K resolution</span>
             </span>
@@ -265,7 +265,7 @@ export default function SoftwareScreenshotsGallery({
 
           {/* Bottom Floating Mode Badge */}
           <div className="absolute bottom-4 left-4 z-10 pointer-events-none">
-            <span className="px-3 py-1 rounded-full bg-[#080A0E]/85 backdrop-blur-md border border-[#303A48] text-[#F5F6F8] text-[11px] font-mono tracking-wider uppercase">
+            <span className="px-3 py-1 rounded-full bg-[#080A0E]/85  border border-[#303A48] text-[#F5F6F8] text-[11px] font-sans tracking-wider uppercase">
               {activeItem.category} · {activeItem.badge}
             </span>
           </div>
@@ -274,7 +274,7 @@ export default function SoftwareScreenshotsGallery({
         {/* ── Feature Description & Key Takeaways Panel ── */}
         <div className="p-6 sm:p-8 bg-[#11151C] border-t border-[#303A48] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-6 space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-[#D83A50]/30 bg-[#D83A50]/10 text-[#D83A50] text-[10px] font-mono uppercase tracking-wider font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full border border-[#D83A50]/30 bg-[#D83A50]/10 text-[#D83A50] text-[10px] font-sans font-semibold font-semibold">
               {activeItem.badge}
             </div>
             <h3 className="text-xl sm:text-2xl font-display font-bold text-[#F5F6F8]">
@@ -286,14 +286,14 @@ export default function SoftwareScreenshotsGallery({
           </div>
 
           <div className="lg:col-span-6 space-y-2.5">
-            <span className="text-[11px] font-mono text-[#778292] uppercase tracking-wider font-semibold block">
+            <span className="text-[11px] font-sans text-[#778292] font-semibold font-semibold block">
               Key Capabilities
             </span>
             <div className="space-y-2">
               {activeItem.keyFeatures.map((feat, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center gap-3 p-3 rounded-2xl bg-[#080A0E] border border-[#303A48] text-xs text-[#F5F6F8]"
+                  className="flex items-center gap-3 p-3 rounded-[4px] bg-[#080A0E] border border-[#303A48] text-xs text-[#F5F6F8]"
                 >
                   <CheckCircle2 size={16} className="text-[#35C98A] shrink-0" />
                   <span>{feat}</span>
@@ -308,7 +308,7 @@ export default function SoftwareScreenshotsGallery({
       {showAllThumbnails && (
         <div className="space-y-3">
           <div className="flex items-center justify-between text-xs text-[#A5AFBD]">
-            <span className="font-mono uppercase tracking-wider text-[11px] font-semibold">
+            <span className="font-sans font-semibold text-[11px] font-semibold">
               All 8 Software Interfaces ({activeIdx + 1} of {SCREENSHOTS_DATA.length})
             </span>
             <div className="flex items-center gap-2">
@@ -341,9 +341,9 @@ export default function SoftwareScreenshotsGallery({
                   key={item.id}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`relative aspect-[16/10] rounded-xl overflow-hidden border-2 transition-all cursor-pointer group text-left ${
+                  className={`relative aspect-[16/10] rounded-[4px] overflow-hidden border-2 transition-colors cursor-pointer group text-left ${
                     isSelected
-                      ? "border-[#D83A50] shadow-[0_0_12px_rgba(216,58,80,0.4)] scale-[1.02]"
+                      ? "border-[#D83A50] shadow-none scale-[1.02]"
                       : "border-[#303A48] opacity-70 hover:opacity-100 hover:border-[#A5AFBD]"
                   }`}
                 >
@@ -355,7 +355,7 @@ export default function SoftwareScreenshotsGallery({
                     className="object-cover object-top"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent flex items-end p-2">
-                    <span className="text-[10px] text-[#F5F6F8] font-mono line-clamp-1">
+                    <span className="text-[10px] text-[#F5F6F8] font-sans line-clamp-1">
                       {item.title}
                     </span>
                   </div>
@@ -369,7 +369,7 @@ export default function SoftwareScreenshotsGallery({
       {/* ── Lightbox Modal for 4K Detail Inspection ── */}
       <AnimatePresence>
         {lightboxOpen && (
-          <div className="fixed inset-0 z-[250] flex flex-col justify-between bg-black/95 backdrop-blur-xl p-4 sm:p-8">
+          <div className="fixed inset-0 z-[250] flex flex-col justify-between bg-black/95  p-4 sm:p-8">
             {/* Lightbox Header Bar */}
             <div className="flex items-center justify-between text-white z-20 pb-4">
               <div className="flex items-center gap-3">
@@ -377,7 +377,7 @@ export default function SoftwareScreenshotsGallery({
                 <span className="text-sm font-semibold tracking-tight font-display">
                   {activeItem.title}
                 </span>
-                <span className="text-xs font-mono text-[#778292] hidden sm:inline">
+                <span className="text-xs font-sans text-[#778292] hidden sm:inline">
                   — 4K Native Resolution ({activeIdx + 1} / {SCREENSHOTS_DATA.length})
                 </span>
               </div>
@@ -418,7 +418,7 @@ export default function SoftwareScreenshotsGallery({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.2 }}
-              className="relative flex-1 w-full max-h-[82vh] my-auto flex items-center justify-center overflow-hidden rounded-2xl border border-[#303A48]"
+              className="relative flex-1 w-full max-h-[82vh] my-auto flex items-center justify-center overflow-hidden rounded-[4px] border border-[#303A48]"
             >
               <Image
                 src={activeItem.src}
@@ -431,7 +431,7 @@ export default function SoftwareScreenshotsGallery({
             </motion.div>
 
             {/* Lightbox Footer Caption */}
-            <div className="pt-4 text-center text-xs text-[#778292] font-mono z-20 flex items-center justify-between">
+            <div className="pt-4 text-center text-xs text-[#778292] font-sans z-20 flex items-center justify-between">
               <span>{activeItem.badge} · {activeItem.category}</span>
               <span className="hidden sm:inline">Press Esc to exit · Arrow keys to navigate</span>
               <span className="text-[#F5F6F8]">{activeItem.title}</span>

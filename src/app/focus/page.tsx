@@ -88,7 +88,7 @@ export default function FocusHubPage() {
 
       {/* ── Breadcrumb Bar ── */}
       <nav aria-label="Breadcrumb" className="pt-24 pb-4 px-6 md:px-12 max-w-[1200px] mx-auto border-b border-[#303A48]/50">
-        <ol className="flex items-center gap-2 text-xs font-mono text-[#A5AFBD]">
+        <ol className="flex items-center gap-2 text-xs font-sans text-[#A5AFBD]">
           <li>
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
           </li>
@@ -100,12 +100,12 @@ export default function FocusHubPage() {
       {/* ── HERO SECTION ── */}
       <section className="pt-16 pb-20 px-6 md:px-12 max-w-[1200px] mx-auto">
         <div className="max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-mono tracking-widest uppercase">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-sans tracking-normal uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-[#35C98A]" />
             EVIDENCE-BASED PRACTICES & SYSTEMS
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-display font-black tracking-tight text-white leading-[1.02]">
+          <h1 className="text-4xl sm:text-6xl font-display font-semibold tracking-tight text-white leading-[1.02]">
             The Discipline & Focus Resource Hub
           </h1>
 
@@ -116,13 +116,13 @@ export default function FocusHubPage() {
           <div className="flex flex-wrap gap-4 pt-2">
             <Link
               href="#frameworks"
-              className="px-8 py-3.5 rounded-full font-bold text-sm text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all shadow-[0_0_20px_rgba(255,64,90,0.3)]"
+              className="px-8 py-3.5 rounded-full font-bold text-sm text-white bg-[#D83A50] hover:bg-[#EB5268] transition-colors shadow-none"
             >
               Explore Core Frameworks
             </Link>
             <Link
               href="/journal"
-              className="px-8 py-3.5 rounded-full font-medium text-sm text-[#F5F6F8] hover:text-white border border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/50 transition-all flex items-center gap-2"
+              className="px-8 py-3.5 rounded-full font-medium text-sm text-[#F5F6F8] hover:text-white border border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/50 transition-colors flex items-center gap-2"
             >
               <BookOpen size={16} />
               <span>Read The Focus Journal</span>
@@ -135,7 +135,7 @@ export default function FocusHubPage() {
       <section id="frameworks" className="py-20 px-6 md:px-12 bg-[#11151C] border-y border-[#303A48]">
         <div className="max-w-[1200px] mx-auto space-y-12">
           <div className="max-w-2xl space-y-3">
-            <span className="text-xs font-mono text-[#35C98A] uppercase tracking-widest">Foundations</span>
+            <span className="text-xs font-sans text-[#35C98A] font-semibold">Foundations</span>
             <h2 className="text-3xl font-display font-bold text-white tracking-tight">
               Four pillars of sustainable concentration.
             </h2>
@@ -167,8 +167,8 @@ export default function FocusHubPage() {
                 tag: "System Design",
               },
             ].map((pillar, idx) => (
-              <div key={idx} className="p-6 rounded-2xl bg-[#080A0E] border border-[#303A48] space-y-3">
-                <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-widest">{pillar.tag}</span>
+              <div key={idx} className="p-6 rounded-[4px] bg-[#080A0E] border border-[#303A48] space-y-3">
+                <span className="text-[10px] font-sans text-[#D83A50] font-semibold">{pillar.tag}</span>
                 <h3 className="text-base font-bold text-white font-display">{pillar.title}</h3>
                 <p className="text-xs text-[#A5AFBD] leading-relaxed">{pillar.desc}</p>
               </div>
@@ -176,18 +176,18 @@ export default function FocusHubPage() {
           </div>
 
           {/* Mindful Rescue Visual Card (100% Uncropped Display) */}
-          <div className="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#080A0E] border border-[#303A48] rounded-3xl p-6 sm:p-8">
-            <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-[#303A48] relative bg-black p-1">
+          <div className="pt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#080A0E] border border-[#303A48] rounded-[4px] p-6 sm:p-8">
+            <div className="lg:col-span-7 rounded-[4px] overflow-hidden border border-[#303A48] relative bg-black p-1">
               <Image
                 src="/images/proof/top-down-dock.webp"
                 alt="Photograph of the Nexus Ring prototype with the totem removed and all four docking wells visible"
                 width={1600}
                 height={900}
-                className="w-full h-auto block rounded-xl"
+                className="w-full h-auto block rounded-[4px]"
               />
             </div>
             <div className="lg:col-span-5 space-y-4">
-              <span className="text-[10px] font-mono text-[#35C98A] uppercase tracking-widest px-3 py-1 rounded-full border border-[#35C98A]/30 bg-[#35C98A]/10 inline-block">
+              <span className="text-[10px] font-sans text-[#35C98A] font-semibold px-3 py-1 rounded-full border border-[#35C98A]/30 bg-[#35C98A]/10 inline-block">
                 Environmental Rescue Protocol
               </span>
               <h3 className="text-2xl font-display font-bold text-white">
@@ -197,7 +197,7 @@ export default function FocusHubPage() {
                 When attention fractures into passive feeds, soft ambient illumination and physical totem resistance gently redirect your gaze back toward what matters.
               </p>
               <div className="pt-2">
-                <span className="text-xs font-mono text-[#778292]">GENTLE COGNITIVE RESET · ZERO INVASIVE POPUPS</span>
+                <span className="text-xs font-sans text-[#778292]">GENTLE COGNITIVE RESET · ZERO INVASIVE POPUPS</span>
               </div>
             </div>
           </div>
@@ -207,7 +207,7 @@ export default function FocusHubPage() {
       {/* ── ROLE-SPECIFIC FOCUS STRATEGIES (INTERACTIVE) ── */}
       <section className="py-24 px-6 md:px-12 max-w-[1200px] mx-auto space-y-12">
         <div className="max-w-2xl space-y-3">
-          <span className="text-xs font-mono text-[#D83A50] uppercase tracking-widest">Role-Specific Guides</span>
+          <span className="text-xs font-sans text-[#D83A50] font-semibold">Role-Specific Guides</span>
           <h2 className="text-3xl font-display font-bold text-white tracking-tight">
             Tailored focus workflows for demanding disciplines.
           </h2>
@@ -228,9 +228,9 @@ export default function FocusHubPage() {
               key={tab.id}
               type="button"
               onClick={() => setActivePersona(tab.id as typeof activePersona)}
-              className={`px-5 py-2.5 rounded-full text-xs font-mono transition-all flex items-center gap-2 cursor-pointer border ${
+              className={`px-5 py-2.5 rounded-full text-xs font-sans transition-colors flex items-center gap-2 cursor-pointer border ${
                 activePersona === tab.id
-                  ? "bg-[#D83A50] text-white border-[#D83A50] shadow-[0_0_15px_rgba(255,64,90,0.3)]"
+                  ? "bg-[#D83A50] text-white border-[#D83A50] shadow-none"
                   : "bg-[#11151C] text-[#A5AFBD] border-[#303A48] hover:text-white hover:border-[#A5AFBD]/50"
               }`}
             >
@@ -241,7 +241,7 @@ export default function FocusHubPage() {
         </div>
 
         {/* Selected Persona Card */}
-        <div className="p-8 sm:p-10 rounded-3xl bg-[#11151C] border border-[#303A48] space-y-6">
+        <div className="p-8 sm:p-10 rounded-[4px] bg-[#11151C] border border-[#303A48] space-y-6">
           <div className="flex items-center gap-3">
             {React.createElement(personas[activePersona].icon, { size: 24, className: "text-[#D83A50]" })}
             <h3 className="text-2xl font-display font-bold text-white">
@@ -249,24 +249,24 @@ export default function FocusHubPage() {
             </h3>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#080A0E] border border-[#303A48]/60 text-xs text-[#A5AFBD] flex items-start gap-2">
+          <div className="p-4 rounded-[4px] bg-[#080A0E] border border-[#303A48]/60 text-xs text-[#A5AFBD] flex items-start gap-2">
             <span className="text-white font-semibold shrink-0">Primary Challenge:</span>
             <span>{personas[activePersona].challenge}</span>
           </div>
 
           <div className="space-y-4 pt-2">
-            <h4 className="text-xs font-mono text-white uppercase tracking-wider">Recommended Protocol</h4>
+            <h4 className="text-xs font-sans text-white font-semibold">Recommended Protocol</h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {personas[activePersona].strategies.map((strategy, idx) => (
-                <div key={idx} className="p-4 rounded-xl bg-[#1B222D] border border-[#303A48] space-y-2">
-                  <span className="text-xs font-mono font-bold text-[#35C98A]">0{idx + 1}</span>
+                <div key={idx} className="p-4 rounded-[4px] bg-[#1B222D] border border-[#303A48] space-y-2">
+                  <span className="text-xs font-sans font-bold text-[#35C98A]">0{idx + 1}</span>
                   <p className="text-xs text-[#F5F6F8] leading-relaxed">{strategy}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#1B222D]/60 border border-[#303A48] text-xs font-mono text-[#A5AFBD]">
+          <div className="p-4 rounded-[4px] bg-[#1B222D]/60 border border-[#303A48] text-xs font-sans text-[#A5AFBD]">
             <span className="text-[#D83A50] font-bold">Planned Nexus Ring Companion Integration: </span>
             <span>{personas[activePersona].nexusRole}</span>
           </div>
@@ -287,7 +287,7 @@ export default function FocusHubPage() {
             <p>
               Human focus and attention are governed by biological, psychological, and environmental systems. No physical hardware device, productivity tool, or software extension can replace the essential biological requirements for cognitive performance:
             </p>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono text-white pt-2">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-sans text-white pt-2">
               <li className="flex items-center gap-2 p-3 rounded-lg bg-[#080A0E] border border-[#303A48]">
                 <CheckCircle size={15} className="text-[#35C98A] shrink-0" />
                 <span>Adequate sleep (7–9 hours nightly)</span>
@@ -314,7 +314,7 @@ export default function FocusHubPage() {
 
       {/* ── EXPLORE FURTHER CTA ── */}
       <section className="py-24 px-6 md:px-12 max-w-[1200px] mx-auto text-center space-y-8">
-        <h2 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-white uppercase">
+        <h2 className="text-3xl sm:text-5xl font-display font-semibold tracking-tight text-white uppercase">
           Build a More Intentional Workspace.
         </h2>
         <p className="text-base text-[#A5AFBD] max-w-xl mx-auto leading-relaxed">
@@ -324,20 +324,20 @@ export default function FocusHubPage() {
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
           <Link
             href="/journal"
-            className="px-8 py-3.5 rounded-full font-bold text-sm text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all shadow-[0_0_20px_rgba(255,64,90,0.3)] flex items-center gap-2"
+            className="px-8 py-3.5 rounded-full font-bold text-sm text-white bg-[#D83A50] hover:bg-[#EB5268] transition-colors shadow-none flex items-center gap-2"
           >
             <BookOpen size={16} />
             <span>The Focus Journal</span>
           </Link>
           <Link
             href="/digital-distraction"
-            className="px-8 py-3.5 rounded-full font-medium text-sm text-[#F5F6F8] hover:text-white border border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/50 transition-all"
+            className="px-8 py-3.5 rounded-full font-medium text-sm text-[#F5F6F8] hover:text-white border border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/50 transition-colors"
           >
             Digital Distraction Explained
           </Link>
           <Link
             href="/reserve"
-            className="px-8 py-3.5 rounded-full font-medium text-sm text-[#A5AFBD] hover:text-white border border-[#303A48] transition-all cursor-pointer"
+            className="px-8 py-3.5 rounded-full font-medium text-sm text-[#A5AFBD] hover:text-white border border-[#303A48] transition-colors cursor-pointer"
           >
             Join Early Access
           </Link>

@@ -6,7 +6,7 @@ import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="relative z-[100] w-full pt-16 pb-12 border-t-2 border-black bg-[#F4F1EA] flex flex-col items-center justify-center pointer-events-auto text-black">
+    <footer className="relative z-[100] w-full pt-16 pb-12 border-t border-black/10 bg-[#F3EFE7] flex flex-col items-center justify-center pointer-events-auto text-black">
       <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12 mb-12 relative z-10 pointer-events-auto">
         {/* Brand Column */}
         <div className="flex flex-col gap-4">
@@ -22,8 +22,8 @@ export default function Footer() {
               nexus ring
             </span>
           </Link>
-          <p className="text-xs font-mono font-bold text-black tracking-wider">
-            THE PHYSICAL OFF-SWITCH FOR DISTRACTIONS
+          <p className="text-sm font-semibold text-black">
+            A physical switch for your attention
           </p>
           <p className="text-[11px] font-light text-black/70 leading-relaxed max-w-[260px]">
             Drop the magnetic totem to launch your work apps and silence distractions across PC, Mac, Linux, Android &amp; iOS. No subscription.
@@ -46,7 +46,7 @@ export default function Footer() {
 
         {/* Product Column */}
         <div className="flex flex-col gap-3">
-          <h4 className="text-black font-mono font-bold text-xs uppercase tracking-widest mb-2">
+          <h4 className="text-black font-semibold text-sm mb-2">
             Product
           </h4>
           <Link href="/#how-it-works" className="text-xs hover:text-black transition-colors">
@@ -74,7 +74,7 @@ export default function Footer() {
 
         {/* Early Access & Roadmap Column */}
         <div className="flex flex-col gap-3">
-          <h4 className="text-black font-mono font-bold text-xs uppercase tracking-widest mb-2">
+          <h4 className="text-black font-semibold text-sm mb-2">
             Early Access &amp; Roadmap
           </h4>
           <Link href="/reserve" className="text-xs text-[#D83A50] hover:text-[#EB5268] font-semibold transition-colors">
@@ -107,7 +107,7 @@ export default function Footer() {
 
         {/* Mission & Ideas Column */}
         <div className="flex flex-col gap-3">
-          <h4 className="text-black font-mono font-bold text-xs uppercase tracking-widest mb-2">
+          <h4 className="text-black font-semibold text-sm mb-2">
             Mission &amp; Ideas
           </h4>
           <Link href="/digital-distraction" className="text-xs hover:text-black transition-colors">
@@ -129,7 +129,7 @@ export default function Footer() {
 
         {/* Production Status Notice */}
         <div className="flex flex-col gap-3">
-          <h4 className="text-black font-mono font-bold text-xs uppercase tracking-widest mb-2">
+          <h4 className="text-black font-semibold text-sm mb-2">
             First Production Run
           </h4>
           <p className="text-xs leading-relaxed text-black/70">
@@ -137,24 +137,24 @@ export default function Footer() {
           </p>
           <Link
             href="/reserve"
-            className="text-xs text-[#D83A50] font-mono hover:underline"
+            className="text-xs text-[#D83A50] font-sans hover:underline"
           >
             Reserve free →
           </Link>
         </div>
       </div>
 
-      <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col sm:flex-row justify-between items-center border-t-2 border-black pt-8 gap-4 relative z-10 pointer-events-auto">
-        <p className="text-black/60 text-[11px] font-mono tracking-widest uppercase">
+      <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col sm:flex-row justify-between items-center border-t border-black/10 pt-8 gap-4 relative z-10 pointer-events-auto">
+        <p className="text-black/60 text-xs">
           © {new Date().getFullYear()} Nexus Ring · Created by Naqash Afzal Zakria
         </p>
         <div className="flex items-center gap-3">
-          <span className="w-2 h-2 rounded-full bg-[#35C98A] shadow-[0_0_10px_rgba(53,201,138,0.6)]" />
-          <span className="text-xs font-mono tracking-widest text-[#35C98A]">
-            KICKSTARTER PRELAUNCH · 1 JAN 2027
+          <span className="w-2 h-2 rounded-full bg-[#35C98A] " />
+          <span className="text-xs font-medium text-black/60">
+            Kickstarter prelaunch, 1 Jan 2027
           </span>
         </div>
       </div>
-    <p aria-hidden className="w-full overflow-hidden whitespace-nowrap px-2 pt-10 text-center text-7xl font-bold uppercase leading-none tracking-tight sm:text-8xl lg:text-9xl">Less scroll. More life.</p></footer>
+    <p aria-hidden className="w-full overflow-hidden whitespace-nowrap px-2 pt-10 text-center text-6xl font-semibold leading-none tracking-tight sm:text-8xl lg:text-9xl">Less scroll. More life.</p></footer>
   );
 }

@@ -170,12 +170,12 @@ export default function PressPage() {
       {/* 1. HEADER */}
       <section className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-16">
         <div className="space-y-5 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-mono tracking-widest uppercase">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-sans tracking-normal uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-[#35C98A]" />
             Official Press &amp; Creator Media Kit
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-display font-black tracking-tight text-white leading-[0.98]">
+          <h1 className="text-4xl sm:text-6xl font-display font-semibold tracking-tight text-white leading-[0.98]">
             {KICKSTARTER_CAMPAIGN.title}
           </h1>
 
@@ -186,7 +186,7 @@ export default function PressPage() {
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
               href="/preorder"
-              className="px-6 py-3 rounded-xl bg-[#D83A50] hover:bg-[#EB5268] text-white font-bold text-xs font-mono tracking-wide inline-flex items-center gap-2 transition-colors"
+              className="px-6 py-3 rounded-[4px] bg-[#D83A50] hover:bg-[#EB5268] text-white font-bold text-xs font-sans tracking-wide inline-flex items-center gap-2 transition-colors"
             >
               <span>Join Early Access Waitlist</span>
               <ArrowUpRight size={14} />
@@ -194,7 +194,7 @@ export default function PressPage() {
             <button
               type="button"
               onClick={handleCopyPitch}
-              className="px-6 py-3 rounded-xl border border-[#303A48] bg-[#11151C] hover:border-[#D83A50] text-white font-mono text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
+              className="px-6 py-3 rounded-[4px] border border-[#303A48] bg-[#11151C] hover:border-[#D83A50] text-white font-sans text-xs inline-flex items-center gap-2 transition-colors cursor-pointer"
             >
               {copied ? <Check size={14} className="text-[#35C98A]" /> : <Copy size={14} />}
               <span>{copied ? "Copied 1-Paragraph Pitch" : "Copy 1-Paragraph Pitch"}</span>
@@ -206,11 +206,11 @@ export default function PressPage() {
       {/* 2. FACT SHEET & PITCH */}
       <section className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 p-6 rounded-3xl border border-[#303A48] bg-[#11151C] space-y-4">
-            <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-widest block font-bold">
+          <div className="lg:col-span-5 p-6 rounded-[4px] border border-[#303A48] bg-[#11151C] space-y-4">
+            <span className="text-[10px] font-sans text-[#D83A50] font-semibold block font-bold">
               Quick Facts
             </span>
-            <dl className="space-y-3 text-xs font-mono">
+            <dl className="space-y-3 text-xs font-sans">
               <div className="flex justify-between gap-4 border-b border-[#303A48]/70 pb-2">
                 <dt className="text-[#778292]">CREATOR</dt>
                 <dd className="text-white text-right">{KICKSTARTER_CAMPAIGN.creator}</dd>
@@ -246,16 +246,16 @@ export default function PressPage() {
             </dl>
           </div>
 
-          <div className="lg:col-span-7 p-6 rounded-3xl border border-[#303A48] bg-[#11151C] space-y-4">
-            <span className="text-[10px] font-mono text-[#35C98A] uppercase tracking-widest block font-bold">
+          <div className="lg:col-span-7 p-6 rounded-[4px] border border-[#303A48] bg-[#11151C] space-y-4">
+            <span className="text-[10px] font-sans text-[#35C98A] font-semibold block font-bold">
               Editorial Summary
             </span>
             <p className="text-sm text-[#A5AFBD] leading-relaxed">{PRESS_PITCH}</p>
-            <div className="p-4 rounded-2xl border border-[#303A48] bg-[#080A0E] text-xs text-[#A5AFBD] leading-relaxed">
+            <div className="p-4 rounded-[4px] border border-[#303A48] bg-[#080A0E] text-xs text-[#A5AFBD] leading-relaxed">
               <strong className="text-white block mb-1">Sustainability &amp; Longevity:</strong>
               {KICKSTARTER_ENVIRONMENTAL}
             </div>
-            <div className="p-4 rounded-2xl border border-[#303A48] bg-[#080A0E] text-xs text-[#A5AFBD] leading-relaxed flex items-start gap-2.5">
+            <div className="p-4 rounded-[4px] border border-[#303A48] bg-[#080A0E] text-xs text-[#A5AFBD] leading-relaxed flex items-start gap-2.5">
               <Sparkles size={15} className="text-[#D83A50] shrink-0 mt-0.5" />
               <span>
                 <strong className="text-white">Visual Labeling Transparency:</strong> Assets below are separated into{" "}
@@ -272,8 +272,8 @@ export default function PressPage() {
         <h2 className="text-2xl font-display font-bold text-white mb-5">
           Planned Production Editions &amp; Kits
         </h2>
-        <div className="rounded-3xl border border-[#303A48] bg-[#11151C] overflow-x-auto">
-          <table className="w-full text-left text-xs font-mono">
+        <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] overflow-x-auto">
+          <table className="w-full text-left text-xs font-sans">
             <thead>
               <tr className="border-b border-[#303A48] text-[#778292]">
                 <th className="p-4">TIER</th>
@@ -303,7 +303,7 @@ export default function PressPage() {
 
       {/* 4. LIVE APP RECORDING & DEMO GIFS */}
       <section className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-20 space-y-6">
-        <div className="flex items-center gap-2 text-[#35C98A] text-xs font-mono uppercase font-bold">
+        <div className="flex items-center gap-2 text-[#35C98A] text-xs font-sans uppercase font-bold">
           <Film size={15} />
           <span>01 · Live App Recordings &amp; Demo GIFs</span>
         </div>
@@ -311,9 +311,9 @@ export default function PressPage() {
           {LIVE_DEMO_GIFS.map((gif) => (
             <div
               key={gif.file}
-              className="rounded-2xl border border-[#303A48] bg-[#11151C] p-4 space-y-3 flex flex-col justify-between"
+              className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-4 space-y-3 flex flex-col justify-between"
             >
-              <div className="rounded-xl overflow-hidden bg-black border border-[#303A48]/60">
+              <div className="rounded-[4px] overflow-hidden bg-black border border-[#303A48]/60">
                 <Image
                   src={gif.file}
                   alt={gif.title}
@@ -324,13 +324,13 @@ export default function PressPage() {
                 />
               </div>
               <div className="flex items-center justify-between gap-2 pt-1">
-                <span className="text-[11px] font-mono text-white font-semibold leading-snug">
+                <span className="text-[11px] font-sans text-white font-semibold leading-snug">
                   {gif.title}
                 </span>
                 <a
                   href={gif.file}
                   download={gif.filename}
-                  className="px-2.5 py-1.5 rounded-lg border border-[#303A48] bg-[#080A0E] hover:border-[#D83A50] text-[10px] font-mono text-white inline-flex items-center gap-1 shrink-0 transition-colors"
+                  className="px-2.5 py-1.5 rounded-lg border border-[#303A48] bg-[#080A0E] hover:border-[#D83A50] text-[10px] font-sans text-white inline-flex items-center gap-1 shrink-0 transition-colors"
                 >
                   <Download size={11} />
                   <span>GIF</span>
@@ -343,7 +343,7 @@ export default function PressPage() {
 
       {/* 6. DESIGN CONCEPT VISUALS & REWARD BANNERS */}
       <section className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-20 space-y-6">
-        <div className="flex items-center gap-2 text-[#D83A50] text-xs font-mono uppercase font-bold">
+        <div className="flex items-center gap-2 text-[#D83A50] text-xs font-sans uppercase font-bold">
           <Layers size={15} />
           <span>03 · Prototype photos, CAD references &amp; diagrams</span>
         </div>
@@ -351,9 +351,9 @@ export default function PressPage() {
           {PRODUCT_MEDIA.map((img) => (
             <div
               key={img.file}
-              className="rounded-2xl border border-[#303A48] bg-[#11151C] p-4 space-y-3"
+              className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-4 space-y-3"
             >
-              <div className="rounded-xl overflow-hidden bg-black border border-[#303A48]/60">
+              <div className="rounded-[4px] overflow-hidden bg-black border border-[#303A48]/60">
                 <Image
                   src={img.file}
                   alt={img.title}
@@ -363,11 +363,11 @@ export default function PressPage() {
                 />
               </div>
               <div className="flex items-center justify-between gap-3">
-                <span className="text-xs font-mono text-white font-semibold">{img.title}</span>
+                <span className="text-xs font-sans text-white font-semibold">{img.title}</span>
                 <a
                   href={img.file}
                   download={img.filename}
-                  className="px-3 py-1.5 rounded-lg border border-[#303A48] bg-[#080A0E] hover:border-[#D83A50] text-[11px] font-mono text-white inline-flex items-center gap-1.5 shrink-0 transition-colors"
+                  className="px-3 py-1.5 rounded-lg border border-[#303A48] bg-[#080A0E] hover:border-[#D83A50] text-[11px] font-sans text-white inline-flex items-center gap-1.5 shrink-0 transition-colors"
                 >
                   <Download size={12} />
                   <span>Download</span>
@@ -385,7 +385,7 @@ export default function PressPage() {
           {BRAND_LOGOS.map((logo) => (
             <div
               key={logo.file}
-              className="rounded-2xl border border-[#303A48] bg-[#11151C] p-5 flex flex-col items-center justify-between gap-4"
+              className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-5 flex flex-col items-center justify-between gap-4"
             >
               <div className="h-16 flex items-center justify-center">
                 <Image
@@ -397,11 +397,11 @@ export default function PressPage() {
                 />
               </div>
               <div className="w-full space-y-2 text-center">
-                <span className="text-[11px] font-mono text-[#A5AFBD] block">{logo.title}</span>
+                <span className="text-[11px] font-sans text-[#A5AFBD] block">{logo.title}</span>
                 <a
                   href={logo.file}
                   download={logo.filename}
-                  className="w-full py-2 rounded-lg border border-[#303A48] bg-[#080A0E] hover:border-[#D83A50] text-[11px] font-mono text-white inline-flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full py-2 rounded-lg border border-[#303A48] bg-[#080A0E] hover:border-[#D83A50] text-[11px] font-sans text-white inline-flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <Download size={12} />
                   <span>Download</span>

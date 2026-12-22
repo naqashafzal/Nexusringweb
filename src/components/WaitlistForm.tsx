@@ -64,7 +64,7 @@ export default function WaitlistForm({
 
   if (submitted) {
     return (
-      <div className={`p-6 sm:p-7 rounded-3xl border border-[#35C98A]/40 bg-[#11151C] text-center space-y-4 shadow-xl ${className}`}>
+      <div className={`p-6 sm:p-7 rounded-[4px] border border-[#35C98A]/40 bg-[#11151C] text-center space-y-4 shadow-xl ${className}`}>
         <div className="w-12 h-12 rounded-full bg-[#35C98A]/20 text-[#35C98A] flex items-center justify-center mx-auto">
           <CheckCircle2 size={24} />
         </div>
@@ -83,7 +83,7 @@ export default function WaitlistForm({
               setSubmitted(false);
               setEmail("");
             }}
-            className="px-6 py-2.5 rounded-full border border-[#303A48] bg-[#080A0E] text-xs font-mono text-[#F5F6F8] hover:border-[#D83A50] transition-colors cursor-pointer"
+            className="px-6 py-2.5 rounded-full border border-[#303A48] bg-[#080A0E] text-xs font-sans text-[#F5F6F8] hover:border-[#D83A50] transition-colors cursor-pointer"
           >
             Register another email
           </button>
@@ -95,7 +95,7 @@ export default function WaitlistForm({
   return (
     <div className={`w-full max-w-xl mx-auto space-y-3 ${className}`}>
       {error && (
-        <div className="p-3 rounded-xl border border-red-500/30 bg-red-500/10 text-red-200 text-xs flex items-center gap-2 text-left">
+        <div className="p-3 rounded-[4px] border border-red-500/30 bg-red-500/10 text-red-200 text-xs flex items-center gap-2 text-left">
           <AlertCircle size={14} className="shrink-0 text-red-400" />
           <span>{error}</span>
         </div>
@@ -117,7 +117,7 @@ export default function WaitlistForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="px-7 py-3.5 rounded-full bg-[#D83A50] hover:bg-[#EB5268] disabled:opacity-60 text-[#F5F6F8] font-semibold text-sm tracking-wide transition-all shadow-[0_0_20px_rgba(216,58,80,0.3)] flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:cursor-not-allowed"
+          className="px-7 py-3.5 rounded-full bg-[#D83A50] hover:bg-[#EB5268] disabled:opacity-60 text-[#F5F6F8] font-semibold text-sm tracking-wide transition-colors shadow-none flex items-center justify-center gap-2 shrink-0 cursor-pointer disabled:cursor-not-allowed"
         >
           {isSubmitting ? (
             <>
@@ -133,7 +133,7 @@ export default function WaitlistForm({
         </button>
       </form>
 
-      <div className="flex items-center justify-center gap-1.5 text-[11px] font-mono text-[#778292] pt-0.5 px-2">
+      <div className="flex items-center justify-center gap-1.5 text-[11px] font-sans text-[#778292] pt-0.5 px-2">
         <ShieldCheck size={13} className="text-[#35C98A]" />
         <span>Free early access waitlist · Zero spam · Unsubscribe anytime</span>
       </div>
