@@ -34,7 +34,7 @@ export default function ReservePage() {
             <ul className="mt-8 grid max-w-xl gap-0 border-t-2 border-black text-base font-bold sm:grid-cols-2">
               {["Free to reserve, no card","Founder $109, $89 VIP only (10)","PC + phone, together","100% local, zero subscriptions"].map(t=><li key={t} className="border-b border-black py-4 pr-4">✓ {t}</li>)}
             </ul>
-            <figure className="mt-10 lg:-rotate-1"><Image src="/images/launch/nexus-day-desk-render.webp" alt="Nexus metal desk dock with magnetic totem" width={1536} height={1024} preload className="h-auto w-full border-2 border-black object-cover shadow-none"/><figcaption className="mt-4 text-sm font-semibold">Day Silver and Night Obsidian Black. Not a wearable.</figcaption></figure>
+            <figure className="mt-10 lg:-rotate-1"><Image src="/images/campaign/01-deep-work-day.svg" alt="Nexus metal desk dock with magnetic totem" width={1536} height={1024} preload className="h-auto w-full border-2 border-black object-cover shadow-none"/><figcaption className="mt-4 text-sm font-semibold">Day Silver and Night Obsidian Black. Not a wearable.</figcaption></figure>
           </div>
           <div id="reserve-form" className="scroll-mt-28 self-start bg-black p-6 text-white shadow-none sm:p-8 lg:sticky lg:top-28 lg:col-span-5">
             <p className="text-sm font-semibold text-[#F59E0B]">Reserve free, takes 30 seconds</p>

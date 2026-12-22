@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     description:
       "You're not lazy — the system is designed to steal your focus. Drop the magnetic totem on your desk to lock in deep work with zero subscriptions. Early access waitlist open.",
     url: "https://www.nexusring.tech/campaign",
-    images: [{ url: "/images/launch/nexus-night-desk-render.webp", width: 1536, height: 1024, alt: "NIGHT Nexus Ring design render" }],
+    images: [{ url: "/images/campaign/02-deep-work-night.svg", width: 1600, height: 900, alt: "NIGHT Nexus Ring design render" }],
   },
 };
 

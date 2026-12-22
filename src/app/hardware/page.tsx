@@ -311,7 +311,7 @@ export default function HardwarePage() {
             <div className="mt-6 rounded-[4px] border border-[#303A48] overflow-hidden bg-[#080A0E] p-2">
               <div className="relative w-full rounded-[4px] overflow-hidden bg-black">
                 <Image
-                  src="/images/proof/desk-angle-lit.webp"
+                  src="/images/campaign/03-creative-day.svg"
                   alt="Photograph of the working Nexus Ring prototype, docked beside a keyboard"
                   width={1600}
                   height={900}
@@ -598,7 +598,7 @@ export default function HardwarePage() {
             <div className="rounded-[4px] border border-[#303A48] overflow-hidden bg-[#080A0E] p-2">
               <div className="relative w-full rounded-[4px] overflow-hidden bg-black">
                 <Image
-                  src="/images/proof/glow-deep-mode-macro.webp"
+                  src="/images/campaign/07-standalone-totem-macro.svg"
                   alt="Real working prototype with the middle light ring glowing red"
                   width={1600}
                   height={900}
@@ -767,7 +767,7 @@ export default function HardwarePage() {
         <div className="mt-12 rounded-[4px] border border-[#303A48] bg-[#11151C] p-3 sm:p-4 overflow-hidden shadow-2xl">
           <div className="relative w-full rounded-[4px] overflow-hidden bg-black border border-[#303A48]/50">
             <Image
-              src="/images/proof/unlit-totem-docked.webp"
+              src="/images/campaign/06-without-totem-day.svg"
               alt="Top-down photograph of the unlit Nexus Ring prototype with the magnetic totem docked"
               width={1600}
               height={900}

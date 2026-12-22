@@ -11,8 +11,8 @@ export const KICKSTARTER_CAMPAIGN = {
   fundingGoal: "US$ 10,000",
   durationDays: 48,
   estimatedDelivery: "July 2027",
-  heroPoster: "/images/kickstarter/ks-less-scroll-more-life.jpg",
-  freedomHero: "/images/kickstarter/ks-fight-for-freedom.jpg",
+  heroPoster: "/images/campaign/01-deep-work-day.svg",
+  freedomHero: "/images/campaign/03-creative-day.svg",
   deskPrototypeHero: "/images/kickstarter/ks-hero-poster.png",
 } as const;
 
@@ -44,7 +44,7 @@ export const KICKSTARTER_TIERS: KickstarterTier[] = [
     limit: "Unlimited",
     delivery: "Jan 2027",
     shipping: "Digital (no shipping)",
-    image: "/images/kickstarter/ks-fight-for-freedom.jpg",
+    image: "/images/campaign/03-creative-day.svg",
     description:
       "Support the Nexus Ring mission and help bring a subscription-free physical off-switch for distractions to life. Includes all behind-the-scenes updates and full access to the Kickstarter community.",
     items: [
@@ -61,7 +61,7 @@ export const KICKSTARTER_TIERS: KickstarterTier[] = [
     limit: "Unlimited — stays all campaign",
     delivery: "Jul 2027",
     shipping: "Worldwide shipping (post-campaign survey)",
-    image: "/images/kickstarter/ks-tier-maker-39.jpg",
+    image: "/images/campaign/06-without-totem-day.svg",
     description:
       "The same Nexus brain in a 3D-printed body — assembled and ready to dock, not a DIY kit. Identical electronics, software, and all six focus features as the Founder Edition, with lifetime core access to the desktop (Windows, macOS, Linux) and Android & iOS companion apps and zero mandatory subscription fees. $79 flat, unlimited, and available for the whole campaign — the edition for everyone who needs the benefit most.",
     items: [
@@ -82,7 +82,7 @@ export const KICKSTARTER_TIERS: KickstarterTier[] = [
     limit: "10 units via the private launch-day link",
     delivery: "Jul 2027",
     shipping: "Worldwide shipping (post-campaign survey)",
-    image: "/images/kickstarter/ks-tier-early-bird-89.jpg",
+    image: "/images/campaign/01-deep-work-day.svg",
     description:
       "VIP-only launch price for the Founder Edition. Ten units are available through a private Kickstarter link when the campaign opens. Get the complete, assembled CNC aluminium Nexus Ring physical switch & docking totem, numbered as a Founder unit, plus lifetime core access to the desktop (Windows, macOS, Linux) and Android & iOS companion software with zero recurring subscription fees. Choose between Day (Silver) or Night (Obsidian Black) finish in the post-campaign survey.",
     items: [
@@ -103,7 +103,7 @@ export const KICKSTARTER_TIERS: KickstarterTier[] = [
     limit: "100 units available to the public",
     delivery: "Jul 2027",
     shipping: "Worldwide shipping (post-campaign survey)",
-    image: "/images/kickstarter/ks-tier-special-109.jpg",
+    image: "/images/campaign/02-deep-work-night.svg",
     featured: true,
     description:
       "Public launch price for the Founder Edition, limited to 100 units. One complete, assembled CNC aluminium Nexus Ring physical switch and magnetic docking totem, numbered as a Founder unit, ready to dock and take back control of your workday right out of the box. Includes lifetime core access to the desktop (Windows, macOS, Linux) and Android & iOS companion apps with zero mandatory subscription fees. Choose between Day (Silver) or Night (Obsidian Black) finish in the post-campaign survey.",
@@ -124,7 +124,7 @@ export const KICKSTARTER_TIERS: KickstarterTier[] = [
     limit: "Founder price after the first 110 (10 Early Bird + 100 Kickstarter Special)",
     delivery: "Jul 2027",
     shipping: "Worldwide shipping (post-campaign survey)",
-    image: "/images/kickstarter/ks-tier-duo-199.jpg",
+    image: "/images/campaign/04-creative-night.svg",
     description:
       "The Founder Edition at its standing campaign price, once the 100 public Kickstarter Special units at $109 sell out. One complete, assembled CNC aluminium Nexus Ring physical switch and magnetic docking totem, numbered as a Founder unit. Includes lifetime core access to the desktop (Windows, macOS, Linux) and Android & iOS companion apps with zero mandatory subscription fees. Choose between Day (Silver) or Night (Obsidian Black) finish in the post-campaign survey.",
     items: [
