@@ -7,7 +7,7 @@ import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import * as THREE from "three";
 import { MotionValue } from "framer-motion";
 import { Layers } from "lucide-react";
-import { applyRealisticMaterials, StudioEnv } from "./modelMaterials";
+import { applyRealisticMaterials, addCenterDecal, addTotemDecal, StudioEnv } from "./modelMaterials";
 
 interface ModelProps {
   scrollProgress?: MotionValue<number>;
@@ -31,6 +31,8 @@ function Model({ scrollProgress, explodeFactor, disableExplode, scale = 1, selec
     if (!scene) return { clonedScene: null, autoScale: 1, centerOffset: new THREE.Vector3() };
     const cloned = scene.clone(true);
     applyRealisticMaterials(cloned);
+    addCenterDecal(cloned);
+    addTotemDecal(cloned);
 
     // Compute bounding box to automatically calculate proper scale factor regardless of meters/mm units
     const bbox = new THREE.Box3().setFromObject(cloned);
@@ -78,7 +80,7 @@ function Model({ scrollProgress, explodeFactor, disableExplode, scale = 1, selec
         partBox.getSize(partSize);
         partBox.getCenter(partCenter);
         const isBaseShell = partSize.x > 0.09 && partSize.z > 0.09;
-        const lift = isBaseShell
+        const lift = child.name.startsWith("Decal_") ? 0.012 : isBaseShell
           ? 0
           : Math.min(0.08, Math.max(0.004, (partCenter.y - 0.008) * 2.5));
         parts[child.name] = {
