@@ -11,7 +11,7 @@ export function PrimaryLink({ href, children }: { href: string; children: ReactN
 export function FinishPhoto({ finish = "night", preload = false }: { finish?: "day" | "night"; preload?: boolean }) {
   const day = finish === "day";
   return <figure className="overflow-hidden rounded-[4px] border border-[#303A48] bg-[#11151C]">
-    <Image width={1536} height={1024} preload={preload} sizes="(min-width: 1024px) 56vw, 95vw" className="h-auto w-full" src={day ? "/images/launch/nexus-day-desk-render.webp" : "/images/launch/nexus-night-desk-render.webp"} alt={day ? "DAY Nexus Ring in satin silver with a white base on an oak desk" : "NIGHT matte-black Nexus Ring with its totem docked on a walnut desk"} />
+    <Image width={1536} height={1024} preload={preload} sizes="(min-width: 1024px) 56vw, 95vw" className="h-auto w-full" src={day ? "/images/campaign/01-deep-work-day.svg" : "/images/campaign/02-deep-work-night.svg"} alt={day ? "DAY Nexus Ring in satin silver with a white base on an oak desk" : "NIGHT matte-black Nexus Ring with its totem docked on a walnut desk"} />
     <figcaption className="flex flex-wrap justify-between gap-2 px-5 py-3 text-xs text-[#A5AFBD]"><span>{day ? "DAY · Satin silver + white" : "NIGHT · Matte black"}</span><span>110 mm · Design render</span></figcaption>
   </figure>;
 }

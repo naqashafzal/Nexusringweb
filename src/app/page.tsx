@@ -28,7 +28,7 @@ export default function Home(){return <main id="main" className="nx-paper w-full
 </div></section>
 <section className="nx-wrap grid gap-12 pb-20 lg:grid-cols-2 lg:pb-28">
 <div className="lg:sticky lg:top-28 lg:self-start"><p className="nx-label">The ritual</p><h2 className="nx-h mt-4 text-5xl sm:text-7xl">Choose.<br/>Dock.<br/>Begin.</h2>
-<Image src="/images/launch/nexus-day-night-desk.webp" alt="Nexus in Day Silver and Night Obsidian Black" width={1536} height={1024} className="mt-10 h-auto w-full rounded-[4px] object-cover"/></div>
+<Image src="/images/campaign/04-creative-night.svg" alt="Nexus in Day Silver and Night Obsidian Black" width={1536} height={1024} className="mt-10 h-auto w-full rounded-[4px] object-cover"/></div>
 <div>{[["Choose your mode","Pick Deep Work, Creative, Meeting or Break."],["Dock the totem","One physical ritual. No skip button."],["Everything switches","Computer and phone move together. Windows, macOS, Linux, Android and iOS."]].map(([t,d],i)=><article key={t} className="nx-line border-t border-black/15 py-10"><p className="text-sm font-semibold text-[#B4233D]">Step {i+1}</p><h3 className="mt-3 text-3xl font-semibold tracking-tight">{t}</h3><p className="nx-muted mt-3 max-w-md text-lg leading-8 text-[#5C574C]">{d}</p></article>)}
 <Link href="/product" className="nx-btn mt-4">See how it works</Link></div>
 </section>

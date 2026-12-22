@@ -296,8 +296,8 @@ export function getStructuredData() {
     "@id": `${SITE_CONFIG.url}/#product`,
     name: "Nexus Ring: The Physical Off-Switch for Distractions",
     image: [
-      `${SITE_CONFIG.url}/images/launch/nexus-night-desk-render.webp`,
-      `${SITE_CONFIG.url}/images/launch/nexus-day-desk-render.webp`,
+      `${SITE_CONFIG.url}/images/campaign/02-deep-work-night.svg`,
+      `${SITE_CONFIG.url}/images/campaign/01-deep-work-day.svg`,
     ],
     description: SITE_CONFIG.canonicalProductDefinition,
     brand: {

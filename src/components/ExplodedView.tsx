@@ -10,7 +10,7 @@ import Image from "next/image";
  */
 const PARTS = [
   {
-    src: "/images/proof/night-totem-cad.webp",
+    src: "/images/campaign/07-standalone-totem-macro.svg",
     label: "Magnetic totem",
     detail: "The piece you move. One dock, one mode.",
     x: -1, y: -0.55,
@@ -22,13 +22,13 @@ const PARTS = [
     x: 1, y: -0.55,
   },
   {
-    src: "/images/proof/glow-deep-mode-macro.webp",
+    src: "/images/campaign/07-standalone-totem-macro.svg",
     label: "Mode light ring",
     detail: "Crimson, violet, cyan, amber — your state at a glance.",
     x: -1, y: 0.62,
   },
   {
-    src: "/images/proof/top-down-dock.webp",
+    src: "/images/campaign/06-without-totem-day.svg",
     label: "Four mode wells",
     detail: "Deep Work, Creative, Meeting, Break. Centre to park.",
     x: 1, y: 0.62,
@@ -82,7 +82,7 @@ export default function ExplodedView() {
             style={{ transform: `translate(-50%,-50%) scale(${1 - eased * 0.18})` }}
           >
             <Image
-              src="/images/proof/night-ring-cad.webp"
+              src="/images/campaign/02-deep-work-night.svg"
               alt="Nexus Ring dock, exact CAD view"
               width={680}
               height={680}

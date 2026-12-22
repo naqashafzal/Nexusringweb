@@ -92,7 +92,7 @@ export default function CampaignPage() {
         <div className="mt-12 rounded-[4px] border border-[#303A48] bg-[#11151C] p-3 sm:p-4 shadow-2xl">
           <div className="relative w-full rounded-[4px] overflow-hidden bg-black border border-[#303A48]/60">
             <Image
-              src="/images/launch/nexus-night-desk-render.webp"
+              src="/images/campaign/02-deep-work-night.svg"
               alt="${productAlt}, NIGHT matte black"
               width={1536}
               height={1024}
@@ -128,7 +128,7 @@ export default function CampaignPage() {
           <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-4 space-y-3">
             <div className="rounded-[4px] overflow-hidden border border-[#303A48]/60 bg-black">
               <Image
-                src="/images/launch/nexus-day-desk-render.webp"
+                src="/images/campaign/01-deep-work-day.svg"
                 alt="${productAlt}, DAY silver and white"
                 width={1536}
                 height={1024}
@@ -471,7 +471,7 @@ export default function CampaignPage() {
           <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-4 space-y-3">
             <div className="rounded-[4px] overflow-hidden border border-[#303A48]/60 bg-black">
               <Image
-                src="/images/launch/nexus-night-desk-render.webp"
+                src="/images/campaign/02-deep-work-night.svg"
                 alt="${productAlt}, NIGHT matte black"
                 width={1536}
                 height={1024}
