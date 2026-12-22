@@ -403,3 +403,24 @@ html[data-theme="day"] .journey-3d h1,
 html[data-theme="day"] .journey-3d h2,
 html[data-theme="day"] .journey-3d p { color: #FFFFFF !important; }
 html[data-theme="day"] .journey-3d .journey-body { color: rgba(255,255,255,.78) !important; }
+
+/* Premium redesign Dec22: machined instrument, quiet chrome, one bright object (the dock) */
+:root{--nx-paper:#F3EFE7;--nx-ink:#16140F;--nx-ink2:#5C574C;--nx-line:#D8D2C4;--nx-crimson:#B4233D;--nx-night:#0B0B0D}
+html,body{overflow-x:clip}
+body{font-family:var(--font-audiowide),Manrope,system-ui,sans-serif;letter-spacing:-.01em}
+h1,h2,h3{letter-spacing:-.035em}
+::selection{background:#B4233D;color:#fff}
+:focus-visible{outline:2px solid #B4233D;outline-offset:3px}
+.nx-wrap{max-width:1280px;margin-inline:auto;padding-inline:20px}
+@media(min-width:768px){.nx-wrap{padding-inline:40px}}
+.nx-label{font-size:13px;font-weight:600;color:var(--nx-crimson)}
+.nx-h{font-weight:650;line-height:.98;letter-spacing:-.04em}
+.nx-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--nx-ink);color:#fff;font-weight:650;transition:background-color .18s ease,transform .18s ease}
+.nx-btn:hover{background:var(--nx-crimson)}
+.nx-btn:active{transform:scale(.98)}
+.nx-btn-light{background:#fff;color:#111}
+.nx-btn-light:hover{background:var(--nx-crimson);color:#fff}
+html[data-theme="night"] .nx-paper{background:var(--nx-night)!important;color:#F3EFE7!important}
+html[data-theme="night"] .nx-paper .nx-muted{color:rgba(243,239,231,.68)!important}
+html[data-theme="night"] .nx-line{border-color:#2A2A2E!important}
+@media(prefers-reduced-motion:reduce){.bold-rise{animation:none}}

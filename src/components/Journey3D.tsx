@@ -71,9 +71,9 @@ function Dock({ progress }: { progress: React.RefObject<number> }) {
       const s = 1 + Math.sin(t * 1.6) * 0.03;
       ring.current.scale.set(s, s, 1);
     }
-    const angle = p * Math.PI * 1.6 - 0.4;
+    const camAngle = p * Math.PI * 1.6 - 0.4;
     const radius = 7 - Math.sin(p * Math.PI) * 1.8;
-    state.camera.position.set(Math.sin(angle) * radius, 2.4 + Math.sin(p * Math.PI * 2) * 0.9, Math.cos(angle) * radius);
+    state.camera.position.set(Math.sin(camAngle) * radius, 2.4 + Math.sin(p * Math.PI * 2) * 0.9, Math.cos(camAngle) * radius);
     state.camera.lookAt(0, 0.1, 0);
   });
 
@@ -99,8 +99,8 @@ function Particles({ progress }: { progress: React.RefObject<number> }) {
   const ref = useRef<THREE.Points>(null);
   const tmp = useMemo(() => new THREE.Color(), []);
   const positions = useMemo(() => {
-    const arr = new Float32Array(700 * 3);
-    for (let i = 0; i < 700; i++) {
+    const arr = new Float32Array(220 * 3);
+    for (let i = 0; i < 220; i++) {
       const r = 2.6 + Math.random() * 4.5, a = Math.random() * Math.PI * 2;
       arr[i * 3] = Math.cos(a) * r;
       arr[i * 3 + 1] = -1.4 + Math.random() * 5;
@@ -119,7 +119,7 @@ function Particles({ progress }: { progress: React.RefObject<number> }) {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial size={0.035} transparent opacity={0.75} depthWrite={false} blending={THREE.AdditiveBlending} />
+      <pointsMaterial size={0.035} transparent opacity={0.35} depthWrite={false} blending={THREE.AdditiveBlending} />
     </points>
   );
 }
@@ -163,9 +163,9 @@ export default function Journey3D() {
   }
 
   return (
-    <section ref={section} aria-label="Nexus journey" className="journey-3d relative w-full" style={{ height: "650vh" }}>
-      <div className="sticky top-0 h-screen overflow-hidden bg-[#08080D] text-white">
-        <div aria-hidden className="absolute inset-0 transition-opacity duration-700" style={{ background: `radial-gradient(ellipse 70% 55% at 50% 62%, ${c.color}38 0%, transparent 70%)` }} />
+    <section ref={section} aria-label="Nexus journey" className="journey-3d relative w-full" style={{ height: "520vh" }}>
+      <div className="sticky top-0 h-screen overflow-hidden bg-[#0B0B0D] text-white">
+        
         <div className="absolute inset-0">
           <Canvas shadows dpr={[1, 1.5]} camera={{ position: [0, 2.4, 7], fov: 42 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }} onCreated={({ gl }) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.08; gl.outputColorSpace = THREE.SRGBColorSpace; }}>
             <Suspense fallback={null}>
@@ -174,16 +174,16 @@ export default function Journey3D() {
             </Suspense>
           </Canvas>
         </div>
-        <div key={chapter} className="bold-rise pointer-events-none absolute inset-x-0 top-0 flex flex-col items-center px-5 pt-28 text-center sm:pt-32">
+        <div key={chapter} className="bold-rise pointer-events-none absolute inset-x-0 top-0 flex flex-col items-start px-5 pt-28 text-left sm:px-10 sm:pt-32 lg:px-16">
           <p className="text-sm font-semibold" style={{ color: c.color }}>{c.kicker}</p>
           {chapter === 0 ? (
-            <h1 className="mt-4 whitespace-pre-line text-6xl font-bold uppercase leading-none tracking-tight sm:text-8xl">{c.title}</h1>
+            <h1 className="mt-4 whitespace-pre-line text-6xl font-semibold leading-[.95] tracking-tight sm:text-8xl">{c.title}</h1>
           ) : (
-            <h2 className="mt-4 whitespace-pre-line text-6xl font-bold uppercase leading-none tracking-tight sm:text-8xl">{c.title}</h2>
+            <h2 className="mt-4 whitespace-pre-line text-6xl font-semibold leading-[.95] tracking-tight sm:text-8xl">{c.title}</h2>
           )}
           <p className="journey-body mt-5 max-w-md text-lg leading-7 text-white/75">{c.body}</p>
           {c.cta && (
-            <Link href="/reserve" className="pointer-events-auto mt-7 inline-block bg-white px-8 py-4 text-lg font-bold text-black transition-colors hover:bg-[#B4233D] hover:text-white">
+            <Link href="/reserve" className="pointer-events-auto mt-7 inline-block nx-btn nx-btn-light text-base transition-colors hover:bg-[#B4233D] hover:text-white">
               Reserve my spot free
             </Link>
           )}
