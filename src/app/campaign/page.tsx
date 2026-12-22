@@ -93,7 +93,7 @@ export default function CampaignPage() {
           <div className="relative w-full rounded-[4px] overflow-hidden bg-black border border-[#303A48]/60">
             <Image
               src="/images/campaign/02-deep-work-night.svg"
-              alt="${productAlt}, NIGHT matte black"
+              alt="Nexus Ring dock with totem, NIGHT matte black"
               width={1536}
               height={1024}
               priority
@@ -129,7 +129,7 @@ export default function CampaignPage() {
             <div className="rounded-[4px] overflow-hidden border border-[#303A48]/60 bg-black">
               <Image
                 src="/images/campaign/01-deep-work-day.svg"
-                alt="${productAlt}, DAY silver and white"
+                alt="Nexus Ring dock with totem, DAY silver and white"
                 width={1536}
                 height={1024}
                 className="w-full h-auto block"
@@ -472,7 +472,7 @@ export default function CampaignPage() {
             <div className="rounded-[4px] overflow-hidden border border-[#303A48]/60 bg-black">
               <Image
                 src="/images/campaign/02-deep-work-night.svg"
-                alt="${productAlt}, NIGHT matte black"
+                alt="Nexus Ring dock with totem, NIGHT matte black"
                 width={1536}
                 height={1024}
                 className="w-full h-auto block"
