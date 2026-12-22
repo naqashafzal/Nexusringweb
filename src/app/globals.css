@@ -473,3 +473,100 @@ html[data-theme="day"] input:not([type="range"]):not([type="checkbox"]):not([typ
 html[data-theme="night"] input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),html[data-theme="night"] select,html[data-theme="night"] textarea{background-color:#17171A!important;color:#F3EFE7!important;border-color:rgba(243,239,231,.25)!important}
 html[data-theme="day"] input::placeholder,html[data-theme="day"] textarea::placeholder{color:#6B665A!important;opacity:1}
 html[data-theme="night"] input::placeholder,html[data-theme="night"] textarea::placeholder{color:rgba(243,239,231,.55)!important;opacity:1}
+
+/* ═══ Deep contrast audit Dec22: ALL pages/buttons, day + night ═══
+   Rule: no white-on-cream, no black-on-black, incl hover/opacity/borders/icons.
+   Journey 3D + image-gradient overlays stay dark with white text in both. */
+
+/* --- DAY: surfaces --- */
+html[data-theme="day"] body,html[data-theme="day"] main{background:#F3EFE7!important;color:#16140F!important}
+html[data-theme="day"] .bg-\[\#08080D\],html[data-theme="day"] .bg-\[\#080A0E\],html[data-theme="day"] .bg-\[\#0B0B0D\],html[data-theme="day"] .bg-\[\#0C1016\]{background-color:#F3EFE7!important}
+html[data-theme="day"] .bg-\[\#080A0E\]\/80,html[data-theme="day"] .bg-\[\#080A0E\]\/85,html[data-theme="day"] .bg-\[\#080A0E\]\/90{background-color:rgba(243,239,231,.94)!important}
+html[data-theme="day"] .bg-\[\#11151C\],html[data-theme="day"] .bg-\[\#11151C\]\/50,html[data-theme="day"] .bg-\[\#11151C\]\/60,html[data-theme="day"] .bg-\[\#11151C\]\/90,html[data-theme="day"] .surface-card,html[data-theme="day"] .surface-subtle,html[data-theme="day"] .surface-secondary{background-color:#FFFFFF!important}
+html[data-theme="day"] .bg-\[\#151a24\],html[data-theme="day"] .bg-\[\#181d25\],html[data-theme="day"] .bg-\[\#1B222D\],html[data-theme="day"] .bg-\[\#1B222D\]\/60,html[data-theme="day"] .surface-elevated{background-color:#EAE4D8!important}
+html[data-theme="day"] .bg-\[\#303A48\]{background-color:#D8D2C4!important}
+html[data-theme="day"] header,html[data-theme="day"] footer{background:#F3EFE7!important;color:#16140F!important}
+/* --- DAY: text (everywhere, not only main) --- */
+html[data-theme="day"] .text-white,html[data-theme="day"] .text-\[\#F5F6F8\],html[data-theme="day"] .text-black,html[data-theme="day"] .text-\[\#16140F\]{color:#16140F!important}
+html[data-theme="day"] .text-white\/65,html[data-theme="day"] .text-white\/70,html[data-theme="day"] .text-white\/80,html[data-theme="day"] .text-black\/60,html[data-theme="day"] .text-black\/70{color:#4A463C!important}
+html[data-theme="day"] .text-\[\#A5AFBD\]{color:#4A463C!important}
+html[data-theme="day"] .text-\[\#778292\],html[data-theme="day"] .text-\[\#5C574C\]{color:#5C574C!important}
+html[data-theme="day"] .text-\[\#303A48\]{color:#3E3A30!important}
+html[data-theme="day"] .text-\[\#D83A50\],html[data-theme="day"] .text-\[\#EB5268\],html[data-theme="day"] .text-\[\#B4233D\]{color:#A31E35!important}
+html[data-theme="day"] .text-\[\#35C98A\]{color:#0B7A4B!important}
+html[data-theme="day"] .text-\[\#F0B35A\],html[data-theme="day"] .text-\[\#F59E0B\],html[data-theme="day"] .text-\[\#E8B34B\]{color:#8A5A00!important}
+html[data-theme="day"] .text-\[\#22D3EE\],html[data-theme="day"] .text-\[\#38BDF8\]{color:#0369A1!important}
+html[data-theme="day"] .placeholder\:text-\[\#687386\]::placeholder{color:#6B665A!important;opacity:1}
+/* --- DAY: borders / icons --- */
+html[data-theme="day"] .border-\[\#303A48\],html[data-theme="day"] .border-\[\#303A48\]\/50,html[data-theme="day"] .border-\[\#303A48\]\/60,html[data-theme="day"] .border-\[\#303A48\]\/70,html[data-theme="day"] .divide-\[\#303A48\]>:not(:last-child){border-color:rgba(22,20,15,.16)!important}
+html[data-theme="day"] .border-black,html[data-theme="day"] .border-black\/10,html[data-theme="day"] .border-black\/15{border-color:rgba(22,20,15,.22)!important}
+html[data-theme="day"] .border-white\/30{border-color:rgba(22,20,15,.30)!important}
+html[data-theme="day"] .stroke-\[\#303A48\]{stroke:#5C574C!important}
+html[data-theme="day"] .stroke-\[\#A5AFBD\]{stroke:#4A463C!important}
+html[data-theme="day"] .stroke-white{stroke:#16140F!important}
+html[data-theme="day"] .stroke-\[\#35C98A\]{stroke:#0B7A4B!important}
+html[data-theme="day"] .stroke-\[\#F0B35A\]{stroke:#8A5A00!important}
+/* --- DAY: dark/color buttons keep WHITE text (fixes invisible buttons) --- */
+html[data-theme="day"] .bg-black,html[data-theme="day"] .bg-\[\#16140F\],html[data-theme="day"] .bg-\[\#B4233D\],html[data-theme="day"] .bg-\[\#b4233d\],html[data-theme="day"] .bg-\[\#D83A50\],html[data-theme="day"] .nx-btn{color:#FFFFFF!important}
+html[data-theme="day"] .bg-black .text-white,html[data-theme="day"] .bg-black .text-black,html[data-theme="day"] .bg-\[\#16140F\] .text-white,html[data-theme="day"] .bg-\[\#16140F\] .text-black,html[data-theme="day"] .bg-\[\#B4233D\] *,html[data-theme="day"] .bg-\[\#b4233d\] *,html[data-theme="day"] .bg-\[\#D83A50\] .text-white,html[data-theme="day"] .bg-\[\#D83A50\] .text-black{color:#FFFFFF!important}
+html[data-theme="day"] .bg-\[\#F59E0B\],html[data-theme="day"] .bg-\[\#F59E0B\] *,html[data-theme="day"] .bg-\[\#F0B35A\],html[data-theme="day"] .bg-\[\#F0B35A\] *{color:#16140F!important}
+html[data-theme="day"] .bg-\[\#35C98A\]{color:#06281A!important}
+html[data-theme="day"] .btn-secondary{background:#FFFFFF!important;color:#16140F!important;border-color:rgba(22,20,15,.25)!important}
+html[data-theme="day"] .btn-secondary:hover{background:#EAE4D8!important;color:#16140F!important}
+html[data-theme="day"] .nx-btn-light{background:#FFFFFF!important;color:#16140F!important;border:1px solid rgba(22,20,15,.25)}
+/* --- DAY: hover states --- */
+html[data-theme="day"] .hover\:text-black:hover{color:#16140F!important}
+html[data-theme="day"] .hover\:text-white:hover{color:#16140F!important}
+html[data-theme="day"] .hover\:text-\[\#F5F6F8\]:hover{color:#16140F!important}
+html[data-theme="day"] .hover\:text-\[\#B4233D\]:hover,html[data-theme="day"] .hover\:text-\[\#D83A50\]:hover,html[data-theme="day"] .hover\:text-\[\#EB5268\]:hover,html[data-theme="day"] .group-hover\:text-\[\#D83A50\]{color:#A31E35!important}
+html[data-theme="day"] .hover\:bg-black:hover,html[data-theme="day"] .hover\:bg-\[\#B4233D\]:hover,html[data-theme="day"] .hover\:bg-\[\#941d32\]:hover,html[data-theme="day"] .hover\:bg-\[\#EB5268\]:hover{color:#FFFFFF!important}
+html[data-theme="day"] .hover\:bg-white:hover{background-color:#FFFFFF!important;color:#16140F!important}
+html[data-theme="day"] .hover\:bg-\[\#1B222D\]:hover,html[data-theme="day"] .hover\:bg-\[\#303A48\]:hover{background-color:#EAE4D8!important;color:#16140F!important}
+html[data-theme="day"] .hover\:border-\[\#A5AFBD\]:hover,html[data-theme="day"] .hover\:border-\[\#A5AFBD\]\/40:hover,html[data-theme="day"] .hover\:border-\[\#A5AFBD\]\/50:hover{border-color:rgba(22,20,15,.45)!important}
+
+/* --- NIGHT: surfaces --- */
+html[data-theme="night"] body,html[data-theme="night"] main{background:#0B0B0D!important;color:#F3EFE7!important}
+html[data-theme="night"] .bg-\[\#F3EFE7\],html[data-theme="night"] .bg-\[\#F4F1EA\]{background-color:#0B0B0D!important}
+html[data-theme="night"] .bg-\[\#F3EFE7\]\/95{background-color:rgba(11,11,13,.95)!important}
+html[data-theme="night"] .bg-white,html[data-theme="night"] .surface-card,html[data-theme="night"] .surface-subtle,html[data-theme="night"] .surface-secondary{background-color:#17171A!important}
+html[data-theme="night"] .surface-elevated{background-color:#1F1F22!important}
+html[data-theme="night"] header,html[data-theme="night"] footer{background:#0B0B0D!important;color:#F3EFE7!important}
+/* --- NIGHT: text --- */
+html[data-theme="night"] .text-black,html[data-theme="night"] .text-\[\#16140F\],html[data-theme="night"] .text-white,html[data-theme="night"] .text-\[\#F5F6F8\]{color:#F3EFE7!important}
+html[data-theme="night"] .text-black\/60,html[data-theme="night"] .text-black\/70,html[data-theme="night"] .text-white\/65,html[data-theme="night"] .text-white\/70,html[data-theme="night"] .text-white\/80{color:rgba(243,239,231,.74)!important}
+html[data-theme="night"] .text-\[\#5C574C\]{color:rgba(243,239,231,.74)!important}
+html[data-theme="night"] .text-\[\#303A48\]{color:#C9C2B2!important}
+html[data-theme="night"] .text-\[\#778292\]{color:#B9B2A2!important}
+html[data-theme="night"] .text-\[\#A5AFBD\]{color:#CFC9BA!important}
+html[data-theme="night"] .text-\[\#B4233D\]{color:#FF8FA3!important}
+html[data-theme="night"] .placeholder\:text-\[\#687386\]::placeholder{color:rgba(243,239,231,.55)!important;opacity:1}
+/* --- NIGHT: borders / icons --- */
+html[data-theme="night"] .border-black,html[data-theme="night"] .border-black\/10,html[data-theme="night"] .border-black\/15{border-color:rgba(243,239,231,.20)!important}
+html[data-theme="night"] .border-\[\#303A48\],html[data-theme="night"] .border-\[\#303A48\]\/50,html[data-theme="night"] .border-\[\#303A48\]\/60,html[data-theme="night"] .border-\[\#303A48\]\/70,html[data-theme="night"] .divide-\[\#303A48\]>:not(:last-child){border-color:rgba(243,239,231,.18)!important}
+html[data-theme="night"] .stroke-\[\#303A48\]{stroke:#B9B2A2!important}
+html[data-theme="night"] .stroke-\[\#A5AFBD\]{stroke:#CFC9BA!important}
+/* --- NIGHT: light/color buttons keep readable text --- */
+html[data-theme="night"] .bg-\[\#F59E0B\],html[data-theme="night"] .bg-\[\#F59E0B\] *,html[data-theme="night"] .bg-\[\#F0B35A\],html[data-theme="night"] .bg-\[\#F0B35A\] *{color:#16140F!important}
+html[data-theme="night"] .bg-\[\#35C98A\]{color:#06281A!important}
+html[data-theme="night"] .bg-\[\#B4233D\],html[data-theme="night"] .bg-\[\#b4233d\],html[data-theme="night"] .bg-\[\#D83A50\]{color:#FFFFFF!important}
+html[data-theme="night"] .bg-\[\#B4233D\] *,html[data-theme="night"] .bg-\[\#b4233d\] *{color:#FFFFFF!important}
+html[data-theme="night"] .nx-btn{background:#F3EFE7!important;color:#16140F!important}
+html[data-theme="night"] .nx-btn:hover{background:#B4233D!important;color:#FFFFFF!important}
+html[data-theme="night"] .nx-btn-light{background:#F3EFE7!important;color:#16140F!important}
+html[data-theme="night"] .nx-btn-light:hover{background:#B4233D!important;color:#FFFFFF!important}
+html[data-theme="night"] .btn-secondary{background:#17171A!important;color:#F3EFE7!important;border-color:rgba(243,239,231,.25)!important}
+/* --- NIGHT: hover states --- */
+html[data-theme="night"] .hover\:text-black:hover{color:#F3EFE7!important}
+html[data-theme="night"] .hover\:text-white:hover,html[data-theme="night"] .hover\:text-\[\#F5F6F8\]:hover{color:#FFFFFF!important}
+html[data-theme="night"] .hover\:text-\[\#B4233D\]:hover{color:#FF8FA3!important}
+html[data-theme="night"] .hover\:bg-black:hover{background-color:#F3EFE7!important;color:#16140F!important}
+html[data-theme="night"] .hover\:bg-white:hover{background-color:#F3EFE7!important;color:#16140F!important}
+html[data-theme="night"] .hover\:bg-\[\#B4233D\]:hover,html[data-theme="night"] .hover\:bg-\[\#941d32\]:hover,html[data-theme="night"] .hover\:bg-\[\#EB5268\]:hover{color:#FFFFFF!important}
+html[data-theme="night"] .hover\:bg-\[\#1B222D\]:hover,html[data-theme="night"] .hover\:bg-\[\#303A48\]:hover{background-color:#26262B!important;color:#F3EFE7!important}
+
+/* --- Both: journey + image overlays stay dark, white text --- */
+.journey-3d,.journey-3d h1,.journey-3d h2,.journey-3d p,.journey-3d .text-black,.journey-3d .text-white{color:#FFFFFF!important}
+.journey-3d .journey-body{color:rgba(255,255,255,.82)!important}
+.bg-gradient-to-t.from-black\/90 .text-white,.bg-gradient-to-t.from-black\/90 .text-black{color:#FFFFFF!important}
+::selection{background:#B4233D;color:#FFFFFF}
+button:disabled,a[aria-disabled="true"]{opacity:.55}
