@@ -22,12 +22,12 @@ export default function CompareDirectoryPage() {
 
       {/* ════════════════ HERO SECTION ═════════════════════════════ */}
       <section className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-20 text-center">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-mono tracking-widest uppercase mb-6">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-sans tracking-normal uppercase mb-6">
           <span className="w-1.5 h-1.5 rounded-full bg-[#D83A50]" />
           Product Architecture Comparison
         </div>
 
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-black tracking-tight text-white leading-[1.05] max-w-4xl mx-auto">
+        <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-semibold tracking-tight text-white leading-[1.05] max-w-4xl mx-auto">
           WHY PHYSICAL INTENT{" "}
           <span className="text-[#A5AFBD]">
             DIFFERS FROM SOFTWARE ALONE.
@@ -49,14 +49,14 @@ export default function CompareDirectoryPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="rounded-3xl border border-[#303A48] bg-[#11151C] p-8 md:p-10 flex flex-col justify-between relative overflow-hidden group hover:border-[#D83A50]/40 transition-all duration-300 shadow-xl"
+              className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-8 md:p-10 flex flex-col justify-between relative overflow-hidden group hover:border-[#D83A50]/40 transition-colors duration-300 shadow-xl"
             >
               <div className="space-y-6">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full border border-[#D83A50]/30 bg-[#D83A50]/10 text-[#D83A50]">
+                  <span className="text-[10px] font-sans font-semibold px-3 py-1 rounded-full border border-[#D83A50]/30 bg-[#D83A50]/10 text-[#D83A50]">
                     VS. {item.competitorName.toUpperCase()}
                   </span>
-                  <span className="text-xs font-mono text-[#A5AFBD]">{item.competitorType}</span>
+                  <span className="text-xs font-sans text-[#A5AFBD]">{item.competitorType}</span>
                 </div>
 
                 <div className="space-y-2">
@@ -69,7 +69,7 @@ export default function CompareDirectoryPage() {
                 </div>
 
                 {/* Quick Contrast Snapshot */}
-                <div className="space-y-2.5 pt-4 border-t border-[#303A48] text-xs font-mono">
+                <div className="space-y-2.5 pt-4 border-t border-[#303A48] text-xs font-sans">
                   <div className="flex items-start gap-2.5 text-white">
                     <CheckCircle2 size={16} className="shrink-0 mt-0.5 text-[#35C98A]" />
                     <span>Nexus Ring: {item.nexusAdvantages[0]}</span>
@@ -84,12 +84,12 @@ export default function CompareDirectoryPage() {
               <div className="pt-8 mt-6 border-t border-[#303A48] flex items-center justify-between">
                 <Link
                   href={`/compare/${item.slug}`}
-                  className="inline-flex items-center gap-2 text-xs font-mono text-[#D83A50] hover:text-white transition-colors group/link"
+                  className="inline-flex items-center gap-2 text-xs font-sans text-[#D83A50] hover:text-white transition-colors group/link"
                 >
                   <span>Read Full Comparison</span>
                   <ArrowRight size={14} className="group-hover/link:translate-x-1 transition-transform" />
                 </Link>
-                <span className="text-[11px] font-mono text-[#A5AFBD]">Analysis</span>
+                <span className="text-[11px] font-sans text-[#A5AFBD]">Analysis</span>
               </div>
             </motion.div>
           ))}
@@ -98,8 +98,8 @@ export default function CompareDirectoryPage() {
 
       {/* ════════════════ COGNITIVE SCIENCE MANIFESTO ══════════════ */}
       <section className="relative max-w-[1000px] mx-auto px-6 md:px-12 mb-28">
-        <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-8 md:p-12 text-center space-y-6 relative overflow-hidden shadow-2xl">
-          <div className="w-12 h-12 rounded-2xl bg-[#D83A50]/10 border border-[#D83A50]/30 text-[#D83A50] flex items-center justify-center mx-auto">
+        <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-8 md:p-12 text-center space-y-6 relative overflow-hidden shadow-2xl">
+          <div className="w-12 h-12 rounded-[4px] bg-[#D83A50]/10 border border-[#D83A50]/30 text-[#D83A50] flex items-center justify-center mx-auto">
             <Sparkles size={22} />
           </div>
 
@@ -114,13 +114,13 @@ export default function CompareDirectoryPage() {
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/reserve"
-              className="px-8 py-3.5 rounded-xl bg-[#D83A50] hover:bg-[#EB5268] text-white font-bold text-sm tracking-wide transition-all shadow-[0_0_25px_rgba(255,64,90,0.35)] flex items-center gap-2 cursor-pointer"
+              className="px-8 py-3.5 rounded-[4px] bg-[#D83A50] hover:bg-[#EB5268] text-white font-bold text-sm tracking-wide transition-colors shadow-none flex items-center gap-2 cursor-pointer"
             >
               <span>Join Early Access Waitlist</span> <ChevronRight size={16} />
             </Link>
             <Link
               href="/research"
-              className="px-6 py-3.5 rounded-xl border border-[#303A48] bg-[#080A0E] hover:border-[#D83A50] text-xs font-mono text-[#A5AFBD] hover:text-white transition-colors"
+              className="px-6 py-3.5 rounded-[4px] border border-[#303A48] bg-[#080A0E] hover:border-[#D83A50] text-xs font-sans text-[#A5AFBD] hover:text-white transition-colors"
             >
               Read Design Principles
             </Link>

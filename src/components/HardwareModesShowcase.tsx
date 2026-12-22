@@ -214,14 +214,14 @@ export default function HardwareModesShowcase() {
               key={mode.id}
               type="button"
               onClick={() => setActiveModeIndex(idx)}
-              className={`p-5 rounded-2xl border text-left transition-all duration-150 relative overflow-hidden cursor-pointer ${
+              className={`p-5 rounded-[4px] border text-left transition-colors duration-150 relative overflow-hidden cursor-pointer ${
                 isActive
                   ? "border-[#D83A50] bg-[#1B222D] shadow-lg"
                   : "border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]"
               }`}
             >
               <div className="flex items-center justify-between mb-3">
-                <span className="text-[10px] font-mono tracking-widest text-[#778292] uppercase">
+                <span className="text-[10px] font-sans tracking-normal text-[#778292] uppercase">
                   {mode.slot}
                 </span>
                 <div
@@ -249,37 +249,37 @@ export default function HardwareModesShowcase() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.2 }}
-          className="rounded-3xl border border-[#303A48] bg-[#11151C] p-6 md:p-10 shadow-2xl relative overflow-hidden"
+          className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-6 md:p-10 shadow-2xl relative overflow-hidden"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
             {/* Left Column: Mode Concept & Hardware Spec (5 cols) */}
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-2">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#303A48] bg-[#080A0E] text-[10px] font-mono tracking-widest uppercase">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#303A48] bg-[#080A0E] text-[10px] font-sans tracking-normal uppercase">
                   <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: currentMode.accent }} />
                   <span style={{ color: currentMode.accent }}>{currentMode.slot} Active</span>
                 </div>
-                <h3 className="text-3xl font-display font-black text-[#F5F6F8]">{currentMode.name}</h3>
+                <h3 className="text-3xl font-display font-semibold text-[#F5F6F8]">{currentMode.name}</h3>
                 <p className="text-sm text-[#A5AFBD] font-light leading-relaxed">{currentMode.tagline}</p>
               </div>
 
               {/* Hardware Parameters */}
-              <div className="p-5 rounded-2xl border border-[#303A48] bg-[#080A0E] space-y-3">
-                <span className="text-[10px] font-mono text-[#778292] uppercase tracking-widest block">
+              <div className="p-5 rounded-[4px] border border-[#303A48] bg-[#080A0E] space-y-3">
+                <span className="text-[10px] font-sans text-[#778292] font-semibold block">
                   Configuration Targets
                 </span>
                 <div className="grid grid-cols-2 gap-3">
                   {currentMode.specs.map((s) => (
                     <div key={s.label} className="space-y-0.5">
-                      <p className="text-[10px] font-mono text-[#778292]">{s.label}</p>
+                      <p className="text-[10px] font-sans text-[#778292]">{s.label}</p>
                       <p className="text-xs font-semibold text-[#F5F6F8]">{s.value}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl border border-[#303A48] bg-[#1B222D] text-xs text-[#A5AFBD] flex items-start gap-2.5">
+              <div className="p-4 rounded-[4px] border border-[#303A48] bg-[#1B222D] text-xs text-[#A5AFBD] flex items-start gap-2.5">
                 <Info size={16} className="text-[#D83A50] shrink-0 mt-0.5" />
                 <span>
                   Actions labeled <strong>Validated</strong> represent confirmed prototype capabilities. Features labeled <strong>Preview</strong> or <strong>Planned</strong> are currently undergoing testing in Nexus Companion.
@@ -289,36 +289,36 @@ export default function HardwareModesShowcase() {
 
             {/* Right Column: Simulated OS Companion Response (7 cols) */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="rounded-2xl border border-[#303A48] bg-[#080A0E] p-5 space-y-4">
+              <div className="rounded-[4px] border border-[#303A48] bg-[#080A0E] p-5 space-y-4">
                 <div className="flex items-center justify-between border-b border-[#303A48] pb-3">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-500/70" />
                     <span className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
-                    <span className="text-xs font-mono font-bold text-[#F5F6F8] ml-2">
+                    <span className="text-xs font-sans font-bold text-[#F5F6F8] ml-2">
                       {currentMode.osData.title}
                     </span>
                   </div>
-                  <span className="text-[9px] font-mono px-2 py-0.5 rounded border border-[#303A48] bg-[#1B222D] text-[#A5AFBD]">
+                  <span className="text-[9px] font-sans px-2 py-0.5 rounded border border-[#303A48] bg-[#1B222D] text-[#A5AFBD]">
                     {currentMode.osData.statusBadge}
                   </span>
                 </div>
 
-                <p className="text-xs font-mono text-[#A5AFBD] border-l-2 border-[#D83A50] pl-3 py-0.5">
+                <p className="text-xs font-sans text-[#A5AFBD] border-l-2 border-[#D83A50] pl-3 py-0.5">
                   {currentMode.osData.logMessage}
                 </p>
 
                 {/* Simulated Mode Specific Visuals */}
                 {currentMode.osData.blockedDomains && (
                   <div className="space-y-2 pt-2">
-                    <span className="text-[10px] font-mono text-[#778292] uppercase tracking-wider block">
+                    <span className="text-[10px] font-sans text-[#778292] font-semibold block">
                       Configured Domain Filters (Simulation)
                     </span>
                     <div className="flex flex-wrap gap-2">
                       {currentMode.osData.blockedDomains.map((dom) => (
                         <span
                           key={dom}
-                          className="px-2.5 py-1 rounded-lg border border-[#303A48] bg-[#11151C] text-[#A5AFBD] font-mono text-xs flex items-center gap-1.5"
+                          className="px-2.5 py-1 rounded-lg border border-[#303A48] bg-[#11151C] text-[#A5AFBD] font-sans text-xs flex items-center gap-1.5"
                         >
                           <Lock size={11} className="text-[#D83A50]" />
                           <span>{dom}</span>
@@ -329,9 +329,9 @@ export default function HardwareModesShowcase() {
                 )}
 
                 {currentMode.id === "break" && (
-                  <div className="p-4 rounded-xl border border-[#303A48] bg-[#11151C] flex items-center justify-between">
+                  <div className="p-4 rounded-[4px] border border-[#303A48] bg-[#11151C] flex items-center justify-between">
                     <div>
-                      <p className="text-[10px] text-[#778292] uppercase tracking-widest font-mono mb-0.5">
+                      <p className="text-[10px] text-[#778292] font-semibold font-sans mb-0.5">
                         Recovery Session Timer
                       </p>
                       <p className="text-2xl font-display font-bold text-[#F5F6F8] tracking-wider">
@@ -341,7 +341,7 @@ export default function HardwareModesShowcase() {
                     <button
                       type="button"
                       onClick={() => setIsTimerRunning(!isTimerRunning)}
-                      className="px-4 py-2 rounded-xl border border-[#303A48] bg-[#1B222D] text-[#F5F6F8] text-xs font-mono font-semibold flex items-center gap-2 hover:border-[#D83A50] transition-colors cursor-pointer"
+                      className="px-4 py-2 rounded-[4px] border border-[#303A48] bg-[#1B222D] text-[#F5F6F8] text-xs font-sans font-semibold flex items-center gap-2 hover:border-[#D83A50] transition-colors cursor-pointer"
                     >
                       {isTimerRunning ? <Pause size={13} /> : <Play size={13} />}
                       {isTimerRunning ? "PAUSE" : "START"}
@@ -351,14 +351,14 @@ export default function HardwareModesShowcase() {
 
                 {currentMode.osData.activeApps && (
                   <div className="pt-2 border-t border-[#303A48]">
-                    <span className="text-[10px] font-mono text-[#778292] uppercase tracking-wider block mb-2">
+                    <span className="text-[10px] font-sans text-[#778292] font-semibold block mb-2">
                       Target Workspace Applications:
                     </span>
                     <div className="flex flex-wrap gap-2">
                       {currentMode.osData.activeApps.map((app) => (
                         <span
                           key={app}
-                          className="px-2.5 py-1 rounded-lg border border-[#303A48] bg-[#1B222D] text-[#F5F6F8] text-xs font-mono"
+                          className="px-2.5 py-1 rounded-lg border border-[#303A48] bg-[#1B222D] text-[#F5F6F8] text-xs font-sans"
                         >
                           ✓ {app}
                         </span>
@@ -370,7 +370,7 @@ export default function HardwareModesShowcase() {
 
               {/* Action Webhook Toggles */}
               <div className="space-y-2">
-                <span className="text-[11px] font-mono text-[#A5AFBD] uppercase tracking-wider flex items-center gap-1.5">
+                <span className="text-[11px] font-sans text-[#A5AFBD] font-semibold flex items-center gap-1.5">
                   <SlidersHorizontal size={12} className="text-[#D83A50]" />
                   <span>Configurable Profile Hooks (Click to toggle):</span>
                 </span>
@@ -382,7 +382,7 @@ export default function HardwareModesShowcase() {
                         key={act.text}
                         type="button"
                         onClick={() => toggleAction(act.text)}
-                        className={`p-3 rounded-xl border text-left transition-all duration-150 flex items-start justify-between gap-3 cursor-pointer ${
+                        className={`p-3 rounded-[4px] border text-left transition-colors duration-150 flex items-start justify-between gap-3 cursor-pointer ${
                           active
                             ? "border-[#303A48] bg-[#080A0E] hover:border-[#D83A50]/50"
                             : "border-[#303A48]/50 bg-[#080A0E]/50 opacity-60"
@@ -390,10 +390,10 @@ export default function HardwareModesShowcase() {
                       >
                         <div className="space-y-1 flex-1">
                           <div className="flex items-center gap-2">
-                            <span className="text-[9px] font-mono tracking-widest uppercase px-1.5 py-0.5 rounded border border-[#303A48] bg-[#11151C] text-[#A5AFBD]">
+                            <span className="text-[9px] font-sans tracking-normal uppercase px-1.5 py-0.5 rounded border border-[#303A48] bg-[#11151C] text-[#A5AFBD]">
                               {act.category}
                             </span>
-                            <span className="text-[9px] font-mono text-[#778292]">
+                            <span className="text-[9px] font-sans text-[#778292]">
                               {act.status}
                             </span>
                           </div>

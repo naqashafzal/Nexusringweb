@@ -60,7 +60,7 @@ export default function JournalIndexPage() {
 
       {/* ── Breadcrumb Bar ── */}
       <nav aria-label="Breadcrumb" className="pt-24 pb-4 px-6 md:px-12 max-w-[1200px] mx-auto border-b border-[#303A48]/50">
-        <ol className="flex items-center gap-2 text-xs font-mono text-[#A5AFBD]">
+        <ol className="flex items-center gap-2 text-xs font-sans text-[#A5AFBD]">
           <li>
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
           </li>
@@ -71,12 +71,12 @@ export default function JournalIndexPage() {
 
       {/* ── HEADER ── */}
       <section className="pt-16 pb-16 px-6 md:px-12 max-w-[1200px] mx-auto space-y-6">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-mono tracking-widest uppercase">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-sans tracking-normal uppercase">
           <span className="w-1.5 h-1.5 rounded-full bg-[#D83A50]" />
           EDITORIAL ESSAYS & EVIDENCE-BASED RESEARCH
         </div>
 
-        <h1 className="text-4xl sm:text-6xl font-display font-black tracking-tight text-white uppercase leading-[1.02]">
+        <h1 className="text-4xl sm:text-6xl font-display font-semibold tracking-tight text-white uppercase leading-[1.02]">
           THE FOCUS JOURNAL
         </h1>
 
@@ -91,9 +91,9 @@ export default function JournalIndexPage() {
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-full text-xs font-mono transition-all cursor-pointer border ${
+              className={`px-4 py-2 rounded-full text-xs font-sans transition-colors cursor-pointer border ${
                 selectedCategory === cat
-                  ? "bg-[#D83A50] text-white border-[#D83A50] shadow-[0_0_15px_rgba(255,64,90,0.35)]"
+                  ? "bg-[#D83A50] text-white border-[#D83A50] shadow-none"
                   : "bg-[#11151C] text-[#A5AFBD] border-[#303A48] hover:text-white hover:border-[#A5AFBD]/50"
               }`}
             >
@@ -109,10 +109,10 @@ export default function JournalIndexPage() {
           {filteredArticles.map((article) => (
             <article
               key={article.slug}
-              className="flex flex-col justify-between p-7 rounded-3xl bg-[#11151C] border border-[#303A48] hover:border-[#D83A50]/50 transition-all duration-300 group shadow-lg"
+              className="flex flex-col justify-between p-7 rounded-[4px] bg-[#11151C] border border-[#303A48] hover:border-[#D83A50]/50 transition-colors duration-300 group shadow-lg"
             >
               <div className="space-y-4">
-                <div className="flex items-center justify-between text-[11px] font-mono">
+                <div className="flex items-center justify-between text-[11px] font-sans">
                   <span className="text-[#D83A50] font-bold tracking-wider uppercase">
                     {article.category}
                   </span>
@@ -133,7 +133,7 @@ export default function JournalIndexPage() {
                 </p>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-[#303A48] flex items-center justify-between text-xs font-mono">
+              <div className="pt-6 mt-6 border-t border-[#303A48] flex items-center justify-between text-xs font-sans">
                 <span className="text-[#A5AFBD]">{article.publishedAt}</span>
                 <Link
                   href={`/journal/${article.slug}`}
@@ -148,8 +148,8 @@ export default function JournalIndexPage() {
         </div>
 
         {/* Editorial Roadmap Notice */}
-        <div className="mt-16 p-8 rounded-3xl bg-[#11151C]/50 border border-[#303A48] space-y-4">
-          <div className="flex items-center gap-2 text-xs font-mono text-[#35C98A] uppercase tracking-wider">
+        <div className="mt-16 p-8 rounded-[4px] bg-[#11151C]/50 border border-[#303A48] space-y-4">
+          <div className="flex items-center gap-2 text-xs font-sans text-[#35C98A] font-semibold">
             <span className="w-2 h-2 rounded-full bg-[#35C98A]" />
             <span>Editorial Roadmap & Upcoming Research</span>
           </div>

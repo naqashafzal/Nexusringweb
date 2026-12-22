@@ -42,7 +42,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-[100] border-b border-black/10 bg-[#F3EFE7]/95 backdrop-blur text-black">
+      <header className="fixed inset-x-0 top-0 z-[100] border-b border-black/10 bg-[#F3EFE7]/95  text-black">
       <div className="max-w-[1440px] mx-auto px-3 sm:px-6 md:px-12 h-16 flex items-center justify-between gap-4">
         <Link
           href="/"

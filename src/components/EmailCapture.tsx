@@ -31,7 +31,7 @@ export default function EmailCapture() {
 
   if (state === "done") {
     return (
-      <div className="rounded-2xl border border-[#D83A50]/65 bg-[#11151C] p-5">
+      <div className="rounded-[4px] border border-[#D83A50]/65 bg-[#11151C] p-5">
         <p className="font-semibold">You’re on the list. 🎉</p>
         <p className="mt-1 text-sm leading-relaxed text-[#A5AFBD]">
           Want the private link to the $89 Founder Edition — only 10 units — when we go live?

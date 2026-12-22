@@ -86,7 +86,7 @@ export default async function JournalArticlePage({ params }: Props) {
 
       {/* ── Breadcrumb Bar ── */}
       <nav aria-label="Breadcrumb" className="pt-24 pb-4 px-6 md:px-12 max-w-[1000px] mx-auto border-b border-[#303A48]/50">
-        <ol className="flex items-center gap-2 text-xs font-mono text-[#A5AFBD] overflow-x-auto whitespace-nowrap">
+        <ol className="flex items-center gap-2 text-xs font-sans text-[#A5AFBD] overflow-x-auto whitespace-nowrap">
           <li>
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
           </li>
@@ -103,8 +103,8 @@ export default async function JournalArticlePage({ params }: Props) {
 
       {/* ── ARTICLE HEADER ── */}
       <header className="pt-12 pb-12 px-6 md:px-12 max-w-[1000px] mx-auto space-y-6">
-        <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
-          <span className="px-3 py-1 rounded-full bg-[#11151C] border border-[#303A48] text-[#D83A50] font-bold uppercase tracking-wider">
+        <div className="flex flex-wrap items-center gap-3 text-xs font-sans">
+          <span className="px-3 py-1 rounded-full bg-[#11151C] border border-[#303A48] text-[#D83A50] font-bold font-semibold">
             {article.category}
           </span>
           <span className="text-[#A5AFBD] flex items-center gap-1.5">
@@ -117,13 +117,13 @@ export default async function JournalArticlePage({ params }: Props) {
             Published {article.publishedAt}
           </span>
           {article.updatedAt !== article.publishedAt && (
-            <span className="text-[11px] text-[#A5AFBD]/70 font-mono">
+            <span className="text-[11px] text-[#A5AFBD]/70 font-sans">
               (Updated {article.updatedAt})
             </span>
           )}
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-white leading-[1.08]">
+        <h1 className="text-3xl sm:text-5xl font-display font-semibold tracking-tight text-white leading-[1.08]">
           {article.title}
         </h1>
 
@@ -132,19 +132,19 @@ export default async function JournalArticlePage({ params }: Props) {
         </p>
 
         {/* Author Bio Box */}
-        <div className="p-4 rounded-2xl bg-[#11151C] border border-[#303A48] flex items-center justify-between gap-4">
+        <div className="p-4 rounded-[4px] bg-[#11151C] border border-[#303A48] flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-[#D83A50]/20 border border-[#D83A50]/40 flex items-center justify-center text-[#D83A50] font-bold text-sm">
               NA
             </div>
             <div>
               <p className="text-sm font-bold text-white font-display">{article.author.name}</p>
-              <p className="text-xs font-mono text-[#A5AFBD]">{article.author.role}</p>
+              <p className="text-xs font-sans text-[#A5AFBD]">{article.author.role}</p>
             </div>
           </div>
           <Link
             href="/about"
-            className="text-xs font-mono text-[#A5AFBD] hover:text-white transition-colors flex items-center gap-1"
+            className="text-xs font-sans text-[#A5AFBD] hover:text-white transition-colors flex items-center gap-1"
           >
             <span>Author Bio</span>
             <ChevronRight size={13} />
@@ -154,12 +154,12 @@ export default async function JournalArticlePage({ params }: Props) {
 
       {/* ── TABLE OF CONTENTS ── */}
       <section className="px-6 md:px-12 max-w-[1000px] mx-auto mb-12">
-        <div className="p-6 rounded-2xl bg-[#11151C]/60 border border-[#303A48] space-y-3">
-          <div className="flex items-center gap-2 text-xs font-mono text-white uppercase tracking-wider font-semibold">
+        <div className="p-6 rounded-[4px] bg-[#11151C]/60 border border-[#303A48] space-y-3">
+          <div className="flex items-center gap-2 text-xs font-sans text-white font-semibold font-semibold">
             <BookOpen size={14} className="text-[#D83A50]" />
             <span>Table of Contents</span>
           </div>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono text-[#A5AFBD]">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-sans text-[#A5AFBD]">
             {article.tableOfContents.map((item) => (
               <li key={item.id}>
                 <a href={`#${item.id}`} className="hover:text-white hover:underline transition-colors">
@@ -181,10 +181,10 @@ export default async function JournalArticlePage({ params }: Props) {
       {/* ── SOURCES & CITATIONS ── */}
       <section className="px-6 md:px-12 max-w-[1000px] mx-auto mt-16 pt-10 border-t border-[#303A48]">
         <div className="space-y-4">
-          <h2 className="text-sm font-mono text-white uppercase tracking-wider font-semibold">
+          <h2 className="text-sm font-sans text-white font-semibold font-semibold">
             References & Primary Sources
           </h2>
-          <ul className="space-y-2 text-xs font-mono text-[#A5AFBD]">
+          <ul className="space-y-2 text-xs font-sans text-[#A5AFBD]">
             {article.sources.map((src, idx) => (
               <li key={idx} className="p-3 rounded-lg bg-[#11151C] border border-[#303A48]/60 flex items-start justify-between gap-4">
                 <span>
@@ -209,9 +209,9 @@ export default async function JournalArticlePage({ params }: Props) {
 
       {/* ── PRODUCT CONNECTION BOX ── */}
       <section className="px-6 md:px-12 max-w-[1000px] mx-auto my-16">
-        <div className="p-8 rounded-3xl bg-[#11151C] border border-[#303A48] flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+        <div className="p-8 rounded-[4px] bg-[#11151C] border border-[#303A48] flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
           <div className="space-y-2">
-            <span className="text-[11px] font-mono text-[#D83A50] uppercase tracking-wider block font-bold">
+            <span className="text-[11px] font-sans text-[#D83A50] font-semibold block font-bold">
               Connecting Philosophy to Hardware
             </span>
             <h3 className="text-xl font-display font-bold text-white">
@@ -223,7 +223,7 @@ export default async function JournalArticlePage({ params }: Props) {
           </div>
           <Link
             href="/hardware"
-            className="px-6 py-3 rounded-full text-xs font-bold text-white bg-[#D83A50] hover:bg-[#EB5268] transition-all shrink-0 shadow-[0_0_20px_rgba(255,64,90,0.3)]"
+            className="px-6 py-3 rounded-full text-xs font-bold text-white bg-[#D83A50] hover:bg-[#EB5268] transition-colors shrink-0 shadow-none"
           >
             Explore Hardware Specs
           </Link>
@@ -233,7 +233,7 @@ export default async function JournalArticlePage({ params }: Props) {
       {/* ── RELATED READING ── */}
       {relatedArticles.length > 0 && (
         <section className="px-6 md:px-12 max-w-[1000px] mx-auto pb-24 border-t border-[#303A48] pt-12 space-y-6">
-          <h2 className="text-sm font-mono text-white uppercase tracking-wider font-semibold">
+          <h2 className="text-sm font-sans text-white font-semibold font-semibold">
             Related Research & Articles
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -241,17 +241,17 @@ export default async function JournalArticlePage({ params }: Props) {
               <Link
                 key={rel.slug}
                 href={`/journal/${rel.slug}`}
-                className="p-5 rounded-2xl bg-[#11151C] border border-[#303A48] hover:border-[#D83A50]/50 transition-all flex flex-col justify-between group"
+                className="p-5 rounded-[4px] bg-[#11151C] border border-[#303A48] hover:border-[#D83A50]/50 transition-colors flex flex-col justify-between group"
               >
                 <div className="space-y-2">
-                  <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-wider">
+                  <span className="text-[10px] font-sans text-[#D83A50] font-semibold">
                     {rel.category}
                   </span>
                   <h4 className="text-sm font-bold text-white group-hover:text-[#D83A50] transition-colors font-display line-clamp-2">
                     {rel.title}
                   </h4>
                 </div>
-                <div className="pt-4 text-xs font-mono text-[#A5AFBD] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                <div className="pt-4 text-xs font-sans text-[#A5AFBD] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                   <span>Read Article</span>
                   <ArrowRight size={12} className="text-[#D83A50]" />
                 </div>

@@ -89,7 +89,7 @@ export default function DownloadPage() {
           transition={{ duration: 0.5 }}
           className="max-w-3xl mx-auto space-y-4"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-mono tracking-widest uppercase">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-sans tracking-normal uppercase">
             <Image
               src="/branding/nexus-emblem.svg"
               alt="Nexus Ring Emblem"
@@ -118,22 +118,22 @@ export default function DownloadPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="relative rounded-3xl border-2 border-[#D83A50] bg-[#11151C] p-8 flex flex-col justify-between shadow-[0_0_40px_rgba(216,58,80,0.15)] overflow-hidden group"
+            className="relative rounded-[4px] border-2 border-[#D83A50] bg-[#11151C] p-8 flex flex-col justify-between shadow-none overflow-hidden group"
           >
             <div className="absolute top-5 right-5">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D83A50] text-[#F5F6F8] text-[10px] font-mono font-medium uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D83A50] text-[#F5F6F8] text-[10px] font-sans font-medium font-semibold">
                 Priority Waitlist
               </span>
             </div>
 
             <div className="space-y-5">
-              <div className="relative w-14 h-14 rounded-2xl bg-[#1B222D] border border-[#303A48] p-2 flex items-center justify-center shadow-lg">
+              <div className="relative w-14 h-14 rounded-[4px] bg-[#1B222D] border border-[#303A48] p-2 flex items-center justify-center shadow-lg">
                 <Image
                   src="/branding/nexus-app-icon.png"
                   alt="Nexus Companion Icon"
                   width={44}
                   height={44}
-                  className="rounded-xl object-contain"
+                  className="rounded-[4px] object-contain"
                 />
               </div>
 
@@ -141,7 +141,7 @@ export default function DownloadPage() {
                 <h3 className="text-2xl font-display font-bold text-[#F5F6F8]">
                   Nexus Core Engine for Windows
                 </h3>
-                <p className="text-xs text-[#778292] font-mono mt-1">
+                <p className="text-xs text-[#778292] font-sans mt-1">
                   Windows 10 / 11 (64-bit) • Closed Beta Stage
                 </p>
               </div>
@@ -169,18 +169,18 @@ export default function DownloadPage() {
             <div className="pt-8 space-y-3">
               <Link
                 href="/reserve"
-                className="w-full py-3.5 px-6 rounded-2xl bg-[#D83A50] hover:bg-[#EB5268] text-[#F5F6F8] font-medium text-sm flex items-center justify-center gap-2.5 transition-all shadow-md group-hover:shadow-[0_0_20px_rgba(216,58,80,0.35)] active:scale-[0.99] cursor-pointer"
+                className="w-full py-3.5 px-6 rounded-[4px] bg-[#D83A50] hover:bg-[#EB5268] text-[#F5F6F8] font-medium text-sm flex items-center justify-center gap-2.5 transition-colors shadow-md group-hover:shadow-none active:scale-[0.99] cursor-pointer"
               >
                 <Bell size={16} />
                 <span>Join Windows Beta Waitlist</span>
-                <span className="text-xs text-white/70 font-mono font-normal">Coming Soon</span>
+                <span className="text-xs text-white/70 font-sans font-normal">Coming Soon</span>
               </Link>
 
               <div className="flex items-center justify-between text-[11px] text-[#778292] px-1">
                 <span>Portable standalone build:</span>
                 <Link
                   href="/reserve"
-                  className="text-[#F5F6F8] hover:text-[#D83A50] hover:underline font-medium font-mono cursor-pointer"
+                  className="text-[#F5F6F8] hover:text-[#D83A50] hover:underline font-medium font-sans cursor-pointer"
                 >
                   Request Portable Build →
                 </Link>
@@ -193,10 +193,10 @@ export default function DownloadPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="rounded-3xl border border-[#303A48] bg-[#11151C] p-8 flex flex-col justify-between shadow-lg hover:border-[#A5AFBD] transition-all"
+            className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-8 flex flex-col justify-between shadow-lg hover:border-[#A5AFBD] transition-colors"
           >
             <div className="space-y-5">
-              <div className="w-14 h-14 rounded-2xl bg-[#1B222D] text-[#F5F6F8] flex items-center justify-center border border-[#303A48]">
+              <div className="w-14 h-14 rounded-[4px] bg-[#1B222D] text-[#F5F6F8] flex items-center justify-center border border-[#303A48]">
                 <Smartphone size={24} className="text-[#35C98A]" />
               </div>
 
@@ -204,7 +204,7 @@ export default function DownloadPage() {
                 <h3 className="text-2xl font-display font-bold text-[#F5F6F8]">
                   Android & iOS Mobile Companion
                 </h3>
-                <p className="text-xs text-[#778292] font-mono mt-1">
+                <p className="text-xs text-[#778292] font-sans mt-1">
                   Android 10+ • iOS • Prototype Stage
                 </p>
               </div>
@@ -232,11 +232,11 @@ export default function DownloadPage() {
             <div className="pt-8 space-y-3">
               <Link
                 href="/reserve"
-                className="w-full py-3.5 px-6 rounded-2xl border border-[#303A48] bg-[#1B222D] hover:bg-[#303A48] text-[#F5F6F8] font-medium text-sm flex items-center justify-center gap-2.5 transition-all active:scale-[0.99] cursor-pointer"
+                className="w-full py-3.5 px-6 rounded-[4px] border border-[#303A48] bg-[#1B222D] hover:bg-[#303A48] text-[#F5F6F8] font-medium text-sm flex items-center justify-center gap-2.5 transition-colors active:scale-[0.99] cursor-pointer"
               >
                 <Bell size={16} className="text-[#35C98A]" />
                 <span>Join Mobile Beta Waitlist</span>
-                <span className="text-xs text-[#A5AFBD] font-mono font-normal">Coming Soon</span>
+                <span className="text-xs text-[#A5AFBD] font-sans font-normal">Coming Soon</span>
               </Link>
 
               <p className="text-[11px] text-[#778292] text-center flex items-center justify-center gap-1.5">
@@ -250,10 +250,10 @@ export default function DownloadPage() {
 
       {/* 3. INTERACTIVE LIVE HARDWARE TEST (WEB SERIAL API) */}
       <section className="page-container mb-24 max-w-4xl mx-auto">
-        <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-8 sm:p-10 space-y-6">
+        <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-8 sm:p-10 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#D83A50]/15 text-[#D83A50] text-[10px] font-mono font-semibold uppercase">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#D83A50]/15 text-[#D83A50] text-[10px] font-sans font-semibold uppercase">
                 <Sparkles size={11} /> Browser Hardware Bridge
               </div>
               <h3 className="text-xl sm:text-2xl font-display font-bold text-[#F5F6F8]">
@@ -267,7 +267,7 @@ export default function DownloadPage() {
             <button
               onClick={connectWebSerial}
               disabled={connecting || serialConnected}
-              className={`px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer shrink-0 ${
+              className={`px-5 py-2.5 rounded-[4px] text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer shrink-0 ${
                 serialConnected
                   ? "bg-[#35C98A]/15 text-[#35C98A] border border-[#35C98A]/30"
                   : "bg-[#D83A50] hover:bg-[#EB5268] text-[#F5F6F8] shadow-sm"
@@ -293,7 +293,7 @@ export default function DownloadPage() {
           </div>
 
           {serialError && (
-            <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-200 text-xs flex items-center gap-2">
+            <div className="p-3.5 rounded-[4px] bg-red-500/10 border border-red-500/30 text-red-200 text-xs flex items-center gap-2">
               <AlertCircle size={15} className="shrink-0 text-red-400" />
               <span>{serialError}</span>
             </div>
@@ -311,19 +311,19 @@ export default function DownloadPage() {
               return (
                 <div
                   key={slot.id}
-                  className={`p-3.5 rounded-2xl border text-center transition-all ${
+                  className={`p-3.5 rounded-[4px] border text-center transition-colors ${
                     isActive
                       ? `${slot.bg} ${slot.border} ring-2 ring-[#D83A50] ring-offset-1 ring-offset-[#080A0E]`
                       : "bg-[#1B222D] border-[#303A48] opacity-70"
                   }`}
                 >
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-[#778292] mb-1">
+                  <div className="text-[10px] font-sans font-semibold text-[#778292] mb-1">
                     Slot {slot.id === "DEEPWORK" ? "01" : slot.id === "MEETING" ? "02" : slot.id === "BREAK" ? "03" : "04"}
                   </div>
                   <div className="text-xs font-bold text-[#F5F6F8]">
                     {slot.name}
                   </div>
-                  <div className="text-[10px] font-mono mt-1 text-[#A5AFBD]">
+                  <div className="text-[10px] font-sans mt-1 text-[#A5AFBD]">
                     {isActive ? "● DOCKED & ACTIVE" : "Idle"}
                   </div>
                 </div>
@@ -340,15 +340,15 @@ export default function DownloadPage() {
       {/* 4. THREE-MINUTE SETUP WALKTHROUGH */}
       <section className="page-container mb-24 max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <span className="eyebrow block mb-2">Getting Started</span>
+          <span className="nx-label block mb-2">Getting Started</span>
           <h2 className="text-3xl sm:text-4xl font-display font-bold text-[#F5F6F8]">
             3-Minute Hardware Setup.
           </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div className="p-6 rounded-3xl bg-[#11151C] border border-[#303A48] space-y-3">
-            <div className="w-8 h-8 rounded-full bg-[#1B222D] border border-[#303A48] text-[#D83A50] font-mono text-xs font-bold flex items-center justify-center">
+          <div className="p-6 rounded-[4px] bg-[#11151C] border border-[#303A48] space-y-3">
+            <div className="w-8 h-8 rounded-full bg-[#1B222D] border border-[#303A48] text-[#D83A50] font-sans text-xs font-bold flex items-center justify-center">
               1
             </div>
             <h4 className="font-bold text-sm text-[#F5F6F8]">Plug in via USB</h4>
@@ -357,8 +357,8 @@ export default function DownloadPage() {
             </p>
           </div>
 
-          <div className="p-6 rounded-3xl bg-[#11151C] border border-[#303A48] space-y-3">
-            <div className="w-8 h-8 rounded-full bg-[#1B222D] border border-[#303A48] text-[#D83A50] font-mono text-xs font-bold flex items-center justify-center">
+          <div className="p-6 rounded-[4px] bg-[#11151C] border border-[#303A48] space-y-3">
+            <div className="w-8 h-8 rounded-full bg-[#1B222D] border border-[#303A48] text-[#D83A50] font-sans text-xs font-bold flex items-center justify-center">
               2
             </div>
             <h4 className="font-bold text-sm text-[#F5F6F8]">Install Companion</h4>
@@ -367,8 +367,8 @@ export default function DownloadPage() {
             </p>
           </div>
 
-          <div className="p-6 rounded-3xl bg-[#11151C] border border-[#303A48] space-y-3">
-            <div className="w-8 h-8 rounded-full bg-[#1B222D] border border-[#303A48] text-[#D83A50] font-mono text-xs font-bold flex items-center justify-center">
+          <div className="p-6 rounded-[4px] bg-[#11151C] border border-[#303A48] space-y-3">
+            <div className="w-8 h-8 rounded-full bg-[#1B222D] border border-[#303A48] text-[#D83A50] font-sans text-xs font-bold flex items-center justify-center">
               3
             </div>
             <h4 className="font-bold text-sm text-[#F5F6F8]">Dock &amp; Focus</h4>
@@ -381,8 +381,8 @@ export default function DownloadPage() {
 
       {/* 5. SPECIFICATIONS & SECURITY */}
       <section className="page-container max-w-4xl mx-auto">
-        <div className="rounded-3xl border border-[#303A48] bg-[#11151C] p-8 space-y-4">
-          <h4 className="text-sm font-bold uppercase tracking-wider text-[#F5F6F8] font-mono">
+        <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] p-8 space-y-4">
+          <h4 className="text-sm font-bold font-semibold text-[#F5F6F8] font-sans">
             Technical Specifications &amp; Integrity
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-[#A5AFBD]">

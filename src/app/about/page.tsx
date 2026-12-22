@@ -23,7 +23,7 @@ export default function AboutPage() {
               className="h-16 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity"
             />
           </div>
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-mono tracking-widest uppercase">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-sans tracking-normal uppercase">
             <Image
               src="/branding/nexus-emblem.svg"
               alt="Nexus Ring Emblem"
@@ -33,7 +33,7 @@ export default function AboutPage() {
             />
             <span>Vision &amp; Philosophy</span>
           </div>
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tight text-[#F5F6F8] uppercase leading-[0.96]">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-semibold tracking-tight text-[#F5F6F8] uppercase leading-[0.96]">
             YOUR ATTENTION BELONGS TO YOU.
           </h1>
           <p className="text-[#A5AFBD] text-base sm:text-lg font-light leading-relaxed max-w-2xl mx-auto">
@@ -42,13 +42,13 @@ export default function AboutPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <Link
               href="/hardware"
-              className="px-8 py-3.5 rounded-full bg-[#D83A50] text-[#F5F6F8] font-semibold text-sm tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_20px_rgba(216,58,80,0.25)] flex items-center gap-2"
+              className="px-8 py-3.5 rounded-full bg-[#D83A50] text-[#F5F6F8] font-semibold text-sm tracking-wide hover:bg-[#EB5268] transition-colors shadow-none flex items-center gap-2"
             >
               Explore the Hardware <ChevronRight size={15} />
             </Link>
             <Link
               href="/reserve"
-              className="px-8 py-3.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#F5F6F8] hover:border-[#A5AFBD] transition-all font-mono text-sm cursor-pointer"
+              className="px-8 py-3.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#F5F6F8] hover:border-[#A5AFBD] transition-colors font-sans text-sm cursor-pointer"
             >
               Join Early Access
             </Link>
@@ -74,8 +74,8 @@ export default function AboutPage() {
 
       {/* 3. FOUNDER INSIGHT */}
       <section className="relative max-w-[1000px] mx-auto px-6 md:px-12 mb-28">
-        <div className="p-8 md:p-12 border border-[#303A48] bg-[#11151C] rounded-3xl space-y-4">
-          <span className="eyebrow block">The Origin</span>
+        <div className="p-8 md:p-12 border border-[#303A48] bg-[#11151C] rounded-[4px] space-y-4">
+          <span className="nx-label block">The Origin</span>
           <h3 className="text-2xl font-bold text-white">Why software blockers fail alone.</h3>
           <div className="space-y-4 text-sm text-[#A5AFBD] leading-relaxed font-light">
             <p>
@@ -116,8 +116,8 @@ export default function AboutPage() {
               desc: "Always know your active mode at a glance through ambient light without checking another screen.",
             },
           ].map((item) => (
-            <div key={item.step} className="p-6 border border-[#303A48] bg-[#11151C] rounded-2xl">
-              <span className="text-[#D83A50] font-mono text-xs uppercase block mb-2">{item.step}</span>
+            <div key={item.step} className="p-6 border border-[#303A48] bg-[#11151C] rounded-[4px]">
+              <span className="text-[#D83A50] font-sans text-xs uppercase block mb-2">{item.step}</span>
               <h4 className="text-white font-bold mb-2 text-base">{item.title}</h4>
               <p className="text-xs text-[#A5AFBD] leading-relaxed font-light">{item.desc}</p>
             </div>
@@ -127,24 +127,24 @@ export default function AboutPage() {
 
       {/* 5. ROADMAP */}
       <section className="relative max-w-[900px] mx-auto px-6 md:px-12 mb-28 text-center">
-        <span className="eyebrow block">First Production Run</span>
+        <span className="nx-label block">First Production Run</span>
         <h2 className="text-3xl font-display font-bold text-white mb-8">
           Built, tested, and ready for your desk.
         </h2>
-        <div className="flex flex-col gap-3 max-w-xl mx-auto text-left text-xs font-mono">
-          <div className="p-4 border border-[#35C98A]/30 bg-[#11151C] rounded-xl flex items-center justify-between gap-4">
+        <div className="flex flex-col gap-3 max-w-xl mx-auto text-left text-xs font-sans">
+          <div className="p-4 border border-[#35C98A]/30 bg-[#11151C] rounded-[4px] flex items-center justify-between gap-4">
             <span className="font-bold text-[#35C98A]">Completed</span>
             <span className="text-[#A5AFBD]">Hardware prototype, firmware, desktop &amp; mobile companion apps built &amp; tested.</span>
           </div>
-          <div className="p-4 border border-[#D83A50]/40 bg-[#11151C] rounded-xl flex items-center justify-between gap-4">
+          <div className="p-4 border border-[#D83A50]/40 bg-[#11151C] rounded-[4px] flex items-center justify-between gap-4">
             <span className="font-bold text-[#D83A50]">Early Access</span>
             <span className="text-[#A5AFBD]">Waitlist open for first production run ($79 Maker Edition · Founder waves: $89 VIP-only · $109 public Special · $199 Founder).</span>
           </div>
-          <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-xl flex items-center justify-between gap-4">
+          <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-[4px] flex items-center justify-between gap-4">
             <span className="font-bold text-white">Manufacturing</span>
             <span className="text-[#A5AFBD]">Component sourcing, metal-body enclosure manufacturing, assembly &amp; unit checks.</span>
           </div>
-          <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-xl flex items-center justify-between gap-4">
+          <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-[4px] flex items-center justify-between gap-4">
             <span className="font-bold text-white">Jul 2027</span>
             <span className="text-[#A5AFBD]">Estimated worldwide hardware fulfillment for Maker &amp; Founder Editions.</span>
           </div>
@@ -153,10 +153,10 @@ export default function AboutPage() {
 
       {/* 6. FOUNDER SECTION */}
       <section id="founder" className="relative max-w-[800px] mx-auto px-6 md:px-12 mb-28">
-        <div className="p-8 md:p-12 border border-[#303A48] bg-[#11151C] rounded-3xl">
-          <span className="eyebrow block">The Creator · Lahore, Pakistan</span>
+        <div className="p-8 md:p-12 border border-[#303A48] bg-[#11151C] rounded-[4px]">
+          <span className="nx-label block">The Creator · Lahore, Pakistan</span>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-1">Naqash Afzal Zakria</h2>
-          <p className="text-[#D83A50] font-mono text-xs tracking-widest uppercase mb-6">
+          <p className="text-[#D83A50] font-sans text-xs tracking-normal uppercase mb-6">
             Founder &amp; Hardware Architect
           </p>
           <div className="space-y-4 text-sm text-[#A5AFBD] mb-8 leading-relaxed font-light">
@@ -167,7 +167,7 @@ export default function AboutPage() {
               By combining industrial design, metal-body enclosure engineering, embedded firmware, and native desktop (Windows, macOS, Linux) and Android & iOS mobile automation, he created Nexus Ring as a physical switch between human intention and digital workspaces.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3 font-mono text-xs">
+          <div className="flex flex-wrap gap-3 font-sans text-xs">
             <a
               href="https://github.com/naqashafzal"
               target="_blank"
@@ -197,7 +197,7 @@ export default function AboutPage() {
       </section>
 
       {/* 7. CTA */}
-      <section className="relative max-w-[900px] mx-auto px-6 md:px-12 text-center bg-[#11151C] border border-[#303A48] p-12 md:p-20 rounded-3xl">
+      <section className="relative max-w-[900px] mx-auto px-6 md:px-12 text-center bg-[#11151C] border border-[#303A48] p-12 md:p-20 rounded-[4px]">
         <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
           Bring Nexus Ring to your desk.
         </h2>
@@ -207,14 +207,14 @@ export default function AboutPage() {
         <div className="flex flex-wrap justify-center gap-4">
           <Link
             href="/reserve"
-            className="px-8 py-4 rounded-xl bg-[#D83A50] text-white font-bold tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_25px_rgba(255,64,90,0.35)] inline-flex items-center gap-2 cursor-pointer"
+            className="px-8 py-4 rounded-[4px] bg-[#D83A50] text-white font-bold tracking-wide hover:bg-[#EB5268] transition-colors shadow-none inline-flex items-center gap-2 cursor-pointer"
           >
             <span>Join Early Access Waitlist</span>
             <ChevronRight size={16} />
           </Link>
           <Link
             href="/hardware"
-            className="px-8 py-4 rounded-xl border border-[#303A48] bg-[#11151C] text-white hover:border-[#D83A50] transition-all font-mono text-sm inline-flex items-center gap-2"
+            className="px-8 py-4 rounded-[4px] border border-[#303A48] bg-[#11151C] text-white hover:border-[#D83A50] transition-colors font-sans text-sm inline-flex items-center gap-2"
           >
             <span>Explore the Hardware</span>
           </Link>

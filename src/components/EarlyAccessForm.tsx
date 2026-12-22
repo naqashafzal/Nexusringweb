@@ -29,7 +29,7 @@ export default function EarlyAccessForm() {
       setState("error");
     }
   }
-  const inputStyle = "mt-2 min-h-12 w-full rounded-xl border border-[#303A48] bg-[#080A0E] px-3 text-[#F5F6F8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D83A50]";
+  const inputStyle = "mt-2 min-h-12 w-full rounded-[4px] border border-[#303A48] bg-[#080A0E] px-3 text-[#F5F6F8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D83A50]";
   if (state === "done") return <div role="status"><h2 className="text-2xl font-semibold">You’re on the list.</h2><p className="mt-2 text-sm text-[#A5AFBD]">We’ll email you when reservations open. Nothing was charged.</p></div>;
   return <form onSubmit={submit} className="space-y-5" aria-busy={state === "working"}>
     <div><label className="block text-sm font-semibold" htmlFor="reserve-email">Email address</label><input id="reserve-email" name="email" className={inputStyle} type="email" autoComplete="email" maxLength={254} required disabled={state === "working"} /></div>

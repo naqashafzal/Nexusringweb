@@ -137,7 +137,7 @@ export default function Footer() {
           </p>
           <Link
             href="/reserve"
-            className="text-xs text-[#D83A50] font-mono hover:underline"
+            className="text-xs text-[#D83A50] font-sans hover:underline"
           >
             Reserve free →
           </Link>

@@ -17,9 +17,9 @@ import { KICKSTARTER_URL } from "@/lib/kickstarter-data";
 const ExplodedRingCanvas = dynamic(() => import("@/components/ExplodedRingCanvas"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-full flex flex-col items-center justify-center font-mono text-xs text-[#A5AFBD] gap-3">
+    <div className="w-full h-full flex flex-col items-center justify-center font-sans text-xs text-[#A5AFBD] gap-3">
       <RefreshCw size={20} className="animate-spin text-[#D83A50]" />
-      <span className="tracking-widest uppercase">INITIALIZING 3D HARDWARE MODEL...</span>
+      <span className="tracking-normal uppercase">INITIALIZING 3D HARDWARE MODEL...</span>
     </div>
   ),
 });
@@ -94,7 +94,7 @@ export default function HardwarePage() {
       {/* ════════════════ SECTION 1: HERO ════════════════ */}
       <section className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-20 text-center">
         <div className="max-w-3xl mx-auto space-y-6 relative z-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-mono tracking-widest uppercase">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#A5AFBD] text-[11px] font-sans tracking-normal uppercase">
             <Image
               src="/branding/nexus-emblem.svg"
               alt="Nexus Ring Emblem"
@@ -104,7 +104,7 @@ export default function HardwarePage() {
             />
             <span>Hardware Engineering &amp; Architecture</span>
           </div>
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-black tracking-tight text-[#F5F6F8] uppercase">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-semibold tracking-tight text-[#F5F6F8] uppercase">
             ENGINEERED FOR INTENTION.
           </h1>
           <p className="text-[#A5AFBD] text-lg sm:text-xl font-light leading-relaxed max-w-2xl mx-auto">
@@ -113,13 +113,13 @@ export default function HardwarePage() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <a
               href="#exploded-view"
-              className="px-8 py-3.5 rounded-full bg-[#D83A50] text-[#F5F6F8] font-semibold text-sm tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_20px_rgba(216,58,80,0.25)] flex items-center gap-2"
+              className="px-8 py-3.5 rounded-full bg-[#D83A50] text-[#F5F6F8] font-semibold text-sm tracking-wide hover:bg-[#EB5268] transition-colors shadow-none flex items-center gap-2"
             >
               Explore Exploded View <ChevronRight size={15} />
             </a>
             <Link
               href="/software"
-              className="px-8 py-3.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#F5F6F8] hover:border-[#A5AFBD] transition-all font-mono text-sm flex items-center gap-2"
+              className="px-8 py-3.5 rounded-full border border-[#303A48] bg-[#11151C] text-[#F5F6F8] hover:border-[#A5AFBD] transition-colors font-sans text-sm flex items-center gap-2"
             >
               See Companion Software
             </Link>
@@ -130,7 +130,7 @@ export default function HardwarePage() {
       {/* ════════════════ SECTION 2: HOW THE HARDWARE WORKS ════════════════ */}
       <section className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-32">
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-          <span className="eyebrow block">Functional Pipeline</span>
+          <span className="nx-label block">Functional Pipeline</span>
           <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
             From movement to mode.
           </h2>
@@ -174,21 +174,21 @@ export default function HardwarePage() {
           ].map((item, i) => (
             <div
               key={item.step}
-              className="relative z-10 p-6 rounded-2xl border border-[#303A48] bg-[#11151C] flex flex-col justify-between"
+              className="relative z-10 p-6 rounded-[4px] border border-[#303A48] bg-[#11151C] flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="w-8 h-8 rounded-full bg-[#080A0E] border border-[#D83A50] flex items-center justify-center text-[#D83A50] font-mono text-xs font-bold">
+                  <span className="w-8 h-8 rounded-full bg-[#080A0E] border border-[#D83A50] flex items-center justify-center text-[#D83A50] font-sans text-xs font-bold">
                     {item.step}
                   </span>
-                  <span className="text-[9px] font-mono text-[#A5AFBD] uppercase px-2 py-0.5 rounded bg-[#1B222D] border border-[#303A48]">
+                  <span className="text-[9px] font-sans text-[#A5AFBD] uppercase px-2 py-0.5 rounded bg-[#1B222D] border border-[#303A48]">
                     {item.badge}
                   </span>
                 </div>
                 <h4 className="text-white font-bold text-sm mb-2">{item.title}</h4>
                 <p className="text-xs text-[#A5AFBD] font-light leading-relaxed">{item.desc}</p>
               </div>
-              <div className="mt-4 pt-3 border-t border-[#303A48] text-[10px] font-mono text-[#A5AFBD]">
+              <div className="mt-4 pt-3 border-t border-[#303A48] text-[10px] font-sans text-[#A5AFBD]">
                 {i < 3 ? "Prototype Verified" : "Integration in Progress"}
               </div>
             </div>
@@ -199,7 +199,7 @@ export default function HardwarePage() {
       {/* ════════════════ SECTION 3: INTERACTIVE EXPLODED VIEW ════════════════ */}
       <section id="exploded-view" className="relative max-w-[1200px] mx-auto px-6 md:px-12 mb-32">
         <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
-          <span className="eyebrow block">Interactive CAD Disassembly</span>
+          <span className="nx-label block">Interactive CAD Disassembly</span>
           <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
             Exploded Engineering View.
           </h2>
@@ -209,8 +209,8 @@ export default function HardwarePage() {
         </div>
 
         {/* 3D Canvas Box */}
-        <div className="h-[520px] sm:h-[600px] rounded-3xl border border-[#303A48] bg-[#11151C] relative overflow-hidden shadow-2xl mb-8">
-          <div className="absolute top-6 left-6 z-20 text-[10px] font-mono text-[#A5AFBD] tracking-widest uppercase bg-[#080A0E]/80 px-3 py-1.5 rounded-full border border-[#303A48] backdrop-blur-md">
+        <div className="h-[520px] sm:h-[600px] rounded-[4px] border border-[#303A48] bg-[#11151C] relative overflow-hidden shadow-2xl mb-8">
+          <div className="absolute top-6 left-6 z-20 text-[10px] font-sans text-[#A5AFBD] tracking-normal uppercase bg-[#080A0E]/80 px-3 py-1.5 rounded-full border border-[#303A48] ">
             Interactive CAD Stacking · Select Component Below
           </div>
           <ExplodedRingCanvas
@@ -229,13 +229,13 @@ export default function HardwarePage() {
                 key={comp.id}
                 type="button"
                 onClick={() => setSelectedCompId(comp.id)}
-                className={`p-3 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
+                className={`p-3 rounded-[4px] border text-left transition-colors duration-150 cursor-pointer ${
                   isSelected
-                    ? "border-[#D83A50] bg-[#1B222D] shadow-[0_0_15px_rgba(255,64,90,0.2)]"
+                    ? "border-[#D83A50] bg-[#1B222D] shadow-none"
                     : "border-[#303A48] bg-[#11151C] hover:border-[#A5AFBD]/40"
                 }`}
               >
-                <span className="text-[9px] font-mono text-[#D83A50] block uppercase">Layer {comp.layer}</span>
+                <span className="text-[9px] font-sans text-[#D83A50] block uppercase">Layer {comp.layer}</span>
                 <p className="text-xs font-bold text-white truncate mt-0.5">{comp.name}</p>
               </button>
             );
@@ -243,29 +243,29 @@ export default function HardwarePage() {
         </div>
 
         {/* Active Component Specification Panel */}
-        <div className="p-6 md:p-8 rounded-3xl border border-[#303A48] bg-[#1B222D] shadow-xl">
+        <div className="p-6 md:p-8 rounded-[4px] border border-[#303A48] bg-[#1B222D] shadow-xl">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
             <div className="md:col-span-4 space-y-2">
-              <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-widest px-2 py-0.5 rounded border border-[#D83A50]/30 bg-[#D83A50]/10">
+              <span className="text-[10px] font-sans text-[#D83A50] font-semibold px-2 py-0.5 rounded border border-[#D83A50]/30 bg-[#D83A50]/10">
                 Layer {selectedComp.layer} Detail
               </span>
               <h3 className="text-2xl font-display font-bold text-white">{selectedComp.name}</h3>
-              <p className="text-xs font-mono text-[#A5AFBD]">
+              <p className="text-xs font-sans text-[#A5AFBD]">
                 Status: <span className="text-white font-semibold">{selectedComp.status}</span>
               </p>
             </div>
             <div className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-              <div className="p-4 rounded-xl border border-[#303A48] bg-[#080A0E] space-y-1">
-                <span className="text-[10px] font-mono text-[#A5AFBD] uppercase tracking-widest block">Engineering Purpose</span>
+              <div className="p-4 rounded-[4px] border border-[#303A48] bg-[#080A0E] space-y-1">
+                <span className="text-[10px] font-sans text-[#A5AFBD] font-semibold block">Engineering Purpose</span>
                 <p className="text-[#F5F6F8] leading-relaxed">{selectedComp.purpose}</p>
               </div>
-              <div className="p-4 rounded-xl border border-[#303A48] bg-[#080A0E] space-y-1">
-                <span className="text-[10px] font-mono text-[#A5AFBD] uppercase tracking-widest block">Role in Assembly</span>
+              <div className="p-4 rounded-[4px] border border-[#303A48] bg-[#080A0E] space-y-1">
+                <span className="text-[10px] font-sans text-[#A5AFBD] font-semibold block">Role in Assembly</span>
                 <p className="text-[#F5F6F8] leading-relaxed">{selectedComp.role}</p>
               </div>
-              <div className="p-4 rounded-xl border border-[#303A48] bg-[#080A0E] sm:col-span-2 space-y-1">
-                <span className="text-[10px] font-mono text-[#A5AFBD] uppercase tracking-widest block">Confirmed Technical Details</span>
-                <p className="text-[#F5F6F8] leading-relaxed font-mono text-[11px]">{selectedComp.details}</p>
+              <div className="p-4 rounded-[4px] border border-[#303A48] bg-[#080A0E] sm:col-span-2 space-y-1">
+                <span className="text-[10px] font-sans text-[#A5AFBD] font-semibold block">Confirmed Technical Details</span>
+                <p className="text-[#F5F6F8] leading-relaxed font-sans text-[11px]">{selectedComp.details}</p>
               </div>
             </div>
           </div>
@@ -275,7 +275,7 @@ export default function HardwarePage() {
       {/* ════════════════ SECTION 4: DETAILED ARCHITECTURE SCHEMATICS ════════════════ */}
       <section className="relative max-w-[1100px] mx-auto px-6 md:px-12 mb-32 space-y-24">
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="eyebrow block">Subsystem Breakdown</span>
+          <span className="nx-label block">Subsystem Breakdown</span>
           <h2 className="text-3xl md:text-5xl font-display font-bold text-white">
             Engineering Behind Nexus Ring.
           </h2>
@@ -287,7 +287,7 @@ export default function HardwarePage() {
         {/* Layer 01: Enclosure */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div>
-            <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-widest border border-[#D83A50]/30 bg-[#D83A50]/10 px-2.5 py-1 rounded-full">
+            <span className="text-[10px] font-sans text-[#D83A50] font-semibold border border-[#D83A50]/30 bg-[#D83A50]/10 px-2.5 py-1 rounded-full">
               Layer 01 · Structural Base
             </span>
             <h3 className="text-3xl font-display font-bold text-white mt-4 mb-3">The Physical Base</h3>
@@ -297,7 +297,7 @@ export default function HardwarePage() {
             <p className="text-xs text-[#A5AFBD] italic mb-6">
               Prototype enclosures are being fabricated for FDM additive manufacturing using carbon-fiber reinforced filaments (PLA-CF / PETG) for dimensional stability and matte surface texture.
             </p>
-            <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-2xl space-y-2">
+            <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-[4px] space-y-2">
               <h4 className="text-white font-bold text-xs flex items-center gap-2">
                 <Box size={16} className="text-[#D83A50]" />
                 Designed for maker reproducibility
@@ -308,8 +308,8 @@ export default function HardwarePage() {
             </div>
 
             {/* Real Prototype Desk Photo Highlight (100% Uncropped 4032x2268) */}
-            <div className="mt-6 rounded-2xl border border-[#303A48] overflow-hidden bg-[#080A0E] p-2">
-              <div className="relative w-full rounded-xl overflow-hidden bg-black">
+            <div className="mt-6 rounded-[4px] border border-[#303A48] overflow-hidden bg-[#080A0E] p-2">
+              <div className="relative w-full rounded-[4px] overflow-hidden bg-black">
                 <Image
                   src="/images/proof/desk-angle-lit.webp"
                   alt="Photograph of the working Nexus Ring prototype, docked beside a keyboard"
@@ -318,7 +318,7 @@ export default function HardwarePage() {
                   className="w-full h-auto block"
                 />
               </div>
-              <div className="p-3 mt-1 bg-[#11151C] rounded-lg border border-[#303A48] flex justify-between text-[10px] font-mono text-[#A5AFBD]">
+              <div className="p-3 mt-1 bg-[#11151C] rounded-lg border border-[#303A48] flex justify-between text-[10px] font-sans text-[#A5AFBD]">
                 <span>WORKING PROTOTYPE</span>
                 <span className="text-[#D83A50]">REAL HARDWARE ON DESK</span>
               </div>
@@ -326,8 +326,8 @@ export default function HardwarePage() {
           </div>
 
           {/* Schematic SVG 1: Enclosure Cross Section */}
-          <div className="aspect-square bg-[#11151C] border border-[#303A48] rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden shadow-xl">
-            <div className="flex items-center justify-between text-[10px] font-mono text-[#A5AFBD]">
+          <div className="aspect-square bg-[#11151C] border border-[#303A48] rounded-[4px] p-6 flex flex-col justify-between relative overflow-hidden shadow-xl">
+            <div className="flex items-center justify-between text-[10px] font-sans text-[#A5AFBD]">
               <span>SCHEMATIC 01 // CHASSIS STACK</span>
               <span className="text-[#D83A50]">DWG-ENC-01</span>
             </div>
@@ -357,7 +357,7 @@ export default function HardwarePage() {
                 <text x="160" y="171" fill="#A5AFBD" stroke="none" fontSize="9" fontFamily="monospace" textAnchor="middle">WEIGHTED BASE PLATE + RUBBER PAD</text>
               </svg>
             </div>
-            <div className="text-[10px] font-mono text-[#A5AFBD] border-t border-[#303A48] pt-2 flex justify-between">
+            <div className="text-[10px] font-sans text-[#A5AFBD] border-t border-[#303A48] pt-2 flex justify-between">
               <span>DUAL-SHELL ASSEMBLY</span>
               <span>PLA-CF / BILLET 6061</span>
             </div>
@@ -367,7 +367,7 @@ export default function HardwarePage() {
         {/* Layer 02: Magnetic Totem */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="md:order-2">
-            <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-widest border border-[#D83A50]/30 bg-[#D83A50]/10 px-2.5 py-1 rounded-full">
+            <span className="text-[10px] font-sans text-[#D83A50] font-semibold border border-[#D83A50]/30 bg-[#D83A50]/10 px-2.5 py-1 rounded-full">
               Layer 02 · Interactive Totem
             </span>
             <h3 className="text-3xl font-display font-bold text-white mt-4 mb-3">The Magnetic Totem</h3>
@@ -377,7 +377,7 @@ export default function HardwarePage() {
             <p className="text-xs text-[#A5AFBD] italic mb-6">
               Current prototype direction pairs an anodized aluminum upper totem with an embedded neodymium permanent magnet core and non-scratch contact face.
             </p>
-            <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-2xl space-y-1">
+            <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-[4px] space-y-1">
               <span className="text-xs font-bold text-white block">Deliberate Physical Action</span>
               <p className="text-xs text-[#A5AFBD]">
                 Unlike digital switches that can be closed in a split second of impulsivity, moving a physical totem requires deliberate focus.
@@ -386,8 +386,8 @@ export default function HardwarePage() {
           </div>
 
           {/* Schematic SVG 2: Totem Core Schematic */}
-          <div className="md:order-1 aspect-square bg-[#11151C] border border-[#303A48] rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden shadow-xl">
-            <div className="flex items-center justify-between text-[10px] font-mono text-[#A5AFBD]">
+          <div className="md:order-1 aspect-square bg-[#11151C] border border-[#303A48] rounded-[4px] p-6 flex flex-col justify-between relative overflow-hidden shadow-xl">
+            <div className="flex items-center justify-between text-[10px] font-sans text-[#A5AFBD]">
               <span>SCHEMATIC 02 // TOTEM FLUX CORE</span>
               <span className="text-[#D83A50]">DWG-TOT-02</span>
             </div>
@@ -412,7 +412,7 @@ export default function HardwarePage() {
                 <text x="120" y="235" fill="#D83A50" stroke="none" fontSize="8" fontFamily="monospace" textAnchor="middle">DOWNWARD FLUX VECTOR</text>
               </svg>
             </div>
-            <div className="text-[10px] font-mono text-[#A5AFBD] border-t border-[#303A48] pt-2 flex justify-between">
+            <div className="text-[10px] font-sans text-[#A5AFBD] border-t border-[#303A48] pt-2 flex justify-between">
               <span>WEIGHT: ~85g PROTOTYPE</span>
               <span>GRADE: N52 TARGET</span>
             </div>
@@ -422,7 +422,7 @@ export default function HardwarePage() {
         {/* Layer 03: Hall Sensors */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div>
-            <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-widest border border-[#D83A50]/30 bg-[#D83A50]/10 px-2.5 py-1 rounded-full">
+            <span className="text-[10px] font-sans text-[#D83A50] font-semibold border border-[#D83A50]/30 bg-[#D83A50]/10 px-2.5 py-1 rounded-full">
               Layer 03 · Contactless Sensing
             </span>
             <h3 className="text-3xl font-display font-bold text-white mt-4 mb-3">Hall-Effect Quadrant Array</h3>
@@ -432,7 +432,7 @@ export default function HardwarePage() {
             <p className="text-xs text-[#A5AFBD] italic mb-6">
               Eliminates moving electrical contacts, dust vulnerability, and switch wear over thousands of daily focus cycles.
             </p>
-            <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-2xl text-xs space-y-1">
+            <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-[4px] text-xs space-y-1">
               <span className="text-white font-bold block">Digital Interrupt State Machine</span>
               <p className="text-[#A5AFBD]">
                 Sensors are sampled via hardware debounced interrupts to guarantee rapid mode transitions without false firing.
@@ -441,8 +441,8 @@ export default function HardwarePage() {
           </div>
 
           {/* Schematic SVG 3: Hall Sensor Array Top View */}
-          <div className="aspect-square bg-[#11151C] border border-[#303A48] rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden shadow-xl">
-            <div className="flex items-center justify-between text-[10px] font-mono text-[#A5AFBD]">
+          <div className="aspect-square bg-[#11151C] border border-[#303A48] rounded-[4px] p-6 flex flex-col justify-between relative overflow-hidden shadow-xl">
+            <div className="flex items-center justify-between text-[10px] font-sans text-[#A5AFBD]">
               <span>SCHEMATIC 03 // SENSOR QUADRANT</span>
               <span className="text-[#D83A50]">DWG-HAL-03</span>
             </div>
@@ -478,7 +478,7 @@ export default function HardwarePage() {
                 <text x="120" y="123" fill="#A5AFBD" stroke="none" fontSize="8" fontFamily="monospace" textAnchor="middle">CORE</text>
               </svg>
             </div>
-            <div className="text-[10px] font-mono text-[#A5AFBD] border-t border-[#303A48] pt-2 flex justify-between">
+            <div className="text-[10px] font-sans text-[#A5AFBD] border-t border-[#303A48] pt-2 flex justify-between">
               <span>QUADRATURE SENSING</span>
               <span>4X HALL IC CHANNELS</span>
             </div>
@@ -488,7 +488,7 @@ export default function HardwarePage() {
         {/* Layer 04: Microcontroller / Custom PCB */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="md:order-2">
-            <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-widest border border-[#D83A50]/30 bg-[#D83A50]/10 px-2.5 py-1 rounded-full">
+            <span className="text-[10px] font-sans text-[#D83A50] font-semibold border border-[#D83A50]/30 bg-[#D83A50]/10 px-2.5 py-1 rounded-full">
               Layer 04 · Onboard Controller
             </span>
             <h3 className="text-3xl font-display font-bold text-white mt-4 mb-3">ESP32-C3 RISC-V Architecture</h3>
@@ -498,7 +498,7 @@ export default function HardwarePage() {
             <p className="text-xs text-[#A5AFBD] italic mb-6">
               Custom PCB routing is in active development to consolidate wiring, integrate ESD protection, and streamline assembly into the printable base.
             </p>
-            <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-2xl text-xs space-y-1">
+            <div className="p-4 border border-[#303A48] bg-[#11151C] rounded-[4px] text-xs space-y-1">
               <span className="text-white font-bold flex items-center gap-2">
                 <Cpu size={14} className="text-[#D83A50]" /> Local State Management
               </span>
@@ -508,8 +508,8 @@ export default function HardwarePage() {
             </div>
 
             {/* Custom Silicon Architecture Visual (100% Uncropped 1200x896) */}
-            <div className="mt-6 rounded-2xl border border-[#303A48] overflow-hidden bg-[#080A0E] p-2">
-              <div className="relative w-full rounded-xl overflow-hidden bg-black">
+            <div className="mt-6 rounded-[4px] border border-[#303A48] overflow-hidden bg-[#080A0E] p-2">
+              <div className="relative w-full rounded-[4px] overflow-hidden bg-black">
                 <Image
                   src="/images/proof/pcb-cad.webp"
                   alt="CAD view of the Nexus Ring PCB with headers, buzzer and USB-C connector"
@@ -518,7 +518,7 @@ export default function HardwarePage() {
                   className="w-full h-auto block"
                 />
               </div>
-              <div className="p-3 mt-1 bg-[#11151C] rounded-lg border border-[#303A48] flex justify-between text-[10px] font-mono text-[#A5AFBD]">
+              <div className="p-3 mt-1 bg-[#11151C] rounded-lg border border-[#303A48] flex justify-between text-[10px] font-sans text-[#A5AFBD]">
                 <span>PCB ASSEMBLY · CAD VIEW</span>
                 <span className="text-[#35C98A]">RISC-V SILICON LOGIC</span>
               </div>
@@ -526,8 +526,8 @@ export default function HardwarePage() {
           </div>
 
           {/* Schematic SVG 4: ESP32-C3 PCB Layout */}
-          <div className="md:order-1 aspect-square bg-[#11151C] border border-[#303A48] rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden shadow-xl">
-            <div className="flex items-center justify-between text-[10px] font-mono text-[#A5AFBD]">
+          <div className="md:order-1 aspect-square bg-[#11151C] border border-[#303A48] rounded-[4px] p-6 flex flex-col justify-between relative overflow-hidden shadow-xl">
+            <div className="flex items-center justify-between text-[10px] font-sans text-[#A5AFBD]">
               <span>SCHEMATIC 04 // PCB TOPOLOGY</span>
               <span className="text-[#D83A50]">DWG-PCB-04</span>
             </div>
@@ -558,7 +558,7 @@ export default function HardwarePage() {
                 <path d="M 165 115 L 195 115" className="stroke-[#35C98A]" strokeDasharray="2 2" />
               </svg>
             </div>
-            <div className="text-[10px] font-mono text-[#A5AFBD] border-t border-[#303A48] pt-2 flex justify-between">
+            <div className="text-[10px] font-sans text-[#A5AFBD] border-t border-[#303A48] pt-2 flex justify-between">
               <span>PCB: 2-LAYER CUSTOM</span>
               <span>ESP32-C3 RISC-V ARCH</span>
             </div>
@@ -568,14 +568,14 @@ export default function HardwarePage() {
         {/* Layer 05: Ambient LED Ring */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div>
-            <span className="text-[10px] font-mono text-[#D83A50] uppercase tracking-widest border border-[#D83A50]/30 bg-[#D83A50]/10 px-2.5 py-1 rounded-full">
+            <span className="text-[10px] font-sans text-[#D83A50] font-semibold border border-[#D83A50]/30 bg-[#D83A50]/10 px-2.5 py-1 rounded-full">
               Layer 05 · Optical Feedback
             </span>
             <h3 className="text-3xl font-display font-bold text-white mt-4 mb-3">Ambient Optical Diffuser</h3>
             <p className="text-[#A5AFBD] text-sm leading-relaxed mb-4">
               Nexus Ring intentionally avoids a screen. Adding another tiny display demanding eye contact defeats the purpose of calm computing. State is communicated through an internal 360° light ring and frosted optical diffuser.
             </p>
-            <ul className="space-y-2 text-xs text-[#A5AFBD] font-mono mb-6">
+            <ul className="space-y-2 text-xs text-[#A5AFBD] font-sans mb-6">
               <li className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#D83A50]" />
                 <strong className="text-white">Deep Work:</strong> Steady focused crimson glow
@@ -595,8 +595,8 @@ export default function HardwarePage() {
             </ul>
 
             {/* Macro Diffuser Photo from Real Prototype (100% Uncropped 4032x2268) */}
-            <div className="rounded-2xl border border-[#303A48] overflow-hidden bg-[#080A0E] p-2">
-              <div className="relative w-full rounded-xl overflow-hidden bg-black">
+            <div className="rounded-[4px] border border-[#303A48] overflow-hidden bg-[#080A0E] p-2">
+              <div className="relative w-full rounded-[4px] overflow-hidden bg-black">
                 <Image
                   src="/images/proof/glow-deep-mode-macro.webp"
                   alt="Real working prototype with the middle light ring glowing red"
@@ -605,7 +605,7 @@ export default function HardwarePage() {
                   className="w-full h-auto block"
                 />
               </div>
-              <div className="p-3 mt-1 bg-[#11151C] rounded-lg border border-[#303A48] flex justify-between text-[10px] font-mono text-[#A5AFBD]">
+              <div className="p-3 mt-1 bg-[#11151C] rounded-lg border border-[#303A48] flex justify-between text-[10px] font-sans text-[#A5AFBD]">
                 <span>LAB TEST: DEEP WORK GLOW</span>
                 <span className="text-[#D83A50]">360° CONTINUOUS PERIPHERAL HALO</span>
               </div>
@@ -613,8 +613,8 @@ export default function HardwarePage() {
           </div>
 
           {/* Schematic SVG 5: Diffuser Optical Path */}
-          <div className="aspect-square bg-[#11151C] border border-[#303A48] rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden shadow-xl">
-            <div className="flex items-center justify-between text-[10px] font-mono text-[#A5AFBD]">
+          <div className="aspect-square bg-[#11151C] border border-[#303A48] rounded-[4px] p-6 flex flex-col justify-between relative overflow-hidden shadow-xl">
+            <div className="flex items-center justify-between text-[10px] font-sans text-[#A5AFBD]">
               <span>SCHEMATIC 05 // OPTICAL DIFFUSION</span>
               <span className="text-[#D83A50]">DWG-OPT-05</span>
             </div>
@@ -641,7 +641,7 @@ export default function HardwarePage() {
                 <text x="120" y="130" fill="#A5AFBD" stroke="none" fontSize="8" fontFamily="monospace" textAnchor="middle">RADIAL HALO EFFECT</text>
               </svg>
             </div>
-            <div className="text-[10px] font-mono text-[#A5AFBD] border-t border-[#303A48] pt-2 flex justify-between">
+            <div className="text-[10px] font-sans text-[#A5AFBD] border-t border-[#303A48] pt-2 flex justify-between">
               <span>DIFFUSER: FROSTED OPTIC</span>
               <span>WS2812 COMPATIBLE</span>
             </div>
@@ -652,7 +652,7 @@ export default function HardwarePage() {
       {/* ════════════════ SECTION 5: HARDWARE SPECIFICATION TABLE ════════════════ */}
       <section className="relative max-w-[900px] mx-auto px-6 md:px-12 mb-32">
         <div className="text-center mb-10 space-y-2">
-          <span className="eyebrow block">Technical Data</span>
+          <span className="nx-label block">Technical Data</span>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-white">
             Hardware Specifications.
           </h2>
@@ -661,7 +661,7 @@ export default function HardwarePage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#303A48] bg-[#11151C] overflow-hidden">
+        <div className="rounded-[4px] border border-[#303A48] bg-[#11151C] overflow-hidden">
           {[
             { label: "Controller Architecture", value: "ESP32-C3 RISC-V SoC (32-bit, 160MHz)", status: "Validated in Prototype" },
             { label: "Position Detection Method", value: "4x Contactless Hall-effect magnetic sensors", status: "Functional Testing" },
@@ -682,9 +682,9 @@ export default function HardwarePage() {
             >
               <div>
                 <span className="text-xs font-bold text-white block">{row.label}</span>
-                <span className="text-xs font-mono text-[#A5AFBD]">{row.value}</span>
+                <span className="text-xs font-sans text-[#A5AFBD]">{row.value}</span>
               </div>
-              <span className="text-[10px] font-mono text-[#D83A50] px-2.5 py-1 rounded bg-[#080A0E] border border-[#303A48] shrink-0 self-start sm:self-auto">
+              <span className="text-[10px] font-sans text-[#D83A50] px-2.5 py-1 rounded bg-[#080A0E] border border-[#303A48] shrink-0 self-start sm:self-auto">
                 {row.status}
               </span>
             </div>
@@ -697,7 +697,7 @@ export default function HardwarePage() {
         <h2 className="text-3xl font-display font-bold text-white mb-8 text-center">
           What is real today.
         </h2>
-        <div className="space-y-2 font-mono text-xs">
+        <div className="space-y-2 font-sans text-xs">
           {[
             { f: "Product concept & 4-mode layout", s: "VALIDATED" },
             { f: "Industrial CAD modeling (GLB/STEP)", s: "VALIDATED" },
@@ -728,8 +728,8 @@ export default function HardwarePage() {
       {/* ════════════════ SECTION 7: MAKER & KICKSTARTER REWARDS ════════════════ */}
       <section className="relative max-w-[1000px] mx-auto px-6 md:px-12 mb-32">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="p-8 border border-[#303A48] bg-[#11151C] rounded-3xl space-y-4">
-            <span className="eyebrow block mb-1">Maker &amp; Longevity Philosophy</span>
+          <div className="p-8 border border-[#303A48] bg-[#11151C] rounded-[4px] space-y-4">
+            <span className="nx-label block mb-1">Maker &amp; Longevity Philosophy</span>
             <h3 className="text-2xl font-bold text-white">Built to last. Open for makers.</h3>
             <p className="text-sm text-[#A5AFBD] leading-relaxed font-light">
               Nexus Ring is built around a durable desk enclosure — CNC aluminium on the Founder Edition, 3D-printed on the Maker Edition — and magnetic physical switching with a wired USB-C connection, eliminating internal lithium-ion batteries that degrade over time.
@@ -739,23 +739,23 @@ export default function HardwarePage() {
             </p>
           </div>
 
-          <div className="p-8 border border-[#303A48] bg-[#11151C] rounded-3xl space-y-4">
-            <span className="eyebrow block mb-1">Official Kickstarter Rewards</span>
+          <div className="p-8 border border-[#303A48] bg-[#11151C] rounded-[4px] space-y-4">
+            <span className="nx-label block mb-1">Official Kickstarter Rewards</span>
             <h3 className="text-2xl font-bold text-white">Ways to back Nexus Ring.</h3>
             <div className="space-y-2.5 text-xs">
-              <div className="p-3 rounded-xl bg-[#080A0E] border border-[#303A48]">
+              <div className="p-3 rounded-[4px] bg-[#080A0E] border border-[#303A48]">
                 <strong className="text-white block">$79 · Maker Edition (Unlimited):</strong>
                 <span className="text-[#A5AFBD]">Assembled 3D-printed Nexus Ring — same brain, software &amp; features — totem, USB-C cable &amp; lifetime core apps. Stays all campaign.</span>
               </div>
-              <div className="p-3 rounded-xl bg-[#080A0E] border border-[#303A48]">
+              <div className="p-3 rounded-[4px] bg-[#080A0E] border border-[#303A48]">
                 <strong className="text-white block">$89 · Early Bird — Founder Edition (First 10 Backers):</strong>
                 <span className="text-[#A5AFBD]">Assembled CNC aluminium Nexus Ring, numbered (Day Silver or Night Black), totem, USB-C cable &amp; lifetime core apps.</span>
               </div>
-              <div className="p-3 rounded-xl bg-[#080A0E] border border-[#D83A50]/40">
+              <div className="p-3 rounded-[4px] bg-[#080A0E] border border-[#D83A50]/40">
                 <strong className="text-white block">$109 · Kickstarter Special — Founder Edition (Next 100 Backers · Featured):</strong>
                 <span className="text-[#A5AFBD]">Assembled CNC aluminium Nexus Ring, numbered (Day Silver or Night Black), totem, USB-C cable &amp; lifetime core apps.</span>
               </div>
-              <div className="p-3 rounded-xl bg-[#080A0E] border border-[#303A48]">
+              <div className="p-3 rounded-[4px] bg-[#080A0E] border border-[#303A48]">
                 <strong className="text-white block">$199 · Founder Edition (After the First 110):</strong>
                 <span className="text-[#A5AFBD]">The standing Founder price once the $89 and $109 waves are gone. Assembled CNC aluminium Nexus Ring, numbered (Day Silver or Night Black), totem, USB-C cable &amp; lifetime core apps.</span>
               </div>
@@ -764,17 +764,17 @@ export default function HardwarePage() {
         </div>
 
         {/* Day & Night Showcase */}
-        <div className="mt-12 rounded-3xl border border-[#303A48] bg-[#11151C] p-3 sm:p-4 overflow-hidden shadow-2xl">
-          <div className="relative w-full rounded-2xl overflow-hidden bg-black border border-[#303A48]/50">
+        <div className="mt-12 rounded-[4px] border border-[#303A48] bg-[#11151C] p-3 sm:p-4 overflow-hidden shadow-2xl">
+          <div className="relative w-full rounded-[4px] overflow-hidden bg-black border border-[#303A48]/50">
             <Image
               src="/images/proof/unlit-totem-docked.webp"
               alt="Top-down photograph of the unlit Nexus Ring prototype with the magnetic totem docked"
               width={1600}
               height={900}
-              className="w-full h-auto block rounded-xl"
+              className="w-full h-auto block rounded-[4px]"
             />
           </div>
-          <div className="p-4 mt-2 bg-[#080A0E] rounded-xl border border-[#303A48] flex flex-wrap items-center justify-between text-xs font-mono text-[#A5AFBD] gap-3">
+          <div className="p-4 mt-2 bg-[#080A0E] rounded-[4px] border border-[#303A48] flex flex-wrap items-center justify-between text-xs font-sans text-[#A5AFBD] gap-3">
             <span className="text-white font-bold">WORKING PROTOTYPE · SEE PRODUCT FOR DAY AND NIGHT</span>
             <span className="text-[#35C98A]">BUILT &amp; TESTED · EST. DELIVERY JUL 2027</span>
           </div>
@@ -783,7 +783,7 @@ export default function HardwarePage() {
 
       <div className="relative mx-auto mb-20 max-w-[1100px] px-6 md:px-12"><DockingDemo /></div>
       {/* ════════════════ SECTION 8: BOTTOM CTA ════════════════ */}
-      <section className="relative max-w-[1000px] mx-auto px-6 md:px-12 text-center bg-[#11151C] border border-[#303A48] p-12 md:p-20 rounded-3xl">
+      <section className="relative max-w-[1000px] mx-auto px-6 md:px-12 text-center bg-[#11151C] border border-[#303A48] p-12 md:p-20 rounded-[4px]">
         <div className="flex justify-center mb-6">
           <Image
             src="/branding/nexus-logo-vertical.png"
@@ -793,7 +793,7 @@ export default function HardwarePage() {
             className="h-14 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity"
           />
         </div>
-        <h2 className="text-3xl md:text-5xl font-display font-black text-white mb-4 uppercase tracking-tight">
+        <h2 className="text-3xl md:text-5xl font-display font-semibold text-white mb-4 uppercase tracking-tight">
           Hardware detects the state.<br />
           <span className="text-[#A5AFBD]">Software makes it useful.</span>
         </h2>
@@ -805,14 +805,14 @@ export default function HardwarePage() {
             href={KICKSTARTER_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-8 py-4 rounded-xl bg-[#D83A50] text-white font-bold tracking-wide hover:bg-[#EB5268] transition-all shadow-[0_0_20px_rgba(255,64,90,0.35)] inline-flex items-center gap-2"
+            className="px-8 py-4 rounded-[4px] bg-[#D83A50] text-white font-bold tracking-wide hover:bg-[#EB5268] transition-colors shadow-none inline-flex items-center gap-2"
           >
             <span>Back on Kickstarter</span>
             <ArrowUpRight size={16} />
           </a>
           <Link
             href="/software"
-            className="px-8 py-4 rounded-xl border border-[#303A48] text-white hover:border-[#D83A50] transition-all font-mono text-sm"
+            className="px-8 py-4 rounded-[4px] border border-[#303A48] text-white hover:border-[#D83A50] transition-colors font-sans text-sm"
           >
             Explore Companion Software
           </Link>
