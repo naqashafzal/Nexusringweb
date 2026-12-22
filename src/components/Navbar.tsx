@@ -42,7 +42,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-[100] border-b-2 border-black bg-[#F4F1EA] text-black">
+      <header className="fixed inset-x-0 top-0 z-[100] border-b border-black/10 bg-[#F3EFE7]/95 backdrop-blur text-black">
       <div className="max-w-[1440px] mx-auto px-3 sm:px-6 md:px-12 h-16 flex items-center justify-between gap-4">
         <Link
           href="/"
@@ -64,7 +64,7 @@ export default function Navbar() {
 
         <nav
           aria-label="Main navigation"
-          className="hidden lg:flex items-center gap-6 text-xs font-mono tracking-wider uppercase text-black"
+          className="hidden lg:flex items-center gap-6 text-sm font-medium text-black"
         >
           {links.map((link) => (
             <Link
@@ -90,7 +90,7 @@ export default function Navbar() {
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === "night" ? "Day" : "Night"} mode`}
             title={`Switch to ${theme === "night" ? "Day (Light)" : "Night (Dark)"} mode`}
-            className="border-2 border-black bg-transparent hover:bg-black hover:text-white text-black px-3 py-2 text-[11px] font-mono font-bold uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1.5"
+            className="border border-black/15 rounded-full bg-transparent hover:bg-black hover:text-white text-black px-3 py-2 text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5"
           >
             {theme === "day" ? (
               <>
@@ -109,14 +109,14 @@ export default function Navbar() {
           <Link
             href="/reserve"
             onClick={() => setOpen(false)}
-            className="bg-[#B4233D] hover:bg-black text-white px-4 sm:px-5 py-2.5 text-xs font-semibold tracking-wide transition-colors duration-150 cursor-pointer flex items-center gap-1.5 shrink-0"
+            className="bg-[#16140F] hover:bg-[#B4233D] rounded-full text-white px-4 sm:px-5 py-2.5 text-sm font-semibold tracking-wide transition-colors duration-150 cursor-pointer flex items-center gap-1.5 shrink-0"
           >
             <span>Reserve free</span>
             <ArrowUpRight size={14} className="hidden sm:inline" />
           </Link>
 
           <button
-            className="lg:hidden text-black p-2 hover:bg-black hover:text-white border-2 border-black"
+            className="lg:hidden text-black p-2 hover:bg-black hover:text-white border border-black/15 rounded-full"
             aria-label={open ? "Close navigation" : "Open navigation"}
             aria-expanded={open}
             aria-controls="mobile-navigation"
@@ -131,7 +131,7 @@ export default function Navbar() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="lg:hidden px-6 pb-6 pt-3 flex flex-col gap-4 text-xs font-mono uppercase tracking-wider text-black border-t-2 border-black bg-[#F4F1EA]"
+          className="lg:hidden px-6 pb-6 pt-3 flex flex-col gap-4 text-base font-medium text-black border-t border-black/10 bg-[#F3EFE7]"
         >
           {links.map((link) => (
             <Link
