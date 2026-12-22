@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useGLTF, ContactShadows } from "@react-three/drei";
 import * as THREE from "three";
-import { applyRealisticMaterials, extractTotem, StudioEnv, TOTEM_CENTER, TOTEM_RADIUS } from "./modelMaterials";
+import { applyRealisticMaterials, extractTotem, addCenterDecal, StudioEnv, TOTEM_CENTER, TOTEM_RADIUS } from "./modelMaterials";
 
 const CHAPTERS = [
   { kicker: "Kickstarter prelaunch opens 1 January 2027", title: "Less scroll.\nMore life.", body: "Nexus is a desk gadget that helps you stay focused. Scroll, and take the journey.", color: "#B4233D", cta: true },
@@ -33,6 +33,7 @@ function Dock({ progress }: { progress: React.RefObject<number> }) {
     const cloned = gltf.scene.clone(true);
     const ledMaterials = applyRealisticMaterials(cloned);
     const totem = extractTotem(cloned);
+    addCenterDecal(cloned);
     const box = new THREE.Box3().setFromObject(cloned);
     const size = new THREE.Vector3(); box.getSize(size);
     const center = new THREE.Vector3(); box.getCenter(center);
