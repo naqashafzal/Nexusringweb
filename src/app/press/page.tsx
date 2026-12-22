@@ -42,14 +42,14 @@ const PRODUCT_MEDIA = [
   { title: "DAY silver and white (CAD-based design render)", file: "/images/campaign/01-deep-work-day.svg", filename: "nexus-day-desk-render.webp", width: 1536, height: 1024 },
   { title: "NIGHT matte black (CAD-based design render)", file: "/images/campaign/02-deep-work-night.svg", filename: "nexus-night-desk-render.webp", width: 1536, height: 1024 },
   {
-    "file": "/images/campaign/03-creative-day.svg",
+    "file": "/images/proof/desk-angle-lit.webp",
     "title": "Photograph of the working Nexus Ring prototype, docked beside a keyboard",
     "width": 1600,
     "height": 900,
     "filename": "nexus-desk-angle-lit.webp"
   },
   {
-    "file": "/images/campaign/06-without-totem-day.svg",
+    "file": "/images/proof/unlit-totem-docked.webp",
     "title": "Top-down photograph of the unlit Nexus Ring prototype with the magnetic totem docked",
     "width": 1600,
     "height": 900,
@@ -99,14 +99,14 @@ const PRODUCT_MEDIA = [
   },
   {
     "title": "DAY ring without totem (CAD reference)",
-    "file": "/images/campaign/01-deep-work-day.svg",
+    "file": "/images/campaign/06-without-totem-day.svg",
     "filename": "nexus-day-ring-cad.webp",
     "width": 1200,
     "height": 900
   },
   {
     "title": "NIGHT ring without totem (CAD reference)",
-    "file": "/images/campaign/02-deep-work-night.svg",
+    "file": "/images/proof/night-ring-cad.webp",
     "filename": "nexus-night-ring-cad.webp",
     "width": 1200,
     "height": 900

@@ -162,7 +162,7 @@ function loadOriginalLogo(onReady: (img: HTMLImageElement) => void) {
 function centerDecalTexture() {
   const S = 1024, c = document.createElement("canvas"); c.width = c.height = S;
   const ctx = c.getContext("2d")!; const m = S / 2, px = S / 0.08;
-  ctx.fillStyle = "#101114"; ctx.beginPath(); ctx.arc(m, m, 0.0218 * px, 0, Math.PI * 2); ctx.fill();
+  // transparent: original body surface shows under logo
   const grad = ctx.createLinearGradient(m - 0.023 * px, m, m + 0.023 * px, m);
   grad.addColorStop(0, "#7c6cf0"); grad.addColorStop(0.5, "#a78bfa"); grad.addColorStop(1, "#38bdf8");
   ctx.strokeStyle = grad; ctx.lineWidth = 0.0016 * px;
@@ -181,9 +181,7 @@ function centerDecalTexture() {
 function totemDecalTexture() {
   const S = 512, c = document.createElement("canvas"); c.width = c.height = S;
   const ctx = c.getContext("2d")!; const m = S / 2;
-  ctx.fillStyle = "#101114"; ctx.beginPath(); ctx.arc(m, m, m * 0.96, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = "#f5f5f2"; ctx.lineWidth = S * 0.035;
-  ctx.beginPath(); ctx.arc(m, m, m * 0.9, 0, Math.PI * 2); ctx.stroke();
+  // transparent: totem top surface shows
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   // Symbol portion of the exact original SVG (x 100..412, y 0..310 of
