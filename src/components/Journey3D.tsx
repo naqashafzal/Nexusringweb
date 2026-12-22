@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useGLTF, ContactShadows } from "@react-three/drei";
 import * as THREE from "three";
+import { applyRealisticMaterials, extractTotem, StudioEnv, TOTEM_CENTER, TOTEM_RADIUS } from "./modelMaterials";
 
 const CHAPTERS = [
   { kicker: "Kickstarter prelaunch opens 1 January 2027", title: "Less scroll.\nMore life.", body: "Nexus is a desk gadget that helps you stay focused. Scroll, and take the journey.", color: "#B4233D", cta: true },
@@ -28,13 +29,15 @@ function Dock({ progress }: { progress: React.RefObject<number> }) {
   const light = useRef<THREE.PointLight>(null);
   const ring = useRef<THREE.Mesh>(null);
   const tmp = useMemo(() => new THREE.Color(), []);
-  const { scene, scale, offset } = useMemo(() => {
+  const { scene, scale, offset, totem, ledMaterials } = useMemo(() => {
     const cloned = gltf.scene.clone(true);
+    const ledMaterials = applyRealisticMaterials(cloned);
+    const totem = extractTotem(cloned);
     const box = new THREE.Box3().setFromObject(cloned);
     const size = new THREE.Vector3(); box.getSize(size);
     const center = new THREE.Vector3(); box.getCenter(center);
     const s = 3.4 / Math.max(size.x, size.y, size.z);
-    return { scene: cloned, scale: s, offset: center.multiplyScalar(-s) };
+    return { scene: cloned, scale: s, offset: center.multiplyScalar(-s), totem, ledMaterials };
   }, [gltf.scene]);
 
   useFrame((state, delta) => {
@@ -47,6 +50,22 @@ function Dock({ progress }: { progress: React.RefObject<number> }) {
     }
     lerpColor(p, tmp);
     if (light.current) light.current.color.copy(tmp);
+    // Totem: Deep -> Creative -> Meeting -> Break, synced to chapters 1..4.
+    // Slot position s is 0..3, centred on each mode chapter; lift while moving.
+    const raw = THREE.MathUtils.clamp(p * CHAPTERS.length - 1.5, 0, 3);
+    const slot = Math.min(2, Math.floor(raw));
+    const frac = raw - slot;
+    const eased = frac * frac * (3 - 2 * frac);
+    const sPos = raw >= 3 ? 3 : slot + eased;
+    const angle = sPos * (Math.PI / 2);
+    const lift = raw >= 3 || frac === 0 ? 0 : Math.sin(frac * Math.PI) * 0.02;
+    totem.group.position.set(
+      Math.cos(angle) * TOTEM_RADIUS - TOTEM_CENTER.x,
+      lift,
+      Math.sin(angle) * TOTEM_RADIUS,
+    );
+    totem.ringMat.color.copy(tmp);
+    ledMaterials.forEach((m) => { m.emissive.copy(tmp); m.emissiveIntensity = 1.5; });
     if (ring.current) {
       (ring.current.material as THREE.MeshBasicMaterial).color.copy(tmp);
       const s = 1 + Math.sin(t * 1.6) * 0.03;
@@ -60,8 +79,9 @@ function Dock({ progress }: { progress: React.RefObject<number> }) {
 
   return (
     <>
-      <ambientLight intensity={0.55} />
-      <directionalLight position={[4, 6, 4]} intensity={1.6} />
+      <ambientLight intensity={0.25} />
+      <StudioEnv />
+      <directionalLight position={[4, 6, 4]} intensity={2.2} castShadow shadow-mapSize={[1024, 1024]} shadow-camera-left={-3} shadow-camera-right={3} shadow-camera-top={3} shadow-camera-bottom={-3} shadow-bias={-0.0002} />
       <pointLight ref={light} position={[0, 1.6, 2.6]} intensity={26} distance={11} />
       <group ref={group}>
         <primitive object={scene} scale={scale} position={offset} />
@@ -147,7 +167,7 @@ export default function Journey3D() {
       <div className="sticky top-0 h-screen overflow-hidden bg-[#08080D] text-white">
         <div aria-hidden className="absolute inset-0 transition-opacity duration-700" style={{ background: `radial-gradient(ellipse 70% 55% at 50% 62%, ${c.color}38 0%, transparent 70%)` }} />
         <div className="absolute inset-0">
-          <Canvas dpr={[1, 1.75]} camera={{ position: [0, 2.4, 7], fov: 42 }} gl={{ antialias: true, alpha: true }}>
+          <Canvas shadows dpr={[1, 1.5]} camera={{ position: [0, 2.4, 7], fov: 42 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }} onCreated={({ gl }) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.08; gl.outputColorSpace = THREE.SRGBColorSpace; }}>
             <Suspense fallback={null}>
               <Dock progress={progress} />
               <Particles progress={progress} />
