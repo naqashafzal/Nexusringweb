@@ -452,3 +452,24 @@ html[data-theme="night"] main .text-black\/70,html[data-theme="night"] main .tex
 main .bg-\[\#B4233D\],main .bg-\[\#B4233D\] .text-white{color:#fff!important}
 main .bg-\[\#F59E0B\],main .bg-\[\#F59E0B\] *{color:#16140F!important}
 @media(max-width:640px){main h1{font-size:clamp(2.6rem,13vw,4rem)}button,a{min-height:40px}}
+
+/* Mobile menu / chrome contrast fix Dec22: panel bg must follow theme with its text */
+#mobile-navigation{background:#F3EFE7!important;color:#16140F!important;border-color:rgba(22,20,15,.12)!important}
+#mobile-navigation a{color:#16140F!important;border-color:rgba(22,20,15,.14)!important}
+#mobile-navigation a:hover,#mobile-navigation a:focus-visible{color:#B4233D!important}
+html[data-theme="night"] #mobile-navigation{background:#0B0B0D!important;color:#F3EFE7!important;border-color:rgba(243,239,231,.16)!important}
+html[data-theme="night"] #mobile-navigation a{color:#F3EFE7!important;border-color:rgba(243,239,231,.16)!important}
+html[data-theme="night"] #mobile-navigation a:hover,html[data-theme="night"] #mobile-navigation a:focus-visible{color:#FF8FA3!important}
+html[data-theme="day"] header,html[data-theme="day"] footer{background-color:#F3EFE7!important;color:#16140F!important}
+html[data-theme="night"] header,html[data-theme="night"] footer{background-color:#0B0B0D!important;color:#F3EFE7!important}
+html[data-theme="night"] footer .bg-\[\#F3EFE7\],html[data-theme="night"] header .bg-\[\#F3EFE7\]{background-color:#0B0B0D!important}
+/* Modals + forms: readable in both modes */
+html[data-theme="day"] [role="dialog"]{background-color:#FFFFFF!important;color:#16140F!important}
+html[data-theme="day"] [role="dialog"] .text-white,html[data-theme="day"] [role="dialog"] .text-\[\#F5F6F8\]{color:#16140F!important}
+html[data-theme="day"] [role="dialog"] .text-\[\#A5AFBD\]{color:#5C574C!important}
+html[data-theme="day"] [role="dialog"] .bg-\[\#080A0E\],html[data-theme="day"] [role="dialog"] .bg-\[\#11151C\]{background-color:#F3EFE7!important}
+html[data-theme="night"] [role="dialog"]{background-color:#11151C!important;color:#F5F6F8!important}
+html[data-theme="day"] input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),html[data-theme="day"] select,html[data-theme="day"] textarea{background-color:#FFFFFF!important;color:#16140F!important;border-color:rgba(22,20,15,.25)!important}
+html[data-theme="night"] input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),html[data-theme="night"] select,html[data-theme="night"] textarea{background-color:#17171A!important;color:#F3EFE7!important;border-color:rgba(243,239,231,.25)!important}
+html[data-theme="day"] input::placeholder,html[data-theme="day"] textarea::placeholder{color:#6B665A!important;opacity:1}
+html[data-theme="night"] input::placeholder,html[data-theme="night"] textarea::placeholder{color:rgba(243,239,231,.55)!important;opacity:1}
