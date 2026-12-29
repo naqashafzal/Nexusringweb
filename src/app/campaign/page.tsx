@@ -62,7 +62,7 @@ export default function CampaignPage() {
             </div>
             <div className="p-3.5 rounded-[4px] border border-[#303A48] bg-[#11151C]">
               <span className="text-[10px] text-[#778292] uppercase block">Registration</span>
-              <span className="text-sm font-bold text-white">Free Waitlist</span>
+              <span className="text-sm font-bold text-white">Live on Kickstarter</span>
             </div>
             <div className="p-3.5 rounded-[4px] border border-[#303A48] bg-[#11151C]">
               <span className="text-[10px] text-[#778292] uppercase block">Subscriptions</span>
@@ -72,10 +72,10 @@ export default function CampaignPage() {
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <Link
-              href="/reserve"
+              href="https://www.kickstarter.com/projects/naqash/nexus-ring-the-physical-off-switch-for-distractions"
               className="px-8 py-4 rounded-[4px] bg-[#D83A50] text-white font-bold text-sm tracking-wide hover:bg-[#EB5268] transition-colors shadow-none flex items-center gap-2 cursor-pointer"
             >
-              <span>Join Early Access Waitlist</span>
+              <span>Back on Kickstarter</span>
               <ArrowUpRight size={16} />
             </Link>
             <a
@@ -422,14 +422,14 @@ export default function CampaignPage() {
 
               <div className="pt-6">
                 <Link
-                  href="/reserve"
+                  href="https://www.kickstarter.com/projects/naqash/nexus-ring-the-physical-off-switch-for-distractions"
                   className={`w-full py-3.5 px-5 rounded-[4px] text-xs font-sans font-bold text-center transition-colors flex items-center justify-center gap-2 cursor-pointer ${
                     tier.featured
                       ? "bg-[#D83A50] text-white hover:bg-[#EB5268] shadow-none"
                       : "bg-[#1B222D] border border-[#303A48] text-white hover:border-[#D83A50]"
                   }`}
                 >
-                  <span>Join Waitlist for {tier.shortName}</span>
+                  <span>Back {tier.shortName} on Kickstarter</span>
                   <ArrowUpRight size={14} />
                 </Link>
               </div>
@@ -450,7 +450,7 @@ export default function CampaignPage() {
           </h2>
           <p className="text-sm text-[#A5AFBD] leading-relaxed">
             Nexus Ring is <strong className="text-white">built and tested</strong>. We&apos;re launching our{" "}
-            <strong className="text-white">first production run</strong>. Choose your assembled device — the 3D-printed Maker Edition ($79, same brain, stays all campaign) or the CNC aluminium Founder Edition (10 VIP-only at $89; public tiers start at $109 for 100 units, then $199). The production run covers{" "}
+            <strong className="text-white">first production run</strong>. Choose your assembled device — the 3D-printed Maker Edition ($79, same brain, stays all campaign) or the CNC aluminium Founder Edition (10 Early Bird at $89; Kickstarter Special $109 for 100 units, then $199). The production run covers{" "}
             <strong className="text-white">
               component sourcing, enclosure manufacturing, assembly, unit checks, packaging, and delivery
             </strong>
@@ -655,17 +655,17 @@ export default function CampaignPage() {
           <span>ZERO MANDATORY SUBSCRIPTION · LIFETIME CORE APPS INCLUDED</span>
         </div>
         <h2 className="text-3xl md:text-4xl font-display font-bold text-white">
-          Join the Nexus Ring Waitlist.
+          Back Nexus Ring on Kickstarter.
         </h2>
         <p className="text-sm md:text-base text-[#A5AFBD] max-w-xl mx-auto font-light leading-relaxed">
           Be the first to get CAD models, firmware drops, and early production notice.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <Link
-            href="/reserve"
+            href="https://www.kickstarter.com/projects/naqash/nexus-ring-the-physical-off-switch-for-distractions"
             className="px-8 py-4 rounded-[4px] bg-[#D83A50] text-white font-bold tracking-wide hover:bg-[#EB5268] transition-colors shadow-none inline-flex items-center gap-2 cursor-pointer"
           >
-            <span>Join Early Access Waitlist</span>
+            <span>Back on Kickstarter</span>
             <ArrowUpRight size={16} />
           </Link>
           <Link

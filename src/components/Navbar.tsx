@@ -7,7 +7,7 @@ import { Menu, X, ArrowUpRight, Download, Sun, Moon } from "lucide-react";
 
 const links = [
   { href: "/product", label: "Product" },
-  { href: "/reserve", label: "Reserve" },
+  { href: "https://www.kickstarter.com/projects/naqash/nexus-ring-the-physical-off-switch-for-distractions", label: "Kickstarter" },
   { href: "/campaign", label: "Roadmap" },
   { href: "/hardware", label: "Hardware" },
   { href: "/software", label: "Software" },
@@ -105,13 +105,13 @@ export default function Navbar() {
             )}
           </button>
 
-          {/* Join Waitlist — reservations happen on /reserve */}
+          {/* Back Nexus Ring on Kickstarter */}
           <Link
-            href="/reserve"
+            href="https://www.kickstarter.com/projects/naqash/nexus-ring-the-physical-off-switch-for-distractions"
             onClick={() => setOpen(false)}
             className="bg-[#16140F] hover:bg-[#B4233D] rounded-full text-white px-4 sm:px-5 py-2.5 text-sm font-semibold tracking-wide transition-colors duration-150 cursor-pointer flex items-center gap-1.5 shrink-0"
           >
-            <span>Reserve free</span>
+            <span>Back on Kickstarter</span>
             <ArrowUpRight size={14} className="hidden sm:inline" />
           </Link>
 
