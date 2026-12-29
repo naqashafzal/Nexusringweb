@@ -77,11 +77,11 @@ export default function Footer() {
           <h4 className="text-black font-semibold text-sm mb-2">
             Early Access &amp; Roadmap
           </h4>
-          <Link href="/reserve" className="text-xs text-[#D83A50] hover:text-[#EB5268] font-semibold transition-colors">
-            Reserve Your Place in Line →
+          <Link href="https://www.kickstarter.com/projects/naqash/nexus-ring-the-physical-off-switch-for-distractions" className="text-xs text-[#D83A50] hover:text-[#EB5268] font-semibold transition-colors">
+            Back Nexus Ring on Kickstarter →
           </Link>
-          <Link href="/reserve" className="text-xs hover:text-black transition-colors">
-            Reserve free
+          <Link href="https://www.kickstarter.com/projects/naqash/nexus-ring-the-physical-off-switch-for-distractions" className="text-xs hover:text-black transition-colors">
+            Back on Kickstarter
           </Link>
           <Link href="/campaign" className="text-xs hover:text-black transition-colors">
             Development Roadmap
@@ -133,13 +133,13 @@ export default function Footer() {
             First Production Run
           </h4>
           <p className="text-xs leading-relaxed text-black/70">
-            Hardware and companion apps are built and tested. Reserve free for launch access. Founder $109 for the next 100, then $199. Maker $79.
+            Hardware and companion apps are built and tested. Back on Kickstarter for launch access. Founder $109 for the next 100, then $199. Maker $79.
           </p>
           <Link
-            href="/reserve"
+            href="https://www.kickstarter.com/projects/naqash/nexus-ring-the-physical-off-switch-for-distractions"
             className="text-xs text-[#D83A50] font-sans hover:underline"
           >
-            Reserve free →
+            Back on Kickstarter →
           </Link>
         </div>
       </div>
@@ -151,7 +151,7 @@ export default function Footer() {
         <div className="flex items-center gap-3">
           <span className="w-2 h-2 rounded-full bg-[#35C98A] " />
           <span className="text-xs font-medium text-black/60">
-            Kickstarter prelaunch, 1 Jan 2027
+            Live now on Kickstarter
           </span>
         </div>
       </div>

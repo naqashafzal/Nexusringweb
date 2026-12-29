@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Nexus Ring — Less Scroll. More Life.",
     description:
-      "It's not just a device. It's a system built to fight for your freedom. Zero subscriptions. Kickstarter prelaunch 1 Jan 2027.",
+      "It's not just a device. It's a system built to fight for your freedom. Zero subscriptions. Live now on Kickstarter.",
     creator: "@Nexusringtech",
     site: "@Nexusringtech",
     images: ["/images/campaign/02-deep-work-night.svg"],
