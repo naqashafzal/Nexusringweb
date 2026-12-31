@@ -22,8 +22,12 @@ export default function Navbar() {
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      const saved =
-        document.documentElement.dataset.theme === "day" ? "day" : "night";
+      let saved: "day" | "night" = "day";
+      try {
+        const stored = localStorage.getItem("nexus-theme");
+        if (stored === "day" || stored === "night") saved = stored;
+      } catch {}
+      document.documentElement.dataset.theme = saved;
       setTheme(saved);
     });
     return () => cancelAnimationFrame(frame);
