@@ -570,3 +570,19 @@ html[data-theme="night"] .hover\:bg-\[\#1B222D\]:hover,html[data-theme="night"] 
 .bg-gradient-to-t.from-black\/90 .text-white,.bg-gradient-to-t.from-black\/90 .text-black{color:#FFFFFF!important}
 ::selection{background:#B4233D;color:#FFFFFF}
 button:disabled,a[aria-disabled="true"]{opacity:.55}
+
+/* --- Jan 1 contrast fix: solid header, journey stays dark, readable demo labels --- */
+html[data-theme="day"] header{background:#F3EFE7!important;color:#16140F!important;backdrop-filter:none!important}
+html[data-theme="night"] header{background:#0B0B0D!important;color:#F3EFE7!important;backdrop-filter:none!important}
+html[data-theme="day"] header a,html[data-theme="day"] header nav,html[data-theme="day"] header span,html[data-theme="day"] header button{color:#16140F!important}
+html[data-theme="day"] header a.bg-\[\#16140F\],html[data-theme="day"] header a.bg-\[\#16140F\] span,html[data-theme="day"] header a.bg-\[\#16140F\] svg{color:#FFFFFF!important}
+html[data-theme="night"] header a,html[data-theme="night"] header nav,html[data-theme="night"] header span,html[data-theme="night"] header button{color:#F3EFE7!important}
+html[data-theme="day"] .journey-3d .bg-\[\#0B0B0D\]{background-color:#0B0B0D!important}
+html[data-theme="day"] .journey-3d,html[data-theme="day"] .journey-3d h1,html[data-theme="day"] .journey-3d h2,html[data-theme="day"] .journey-3d p{color:#FFFFFF!important}
+html[data-theme="day"] main .text-\[\#778292\]{color:#4A463C!important}
+html[data-theme="day"] main .text-\[\#A5AFBD\]{color:#3E3A30!important}
+html[data-theme="night"] main .text-\[\#778292\]{color:#C9C2B2!important}
+html[data-theme="night"] main .text-\[\#A5AFBD\]{color:#E3DCCB!important}
+html[data-theme="day"] body.bg-black header,html[data-theme="day"] body.bg-black header .text-black,html[data-theme="day"] body.bg-black header a{color:#16140F!important;background-color:#F3EFE7!important}
+html[data-theme="day"] body.bg-black header a.bg-\[\#16140F\],html[data-theme="day"] body.bg-black header a.bg-\[\#16140F\] span{background-color:#16140F!important;color:#FFFFFF!important}
+html[data-theme="night"] body.bg-black header,html[data-theme="night"] body.bg-black header a{color:#F3EFE7!important;background-color:#0B0B0D!important}
