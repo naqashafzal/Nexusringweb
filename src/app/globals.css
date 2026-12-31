@@ -256,6 +256,8 @@ html {
 
 .font-nexus-brand {
   font-family: var(--font-audiowide), 'Audiowide', sans-serif;
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
 }
 
 .eyebrow {
