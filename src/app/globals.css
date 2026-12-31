@@ -588,3 +588,20 @@ html[data-theme="night"] main .text-\[\#A5AFBD\]{color:#E3DCCB!important}
 html[data-theme="day"] body.bg-black header,html[data-theme="day"] body.bg-black header .text-black,html[data-theme="day"] body.bg-black header a{color:#16140F!important;background-color:#F3EFE7!important}
 html[data-theme="day"] body.bg-black header a.bg-\[\#16140F\],html[data-theme="day"] body.bg-black header a.bg-\[\#16140F\] span{background-color:#16140F!important;color:#FFFFFF!important}
 html[data-theme="night"] body.bg-black header,html[data-theme="night"] body.bg-black header a{color:#F3EFE7!important;background-color:#0B0B0D!important}
+
+/* Jan 1 footer + typography: Audiowide headings/logo only, Poppins elsewhere */
+body,p,a,button,input,select,textarea,li,span,div,label,td,th{font-family:var(--font-poppins),'Poppins',system-ui,sans-serif}
+h1,h2,h3,h4,h5,h6,.font-nexus-brand,.font-display{font-family:var(--font-audiowide),'Audiowide',sans-serif}
+.font-nexus-brand{text-transform:lowercase}
+html[data-theme="day"] footer,html[data-theme="day"] footer *,html[data-theme="day"] body.bg-black footer,html[data-theme="day"] body.bg-black footer *{color:#16140F!important}
+html[data-theme="day"] footer{background:#F3EFE7!important}
+html[data-theme="day"] footer .text-black\/60,html[data-theme="day"] footer .text-black\/70{color:#4A463C!important}
+html[data-theme="day"] footer a:hover{color:#A31E35!important}
+html[data-theme="night"] footer,html[data-theme="night"] footer *{color:#F3EFE7!important}
+html[data-theme="night"] footer{background:#0B0B0D!important}
+html[data-theme="night"] footer .text-black\/60,html[data-theme="night"] footer .text-black\/70{color:rgba(243,239,231,.74)!important}
+html[data-theme="night"] footer a:hover{color:#FF8FA3!important}
+header button[aria-label^="Switch to"]{border:1px solid rgba(22,20,15,.35)!important;background:#FFFFFF!important;color:#16140F!important}
+html[data-theme="night"] header button[aria-label^="Switch to"]{border-color:rgba(243,239,231,.45)!important;background:#26262B!important;color:#F3EFE7!important}
+html[data-theme="night"] header button[aria-label^="Switch to"] span,html[data-theme="night"] header button[aria-label^="Switch to"] svg{color:#F3EFE7!important}
+h1 *,h2 *,h3 *,h4 *,h5 *,h6 *{font-family:inherit}
