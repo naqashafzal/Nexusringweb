@@ -1,10 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Audiowide } from "next/font/google";
+import { Audiowide, Poppins } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import SiteAnalytics from "@/components/Analytics";
 import SiteChrome from "@/components/SiteChrome";
 import { SITE_CONFIG, getStructuredData } from "@/lib/seo-data";
 import "./globals.css";
+
+const poppins = Poppins({
+  weight: ["300", "400", "500", "600"],
+  subsets: ["latin"],
+  variable: "--font-poppins",
+  display: "swap",
+});
 
 const audiowide = Audiowide({
   weight: "400",
@@ -84,7 +91,7 @@ export default function RootLayout({
       lang="en"
       data-theme="day"
       suppressHydrationWarning
-      className={`${audiowide.variable} h-full antialiased`}
+      className={`${audiowide.variable} ${poppins.variable} h-full antialiased`}
     >
       <head>
         <script
