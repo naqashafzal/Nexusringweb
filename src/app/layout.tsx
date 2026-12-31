@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
+import { Audiowide } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import SiteAnalytics from "@/components/Analytics";
 import SiteChrome from "@/components/SiteChrome";
 import { SITE_CONFIG, getStructuredData } from "@/lib/seo-data";
 import "./globals.css";
 
-const audiowide = Manrope({
-  weight: ["400","500","600","700"],
+const audiowide = Audiowide({
+  weight: "400",
   subsets: ["latin"],
   variable: "--font-audiowide",
   display: "swap",
